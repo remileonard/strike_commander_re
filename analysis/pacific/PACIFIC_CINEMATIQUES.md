@@ -587,3 +587,156 @@ Aucune classe de libRealSpace ne joue cette introduction aujourd'hui (rien ne li
 scènes 2 à 5 et la dernière sont des suites d'animations comme celles du § 2 ; les titres et le panorama demandent des
 fondus de palette et un défilement.
 
+
+## 12. Fin du jeu (`Gameflow_PlayEndText_E3517`)
+
+### 12.1 Quand elle est jouée
+
+`PLAY_ENDING` avec un argument n de 1 à 5 (`Gameflow_PlayEndingOrFuneral_C798D`). Les données de `GAMEFLOW.IFF`
+emploient 1, 2, 4 et 5 (§ 3 du README) : la fin 3 n'est appelée par aucun script lu, et son fichier de textes
+`ENDTEXT3.IFF` ne contient que des noms de travail (« Bomb Scene 1 », « GraveYard scene »…).
+
+### 12.2 Données
+
+- `MIDGAMES\ENDGAME.PAK` : 10 entrées, chacune une archive de suites d'images (comme `INTRO.PAK`) ;
+  `MIDGAMES\ENDGAME.PAL` : 10 palettes, une par entrée.
+- `GAMEFLOW\ENDTEXTn.IFF` : `FORM BEGN`, un chunk `TEXT` par sous-titre, lus par la fonction pas encore nommée
+  `sub_E16DE` (proposée *`Ending_LoadSubtitles_E16DE`*, même lecture que `Intro_LoadSubtitles_D4FA0`).
+- Les sous-titres sont toujours écrits ici (pas seulement sans parole comme dans l'introduction), avec `CONVFONT`,
+  dans la zone (0, 157) – (319, 199), par la fonction pas encore nommée `sub_E16A0` (proposée
+  *`Ending_ShowSubtitle_E16A0`* : efface la zone, écrit le texte n).
+
+| Entrée | Suites | Contenu |
+|---|---|---|
+| 0 | 3 | drapeau japonais |
+| 1 | 3 | signature de la reddition sur le pont d'un navire |
+| 2 | 4 | carte de l'invasion, explosions |
+| 3 | 4 | deux fonds de nuages et un B-29 qui traverse |
+| 4 | 7 | Hiroshima : flash sur les collines |
+| 5 | 5 | entrepôt : caisse « RESTRICTED », plans qui glissent, puis animations |
+| 6 | 2 | le mont Fuji et des navires (fond fixe et trois images de navires) |
+| 7 | 6 | scène de la fin 5 (« To the victors go the spoils of war ») |
+| 8 | 2 | ciel, puis cimetière militaire |
+| 9 | 5 | une arme rangée dans une caisse |
+
+### 12.3 Les 5 fins
+
+```
+fin 1 : morceau 11 ; Ending_PlaySkyPan(depuis le noir) ; Ending_PlayEntry1 ; Ending_PlayWeaponSealed
+fin 2 : morceau 15 ; Ending_PlayBomber ; arrêt de la musique ; Ending_PlayEntry4 ; morceau 12 ;
+        Ending_PlaySkyPan(depuis le blanc) ; Ending_PlayEntry1
+fin 3 : morceau 10 ; Ending_PlayEntry4 ; morceau 12 ; Ending_PlaySkyPan(depuis le blanc) ; Ending_PlayEntry1
+fin 4 : morceau 12 ; Ending_PlaySkyPan(depuis le noir) ; Ending_PlayEntry2 ; Ending_PlayEntry1 ; morceau 16 ;
+        Ending_PlayEntry8Rise
+fin 5 : morceau 14 ; Ending_PlayPearlHarborPan ; morceau 13 ; Ending_PlayEntry7 ; Ending_PlayEntry0
+puis, pour toutes : attente de la fin de la musique ou d'une touche, arrêt de la musique, 100 tops
+```
+
+### 12.4 Les scènes
+
+Les noms sont proposés (fonctions pas encore nommées, § 12.5). « Animations » = suites de l'entrée jouées l'une
+après l'autre en (0, 24), 8 tops par image (`Intro_PlayAnimations_D5548`).
+
+| Scène | Entrée et palette | Déroulement | Sous-titres |
+|---|---|---|---|
+| `Ending_PlaySkyPan_E2AE4` | 6 | 100 images de 9 tops ; fond en (0, 24) ; images 2, 1, 0 de la suite 1 en (320 − f, 110), (325 − 2f, 105), (320 − 3f, 125) ; fondu depuis le noir ou le blanc, 3 étapes par image ; fondu vers le noir à la fin | 0 à l'image 10, 1 à l'image 55 |
+| `Ending_PlayEntry1_E1DC9` | 1 | 1re image en (0, 24), fondu depuis le noir, 160 tops, puis animations | 2 |
+| `Ending_PlayWeaponSealed_E2229` | 9 puis 5 | entrée 9 : 1re image, fondu, 120 tops, animations, 90 tops, fondu vers le noir ; entrée 5 dans la fenêtre (0, 24) – (319, 145) : suites 2, 1, 0 en (0, k − 40), (0, 2k + 17), (0, 2k + 24), k de 0 à 63, 9 tops ; puis animations des suites 2 à 4 | 3, puis 4 |
+| `Ending_PlayBomber_E2825` | 3 | 10 tops par image ; fonds en (v − 299, 24) et (v + 20, 24), v + 3 par image ; suites 2 et 3 en (120 − w, 84), w + 2 par image ; fin avec la dernière suite | 5 |
+| `Ending_PlayEntry4_E1FFD` | 4 | 1re image, fondu depuis le noir, 100 tops, écran effacé, voix `STRTSPCH` banque 3 rang 8, animations | 12 |
+| `Ending_PlayEntry2_E1C1D` | 2 | animations, fondu vers le noir | |
+| `Ending_PlayEntry8Rise_E3243` | 8 | fenêtre (0, 24) – (319, 144) ; 80 images de 9 tops : fond en (0, 24 − k), et à partir de k = 29 l'image 1 en (60, 200 − 2k) ; puis 180 tops | 10 |
+| `Ending_PlayPearlHarborPan_E2F72` | `INTRO.PAK` entrée 1, `INTRO.PAL` 1 | le panorama de l'introduction, c de 320 à 0, 6 tops ; fondu depuis le noir à partir de c = 304 | 7 à c = 300, 8 à c = 200, 9 à c = 100 |
+| `Ending_PlayEntry7_E2DBF` | 7 | animations, fondu vers le noir | 6 |
+| `Ending_PlayEntry0_E1998` | 0 | animations à 9 tops par image ; après l'image 24, 30 tops | 11 |
+
+`STRTSPCH.PAK` banque 3 n'a que les rangs 0 à 7 : le rang 8 demandé par `Ending_PlayEntry4_E1FFD` n'existe pas
+dans les données. `ENDTEXT3.IFF` n'a pas de texte 12.
+
+![Fin 1](images/ps_ending1.png)
+![Fin 2](images/ps_ending2.png)
+![Fin 3](images/ps_ending3.png)
+![Fin 4](images/ps_ending4.png)
+![Fin 5](images/ps_ending5.png)
+
+### 12.5 Noms proposés (non appliqués)
+
+| Fonction | Nom proposé |
+|---|---|
+| `sub_E16DE` | `Ending_LoadSubtitles_E16DE` |
+| `sub_E16A0` | `Ending_ShowSubtitle_E16A0` |
+| `sub_E1833` | `EndgamePak_LoadScene_E1833` |
+| `sub_E2AE4` | `Ending_PlaySkyPan_E2AE4` |
+| `sub_E1DC9` | `Ending_PlayEntry1_E1DC9` |
+| `sub_E2229` | `Ending_PlayWeaponSealed_E2229` |
+| `sub_E2825` | `Ending_PlayBomber_E2825` |
+| `sub_E1FFD` | `Ending_PlayEntry4_E1FFD` |
+| `sub_E1C1D` | `Ending_PlayEntry2_E1C1D` |
+| `sub_E3243` | `Ending_PlayEntry8Rise_E3243` |
+| `sub_E2F72` | `Ending_PlayPearlHarborPan_E2F72` |
+| `sub_E2DBF` | `Ending_PlayEntry7_E2DBF` |
+| `sub_E1998` | `Ending_PlayEntry0_E1998` |
+
+## 13. L'introduction et la fin dans le format des cinématiques de libRealSpace
+
+### 13.1 Les fichiers
+
+`tools/ps_midgame_iff.py --donnees <DATA> --voix analysis/pacific/midgames_iff/voix_strtspch.json <dossier>` écrit,
+dans le format lu par `SCAnimationArchive` et joué par `SCAnimationPlayer` (même format que `resources/MID_1.IFF`),
+les fichiers rangés dans `analysis/pacific/midgames_iff/` :
+
+| Fichier | Plans | Durée | Contenu | Ensuite |
+|---|---|---|---|---|
+| `PS_INTRO_1.IFF` | 14 | 53,8 s | titres, panorama, scènes 2 à 5, pauses de 50 tops | conversation 182 |
+| `PS_INTRO_2.IFF` | 2 | 10,4 s | dernière scène | conversation 183 |
+| `PS_ENDING_1.IFF` | 8 | 55,7 s | fin 1 | |
+| `PS_ENDING_2.IFF` | 6 | 39,3 s | fin 2 | |
+| `PS_ENDING_3.IFF` | 5 | 33,5 s | fin 3 | |
+| `PS_ENDING_4.IFF` | 6 | 46,1 s | fin 4 | |
+| `PS_ENDING_5.IFF` | 5 | 47,1 s | fin 5 | |
+
+Les conversations 182 et 183 se jouent avec le lecteur de conversations, entre les deux fichiers et après le second.
+`plans.json` donne chaque plan : images, cadence, palettes, musique, fondu, voix et leur image de départ.
+`voix_strtspch.json` : durée de chaque voix de `STRTSPCH.PAK` (banque/rang), mesurée après décompression par
+`SpeechDecompressor` de libRealSpace.
+
+### 13.2 Règles de conversion
+
+- **Images qui s'ajoutent.** Dans le jeu, les scènes n'effacent pas l'écran : chaque image d'une suite se dessine
+  sur les précédentes. Dans le fichier, l'écran est effacé à chaque image (`full_screen` = 0) et chaque image déjà
+  dessinée reste un calque (`BKGD`) jusqu'à la fin du plan, dans l'ordre du jeu.
+- **Cadence.** Celle du jeu quand 60 en est un multiple (4 tops → 15 images/s, 6 → 10, 10 → 6) ; sinon (8 et 9
+  tops) 60 images/s et chaque image répétée 8 ou 9 fois.
+- **Fondus depuis le noir** : champ `fade_in` de `SHTP` (4 pour les titres, 5 pour le panorama de
+  l'introduction, 3 pour le ciel et le panorama de la fin 5, 1 pour les « 1re image en fondu »).
+- **Attente de la voix** (scènes de l'introduction) : « attendre les sons » = 1.
+- **Palettes** : `PALS` avec l'entrée de `INTRO.PAL` ou `ENDGAME.PAL` ; un plan d'attente garde celle du plan
+  précédent.
+- **Musique** : numéro de morceau du jeu dans `SHTP` (0 pour l'introduction, 10 à 16 pour les fins ; 254 = arrêt).
+
+### 13.3 Ce que libRealSpace doit savoir lire
+
+1. **Archive dans une archive.** `INTRO.PAK`, `ENDGAME.PAK` et les banques de voix de `STRTSPCH.PAK` sont des
+   archives dont chaque entrée est une archive. Le fichier écrit le nom `..\..\DATA\MIDGAMES\INTRO.PAK#3` :
+   « entrée 3 d'INTRO.PAK, lue comme une archive » ; le numéro d'entrée du calque (ou du son) est alors la suite
+   dans cette archive. À lire dans `SCAnimationArchive::FindOrLoadPakArchive`.
+2. **Sous-titres.** Les `TEXE` ont la clé `STRTTEXT` ou `ENDTEXTn` et le numéro du chunk `TEXT` dans
+   `GAMEFLOW\STRTTEXT.IFF` ou `GAMEFLOW\ENDTEXTn.IFF` (`FORM BEGN`). Police 1 (`CONVFONT`), couleur 45 (valeur passée
+   à la police par le jeu ; rôle non établi), y = 160 (supposé). Comme les fichiers de Strike Commander avec
+   `--sous-titres`, la voix et le texte sont tous deux présents, alors que l'introduction du jeu n'affiche les
+   sous-titres que sans parole.
+3. **Polices, palettes et sons de Pacific Strike** chargés par `SCAnimationPlayer` à la place de ceux de Strike
+   Commander (`MIDGAMES.IFF`, `CONVFONT`).
+
+### 13.4 Limites (non exprimées dans le format)
+
+- fondus vers le noir, fondu depuis le blanc (ciel des fins 2 et 3) et depuis le sable ou d'autres couleurs ;
+- le panorama de l'introduction passe du gris à la couleur : le fichier le montre en couleur, avec un fondu depuis le
+  noir ;
+- la pause de 50 tops entre les étapes de l'introduction dépend du préchargement : elle est écrite ;
+- la voix banque 3 rang 8 de la fin 2 et de la fin 3 n'existe pas dans les données ; elle est écrite telle que le
+  jeu la demande ;
+- la fin de chaque fin (attente de la fin de la musique, puis 100 tops) n'est pas écrite.
+
+Rendu de contrôle : `--rendu` écrit un GIF par fichier, dessiné seulement à partir des plans (palette finale de
+chaque plan, sans fondus) ; les images de la fin du jeu ci-dessus en viennent.

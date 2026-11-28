@@ -1,0 +1,713 @@
+[
+ {
+  "fichier": "PS_INTRO_1.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 216,
+    "cadence": 60,
+    "secondes": 3.6,
+    "palettes": [
+     "INTRO.PAL 0"
+    ],
+    "musique": 0,
+    "fondu": 4,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "titre 1 (fondu vers le noir ensuite : non exprimé)"
+   },
+   {
+    "plan": 1,
+    "images": 216,
+    "cadence": 60,
+    "secondes": 3.6,
+    "palettes": [
+     "INTRO.PAL 0"
+    ],
+    "musique": 255,
+    "fondu": 4,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "titre 2"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [
+     "INTRO.PAL 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": true,
+    "voix": [
+     "STRTSPCH.PAK#0 0 à l'image 0"
+    ],
+    "note": "voix 0 puis fondu vers le noir (non exprimé), attente de la voix"
+   },
+   {
+    "plan": 3,
+    "images": 50,
+    "cadence": 60,
+    "secondes": 0.83,
+    "palettes": [],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "pause, écran noir"
+   },
+   {
+    "plan": 4,
+    "images": 321,
+    "cadence": 15,
+    "secondes": 21.4,
+    "palettes": [
+     "INTRO.PAL 1"
+    ],
+    "musique": 255,
+    "fondu": 5,
+    "attendre_le_son": false,
+    "voix": [
+     "STRTSPCH.PAK#0 1 à l'image 15",
+     "STRTSPCH.PAK#0 4 à l'image 80",
+     "STRTSPCH.PAK#0 5 à l'image 120",
+     "STRTSPCH.PAK#0 9 à l'image 185",
+     "STRTSPCH.PAK#0 10 à l'image 260"
+    ],
+    "note": "panorama (gris puis couleur dans le jeu : couleur seule ici)"
+   },
+   {
+    "plan": 5,
+    "images": 50,
+    "cadence": 60,
+    "secondes": 0.83,
+    "palettes": [
+     "INTRO.PAL 1"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "pause"
+   },
+   {
+    "plan": 6,
+    "images": 208,
+    "cadence": 60,
+    "secondes": 3.47,
+    "palettes": [
+     "INTRO.PAL 2"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": true,
+    "voix": [
+     "STRTSPCH.PAK#0 2 à l'image 0"
+    ],
+    "note": "scène 2"
+   },
+   {
+    "plan": 7,
+    "images": 50,
+    "cadence": 60,
+    "secondes": 0.83,
+    "palettes": [
+     "INTRO.PAL 2"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "pause"
+   },
+   {
+    "plan": 8,
+    "images": 368,
+    "cadence": 60,
+    "secondes": 6.13,
+    "palettes": [
+     "INTRO.PAL 3"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": true,
+    "voix": [
+     "STRTSPCH.PAK#0 3 à l'image 0"
+    ],
+    "note": "scène 3"
+   },
+   {
+    "plan": 9,
+    "images": 50,
+    "cadence": 60,
+    "secondes": 0.83,
+    "palettes": [
+     "INTRO.PAL 3"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "pause"
+   },
+   {
+    "plan": 10,
+    "images": 288,
+    "cadence": 60,
+    "secondes": 4.8,
+    "palettes": [
+     "INTRO.PAL 4"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": true,
+    "voix": [
+     "STRTSPCH.PAK#0 6 à l'image 0",
+     "STRTSPCH.PAK#0 7 à l'image 272"
+    ],
+    "note": "scène 4"
+   },
+   {
+    "plan": 11,
+    "images": 50,
+    "cadence": 60,
+    "secondes": 0.83,
+    "palettes": [
+     "INTRO.PAL 4"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "pause"
+   },
+   {
+    "plan": 12,
+    "images": 344,
+    "cadence": 60,
+    "secondes": 5.73,
+    "palettes": [
+     "INTRO.PAL 5"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": true,
+    "voix": [
+     "STRTSPCH.PAK#0 8 à l'image 0",
+     "STRTSPCH.PAK#3 7 à l'image 240"
+    ],
+    "note": "scène 5"
+   },
+   {
+    "plan": 13,
+    "images": 50,
+    "cadence": 60,
+    "secondes": 0.83,
+    "palettes": [
+     "INTRO.PAL 5"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "pause"
+   }
+  ],
+  "secondes": 53.8
+ },
+ {
+  "fichier": "PS_INTRO_2.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 288,
+    "cadence": 60,
+    "secondes": 4.8,
+    "palettes": [
+     "INTRO.PAL 7"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "STRTSPCH.PAK#3 0 à l'image 0",
+     "STRTSPCH.PAK#3 1 à l'image 216"
+    ],
+    "note": "dernière scène, palette 7"
+   },
+   {
+    "plan": 1,
+    "images": 336,
+    "cadence": 60,
+    "secondes": 5.6,
+    "palettes": [
+     "INTRO.PAL 6"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": true,
+    "voix": [
+     "STRTSPCH.PAK#3 2 à l'image 176"
+    ],
+    "note": "dernière scène, palette 6"
+   }
+  ],
+  "secondes": 10.4
+ },
+ {
+  "fichier": "PS_ENDING_1.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 900,
+    "cadence": 60,
+    "secondes": 15.0,
+    "palettes": [
+     "ENDGAME.PAL 6"
+    ],
+    "musique": 11,
+    "fondu": 3,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "ciel, fondu vers le noir ensuite (non exprimé)"
+   },
+   {
+    "plan": 1,
+    "images": 160,
+    "cadence": 60,
+    "secondes": 2.67,
+    "palettes": [
+     "ENDGAME.PAL 1"
+    ],
+    "musique": 255,
+    "fondu": 1,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 1, première image"
+   },
+   {
+    "plan": 2,
+    "images": 536,
+    "cadence": 60,
+    "secondes": 8.93,
+    "palettes": [
+     "ENDGAME.PAL 1"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 1, animations"
+   },
+   {
+    "plan": 3,
+    "images": 120,
+    "cadence": 60,
+    "secondes": 2.0,
+    "palettes": [
+     "ENDGAME.PAL 9"
+    ],
+    "musique": 255,
+    "fondu": 1,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 9, première image"
+   },
+   {
+    "plan": 4,
+    "images": 328,
+    "cadence": 60,
+    "secondes": 5.47,
+    "palettes": [
+     "ENDGAME.PAL 9"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 9, animations"
+   },
+   {
+    "plan": 5,
+    "images": 90,
+    "cadence": 60,
+    "secondes": 1.5,
+    "palettes": [
+     "ENDGAME.PAL 9"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "attente, puis fondu vers le noir (non exprimé)"
+   },
+   {
+    "plan": 6,
+    "images": 576,
+    "cadence": 60,
+    "secondes": 9.6,
+    "palettes": [
+     "ENDGAME.PAL 5"
+    ],
+    "musique": 255,
+    "fondu": 1,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 5, plans qui glissent"
+   },
+   {
+    "plan": 7,
+    "images": 632,
+    "cadence": 60,
+    "secondes": 10.53,
+    "palettes": [
+     "ENDGAME.PAL 5"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 5, animations"
+   }
+  ],
+  "secondes": 55.7
+ },
+ {
+  "fichier": "PS_ENDING_2.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 35,
+    "cadence": 6,
+    "secondes": 5.83,
+    "palettes": [
+     "ENDGAME.PAL 3"
+    ],
+    "musique": 15,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 3"
+   },
+   {
+    "plan": 1,
+    "images": 100,
+    "cadence": 60,
+    "secondes": 1.67,
+    "palettes": [
+     "ENDGAME.PAL 4"
+    ],
+    "musique": 254,
+    "fondu": 1,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 4, première image"
+   },
+   {
+    "plan": 2,
+    "images": 312,
+    "cadence": 60,
+    "secondes": 5.2,
+    "palettes": [
+     "ENDGAME.PAL 4"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "STRTSPCH.PAK#3 8 à l'image 0"
+    ],
+    "note": "entrée 4, animations"
+   },
+   {
+    "plan": 3,
+    "images": 900,
+    "cadence": 60,
+    "secondes": 15.0,
+    "palettes": [
+     "ENDGAME.PAL 6"
+    ],
+    "musique": 12,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "ciel (fondu depuis le blanc dans le jeu : non exprimé), fondu vers le noir ensuite (non exprimé)"
+   },
+   {
+    "plan": 4,
+    "images": 160,
+    "cadence": 60,
+    "secondes": 2.67,
+    "palettes": [
+     "ENDGAME.PAL 1"
+    ],
+    "musique": 255,
+    "fondu": 1,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 1, première image"
+   },
+   {
+    "plan": 5,
+    "images": 536,
+    "cadence": 60,
+    "secondes": 8.93,
+    "palettes": [
+     "ENDGAME.PAL 1"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 1, animations"
+   }
+  ],
+  "secondes": 39.3
+ },
+ {
+  "fichier": "PS_ENDING_3.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 100,
+    "cadence": 60,
+    "secondes": 1.67,
+    "palettes": [
+     "ENDGAME.PAL 4"
+    ],
+    "musique": 10,
+    "fondu": 1,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 4, première image"
+   },
+   {
+    "plan": 1,
+    "images": 312,
+    "cadence": 60,
+    "secondes": 5.2,
+    "palettes": [
+     "ENDGAME.PAL 4"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "STRTSPCH.PAK#3 8 à l'image 0"
+    ],
+    "note": "entrée 4, animations"
+   },
+   {
+    "plan": 2,
+    "images": 900,
+    "cadence": 60,
+    "secondes": 15.0,
+    "palettes": [
+     "ENDGAME.PAL 6"
+    ],
+    "musique": 12,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "ciel (fondu depuis le blanc dans le jeu : non exprimé), fondu vers le noir ensuite (non exprimé)"
+   },
+   {
+    "plan": 3,
+    "images": 160,
+    "cadence": 60,
+    "secondes": 2.67,
+    "palettes": [
+     "ENDGAME.PAL 1"
+    ],
+    "musique": 255,
+    "fondu": 1,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 1, première image"
+   },
+   {
+    "plan": 4,
+    "images": 536,
+    "cadence": 60,
+    "secondes": 8.93,
+    "palettes": [
+     "ENDGAME.PAL 1"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 1, animations"
+   }
+  ],
+  "secondes": 33.5
+ },
+ {
+  "fichier": "PS_ENDING_4.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 900,
+    "cadence": 60,
+    "secondes": 15.0,
+    "palettes": [
+     "ENDGAME.PAL 6"
+    ],
+    "musique": 12,
+    "fondu": 3,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "ciel, fondu vers le noir ensuite (non exprimé)"
+   },
+   {
+    "plan": 1,
+    "images": 272,
+    "cadence": 60,
+    "secondes": 4.53,
+    "palettes": [
+     "ENDGAME.PAL 2"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 2, fondu vers le noir ensuite"
+   },
+   {
+    "plan": 2,
+    "images": 160,
+    "cadence": 60,
+    "secondes": 2.67,
+    "palettes": [
+     "ENDGAME.PAL 1"
+    ],
+    "musique": 255,
+    "fondu": 1,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 1, première image"
+   },
+   {
+    "plan": 3,
+    "images": 536,
+    "cadence": 60,
+    "secondes": 8.93,
+    "palettes": [
+     "ENDGAME.PAL 1"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 1, animations"
+   },
+   {
+    "plan": 4,
+    "images": 720,
+    "cadence": 60,
+    "secondes": 12.0,
+    "palettes": [
+     "ENDGAME.PAL 8"
+    ],
+    "musique": 16,
+    "fondu": 1,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 8"
+   },
+   {
+    "plan": 5,
+    "images": 180,
+    "cadence": 60,
+    "secondes": 3.0,
+    "palettes": [
+     "ENDGAME.PAL 8"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "attente"
+   }
+  ],
+  "secondes": 46.1
+ },
+ {
+  "fichier": "PS_ENDING_5.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 321,
+    "cadence": 10,
+    "secondes": 32.1,
+    "palettes": [
+     "INTRO.PAL 1"
+    ],
+    "musique": 14,
+    "fondu": 3,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "panorama de Pearl Harbor"
+   },
+   {
+    "plan": 1,
+    "images": 456,
+    "cadence": 60,
+    "secondes": 7.6,
+    "palettes": [
+     "ENDGAME.PAL 7"
+    ],
+    "musique": 13,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 7, fondu vers le noir ensuite"
+   },
+   {
+    "plan": 2,
+    "images": 216,
+    "cadence": 60,
+    "secondes": 3.6,
+    "palettes": [
+     "ENDGAME.PAL 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 0"
+   },
+   {
+    "plan": 3,
+    "images": 21,
+    "cadence": 60,
+    "secondes": 0.35,
+    "palettes": [
+     "ENDGAME.PAL 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "pause de 30 tops au lieu de 9 (21 de plus)"
+   },
+   {
+    "plan": 4,
+    "images": 207,
+    "cadence": 60,
+    "secondes": 3.45,
+    "palettes": [
+     "ENDGAME.PAL 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 0, suite"
+   }
+  ],
+  "secondes": 47.1
+ }
+]
