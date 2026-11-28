@@ -709,10 +709,12 @@ Terrain_NotifyAdjacentPatches	endp
 ; Attributes: bp-based frame
 
 ; ==============================================================================================
-; far,73L — teste l'inclusion dans le frustum (sub_32F55) de chacun des 10 patches adjacents
-; (+0xB5) : test de visibilité des patches de terrain voisins.
+; far, 73L, LUE 2026-11-28. Ex-nom « visibilité ». TYPE DU SOL EN UN POINT : cherche parmi les
+; blocs chargés (+0B5h) celui qui contient le point (Camera_FrustumBoundsTest sur bloc + 0Ah)
+; et rend Terrain_VertexTypeAt_33B97(bloc, point) ; FFh si aucun bloc. Utilisé par
+; Terrain_AddCraterDecal_98CF0 pour choisir la texture du cratère.
 ; ==============================================================================================
-Terrain_TestAdjacentVisibility	proc far		; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+13P
+Terrain_GroundTypeAt_37A2E	proc far		; CODE XREF: Terrain_AddCraterDecal_98CF0+13P
 
 var_6		= word ptr -6
 var_4		= word ptr -4
@@ -734,7 +736,7 @@ loc_37A44:
 		jmp	short loc_37A7C
 ; ���������������������������������������������������������������������������
 
-loc_37A46:				; CODE XREF: Terrain_TestAdjacentVisibility+55j
+loc_37A46:				; CODE XREF: Terrain_GroundTypeAt_37A2E+55j
 		mov	ax, [di]
 
 loc_37A48:
@@ -760,7 +762,7 @@ loc_37A61:
 		mov	ax, [bp+var_4]
 		add	ax, 0Ah
 		push	ax
-		call	Terrain_SectorIndexSigned
+		call	Terrain_VertexTypeAt_33B97
 
 loc_37A71:
 		add	sp, 4
@@ -769,22 +771,22 @@ loc_37A74:
 		jmp	short loc_37A87
 ; ���������������������������������������������������������������������������
 
-loc_37A76:				; CODE XREF: Terrain_TestAdjacentVisibility:loc_37A5Cj
+loc_37A76:				; CODE XREF: Terrain_GroundTypeAt_37A2E:loc_37A5Cj
 		inc	[bp+var_2]
 		add	di, 2
 
-loc_37A7C:				; CODE XREF: Terrain_TestAdjacentVisibility:loc_37A44j
+loc_37A7C:				; CODE XREF: Terrain_GroundTypeAt_37A2E:loc_37A44j
 		mov	ax, [si+0B3h]
 		cmp	ax, [bp+var_2]
 		jg	short loc_37A46
 		mov	al, 0FFh
 
-loc_37A87:				; CODE XREF: Terrain_TestAdjacentVisibility:loc_37A74j
+loc_37A87:				; CODE XREF: Terrain_GroundTypeAt_37A2E:loc_37A74j
 		pop	di
 		pop	si
 		leave
 		retf
-Terrain_TestAdjacentVisibility	endp
+Terrain_GroundTypeAt_37A2E	endp
 
 
 ; ��������������� S U B	R O U T	I N E ���������������������������������������
@@ -997,11 +999,16 @@ loc_37BC6:				; CODE XREF: seg077:0653j
 ; Attributes: bp-based frame
 
 ; ==============================================================================================
-; far,60L — parcourt les patches adjacents, appelle sub_32FBC (test de distance limite) pour
-; chacun : vérification de la limite de distance sur les patches voisins de terrain.
+; far, 60L, LUE 2026-11-28. Ex-nom « test de distance ». POSE UN CRATÈRE DANS LES BLOCS DE
+; TERRAIN PROCHES de l'impact : pour chaque bloc chargé (+0B3h blocs, liste +0) que
+; Camera_DistanceLimitTest(bloc + 0Ah, point, rayon) retient,
+; Terrain_AddCraterDecal_98CF0(bloc, point, rayon, masque). Args : terrain (word_70474),
+; point, rayon (24.8), masque de l'arme. Appelants : Weapon_OnTerrainContact_A089D (arme au
+; sol) et Aircraft_OnCollision_9D910 (avion contre le sol : rayon = int16 +8 du chunk EXPL de
+; l'avion, 20 m sans EXPL ; masque 20h).
 ; ==============================================================================================
-Terrain_CheckAdjacentDistance	proc far		; CODE XREF: Aircraft_OnCollision_9D910+2A8P
-					; PlayerComponent_ComputeImpactResponse_A089D+84P
+Terrain_AddCraterToPatches_37BCA	proc far		; CODE XREF: Aircraft_OnCollision_9D910+2A8P
+					; Weapon_OnTerrainContact_A089D+84P
 
 var_E		= dword	ptr -0Eh
 var_4		= word ptr -4
@@ -1023,7 +1030,7 @@ arg_8		= word ptr  0Eh
 		jmp	short loc_37C26
 ; ���������������������������������������������������������������������������
 
-loc_37BE2:				; CODE XREF: Terrain_CheckAdjacentDistance+63j
+loc_37BE2:				; CODE XREF: Terrain_AddCraterToPatches_37BCA+63j
 		mov	ax, [di]
 		mov	[bp+var_2], ax
 		lea	ax, [bp+arg_4]
@@ -1047,11 +1054,11 @@ loc_37BE2:				; CODE XREF: Terrain_CheckAdjacentDistance+63j
 		call	VROOMM_StubThunk_6BD00
 		add	sp, 0Ah
 
-loc_37C20:				; CODE XREF: Terrain_CheckAdjacentDistance+35j
+loc_37C20:				; CODE XREF: Terrain_AddCraterToPatches_37BCA+35j
 		inc	[bp+var_4]
 		add	di, 2
 
-loc_37C26:				; CODE XREF: Terrain_CheckAdjacentDistance+16j
+loc_37C26:				; CODE XREF: Terrain_AddCraterToPatches_37BCA+16j
 		mov	ax, [si+0B3h]
 		cmp	ax, [bp+var_4]
 		jg	short loc_37BE2
@@ -1059,7 +1066,7 @@ loc_37C26:				; CODE XREF: Terrain_CheckAdjacentDistance+16j
 		pop	si
 		leave
 		retf
-Terrain_CheckAdjacentDistance	endp
+Terrain_AddCraterToPatches_37BCA	endp
 
 
 ; ��������������� S U B	R O U T	I N E ���������������������������������������

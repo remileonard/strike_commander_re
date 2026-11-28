@@ -61,7 +61,7 @@ VROOMM_StubThunk_6C5AA	endp
 ; ==============================================================================================
 VROOMM_StubThunk_6C5AF	proc far		; DATA XREF: seg339:off_6F504o
 					; seg339:off_6F520o ...
-		jmp	PlayerComponent_ComputeImpactResponse_A089D
+		jmp	Weapon_OnTerrainContact_A089D
 VROOMM_StubThunk_6C5AF	endp
 
 seg312		ends

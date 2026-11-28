@@ -1407,7 +1407,7 @@ Camera_FrustumBoundsTest	endp
 ; far,138L — calcule le delta de position par rapport à une origine puis teste la limite
 ; (+0x57) : test de distance à la limite de zone de rendu.
 ; ==============================================================================================
-Camera_DistanceLimitTest	proc far		; CODE XREF: Terrain_CheckAdjacentDistance+2BP
+Camera_DistanceLimitTest	proc far		; CODE XREF: Terrain_AddCraterToPatches_37BCA+2BP
 
 var_28		= dword	ptr -28h
 var_24		= dword	ptr -24h

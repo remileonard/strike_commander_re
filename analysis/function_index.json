@@ -7319,8 +7319,8 @@
 "sub_1069",
 "sub_1069"
 ],
-"new_name": "Terrain_SectorIndexSigned",
-"summary": "far,187L — divise une coordonnée par la taille de secteur (+9), calcule un index avec test de signe : **résolution d'index de secteur avec gestion des coordonnées négatives.**"
+"new_name": "Terrain_VertexTypeAt_33B97",
+"summary": "far, 187L, LUE 2026-11-28 (partie utile). OCTET +3 DE LA DONNÉE DU SOMMET de la grille d'un bloc le plus proche du point : coordonnées divisées par la taille de case (+9), arrondies vers le bas (négatifs) ; rang = (+41h − ligne) × (+11h − 1) + (colonne − +3Fh), × 2 ; entrée de 22 o de la table +2Fh ; → +2 → +11h → octet +3. Valeurs vues dans Terrain_AddCraterDecal_98CF0 : 1 à 6 (type du sol)."
 },
 "sub_33D4E": {
 "segment": "seg073",
@@ -7527,8 +7527,8 @@
 "sub_32F55",
 "sub_33B97"
 ],
-"new_name": "Terrain_TestAdjacentVisibility",
-"summary": "far,73L — teste l'inclusion dans le frustum (sub_32F55) de chacun des 10 patches adjacents (+0xB5) : **test de visibilité des patches de terrain voisins.**"
+"new_name": "Terrain_GroundTypeAt_37A2E",
+"summary": "far, 73L, LUE 2026-11-28. Ex-nom « visibilité ». TYPE DU SOL EN UN POINT : cherche parmi les blocs chargés (+0B5h) celui qui contient le point (Camera_FrustumBoundsTest sur bloc + 0Ah) et rend Terrain_VertexTypeAt_33B97(bloc, point) ; FFh si aucun bloc. Utilisé par Terrain_AddCraterDecal_98CF0 pour choisir la texture du cratère."
 },
 "sub_37A8B": {
 "segment": "seg077",
@@ -7566,8 +7566,8 @@
 "sub_32FBC",
 "sub_6BD00"
 ],
-"new_name": "Terrain_CheckAdjacentDistance",
-"summary": "far,60L — parcourt les patches adjacents, appelle sub_32FBC (test de distance limite) pour chacun : **vérification de la limite de distance sur les patches voisins de terrain.**"
+"new_name": "Terrain_AddCraterToPatches_37BCA",
+"summary": "far, 60L, LUE 2026-11-28. Ex-nom « test de distance ». POSE UN CRATÈRE DANS LES BLOCS DE TERRAIN PROCHES de l'impact : pour chaque bloc chargé (+0B3h blocs, liste +0) que Camera_DistanceLimitTest(bloc + 0Ah, point, rayon) retient, Terrain_AddCraterDecal_98CF0(bloc, point, rayon, masque). Args : terrain (word_70474), point, rayon (24.8), masque de l'arme. Appelants : Weapon_OnTerrainContact_A089D (arme au sol) et Aircraft_OnCollision_9D910 (avion contre le sol : rayon = int16 +8 du chunk EXPL de l'avion, 20 m sans EXPL ; masque 20h)."
 },
 "sub_37C33": {
 "segment": "seg077",
@@ -9734,7 +9734,7 @@
 "sub_5483F"
 ],
 "new_name": "Physics_AllocGroundConstraintVector",
-"summary": "far,210L — alloue/reset un vecteur (4 octets si nul) si la composante verticale (+0x10) est négative : **allocation conditionnelle d'un vecteur de correction (probable contrainte d'altitude/sol).**"
+"summary": "far, 210L, LUE 2026-11-28. Ex-résumé faux (« allocation d'un vecteur de correction »). FACTEUR DE CHARGE NÉCESSAIRE POUR SORTIR DU PIQUÉ avant le sol, écrit en dword 24.8 dans la sortie (arg_0 ; allouée de 4 octets si nulle). Args : sortie, objet (arg_4 : vitesse à +8/+C/+10, position du sous-objet [+2] à +12h, altitude +1Ah), altitude du sol (arg_6, Terrain_QueryAltitudeAt). Vitesse verticale +10h ≥ 0 (montée) : 0. θ = −Math_ElevationAngle_552E1(vitesse) = angle de piqué ; h = altitude − sol ; h ≤ 0 : 2000 (7D000h). Sinon n = v² · sin θ · tan(θ/2) / (g · h) + cos θ, avec v² = Math_DotProduct3D_5505B(vitesse, vitesse), g = 9CCh (9,8 m/s²), les deux branches h < 1 et h ≥ 1 donnant la même formule ; sin θ · tan(θ/2) ≤ 0 : 0. Lu par Cockpit_WarningsAndSeekerTone_15FD3 (via Physics_ApplyGroundHeightConstraint) : n > 4 g → alarme Betty 2."
 },
 "sub_46889": {
 "segment": "seg101",
@@ -9747,7 +9747,7 @@
 "sub_466BC"
 ],
 "new_name": "Physics_ApplyGroundHeightConstraint",
-"summary": "far,57L — interroge l'altitude du terrain (Terrain_QueryAltitudeAt, seg077) à la position d'un objet, applique une contrainte via sub_466BC : **contrainte de hauteur sol pour la physique de vol (terrain-following / évitement de collision avec le sol) — connecte le moteur physique JDYN au système de terrain.**"
+"summary": "far, 57L, LUE 2026-11-28. Ex-résumé faux (« contrainte de hauteur sol pour la physique »). Lit l'altitude du sol sous l'objet (Terrain_QueryAltitudeAt à la position du sous-objet [+2]+12h) et rend dans la sortie (arg_0) le FACTEUR DE CHARGE NÉCESSAIRE POUR SORTIR DU PIQUÉ avant ce sol, calculé par Physics_AllocGroundConstraintVector. Appelants : Cockpit_WarningsAndSeekerTone_15FD3 (alarme Betty 2 au-delà de 4 g, après 2 images de mission) et seg002:0EB1."
 },
 "sub_4696C": {
 "segment": "seg102",
@@ -32531,7 +32531,7 @@
 "sub_2062D"
 ],
 "new_name": "Video_InitShakeEffect_85D95",
-"summary": "far, combine `Resource_InitTwoChannels` et `Video_SetHorizontalShake` — initialisation d'un effet de tremblement d'écran (impact/explosion)."
+"summary": "far, combine `SoundFX_StopSeekerTones_15138` (ex-Resource_InitTwoChannels : arrêt des tonalités du missile) et `Video_SetHorizontalShake` — initialisation d'un effet de tremblement d'écran (impact/explosion)."
 },
 "sub_85DB3": {
 "segment": "ovr246",
@@ -37424,8 +37424,8 @@
 "sub_5C832",
 "sub_5C832"
 ],
-"new_name": "Terrain_ComputeVisibilityAndAltitude_98CF0",
-"summary": "⭐⚠️ far, 438 lignes, NON DÉTAILLÉE — combine `Terrain_TestAdjacentVisibility` et `Terrain_QueryAltitudeAt` (répété) — calcul de visibilité et d'altitude du terrain, lié au pipeline `Render_TerrainPipelineMain` (seg074). Candidat pour session dédiée."
+"new_name": "Terrain_AddCraterDecal_98CF0",
+"summary": "far, 438L, LUE 2026-11-28. Ex-nom faux (« visibilité et altitude »). POSE UN CRATÈRE : un triangle texturé couché sur le terrain, dans un anneau de 20 cratères (byte_6EA15, 0 à 19, repart à 0 après 19). Args : bloc de terrain (arg_0), point d'impact (arg_2 : c0 = +0, c1 = +4), rayon r (arg_4, 24.8), masque de l'arme (arg_8 = 1 << (identifiant − 1)). (1) Type du sol au point = Terrain_GroundTypeAt_37A2E ; 0 → rien. (2) Option byte_7234B à 0 → rien. (3) Masque : 10h (MK-20) → famille 3 ; 40h (Durandal) → famille 6 ; 1, 2, 4, 8, 20h (MK-82, et le crash d'un avion), 80h, 100h, 200h, 400h → famille 0 ; autre (800h = 20 mm) → rien. (4) Trois sommets de 30 octets (+0/+4/+8 position, copie en +11h/+15h/+19h, +1Dh = FFh), dans le plan horizontal : (c0 + r, c1 + 1,859 r), (c0 + r, c1 − r), (c0 − 1,859 r, c1 − r) (1DCh = 1,859) ; altitude de chaque sommet = Terrain_QueryAltitudeAt en ce point. (5) Face de 30 octets (word_7259E + 30 × rang) : type du sol ≤ 3 → coordonnées de texture (2, 1), (63, 1), (63, 62) ; > 3 → (0, 1), (0, 62), (61, 62) ; +1Ch = 0, +1Dh = 2 ; texture = famille + 20 (type 1 ou 6), + 21 (type 2 ou 5), + 19 (type 3 ou 4), prise dans les tables de textures du terrain word_7254E (6 o, word_7254A entrées) puis word_72550 (12 o) → +14h. (6) byte [54FCh + rang] = 5. Appelée par Terrain_AddCraterToPatches_37BCA."
 },
 "sub_99120": {
 "segment": "ovr291",
@@ -40160,8 +40160,8 @@
 "sub_5554E",
 "sub_576E5"
 ],
-"new_name": "PlayerComponent_ComputeImpactResponse_A089D",
-"summary": "⚠️ far, 202 lignes, NON DÉTAILLÉE — combine sub_2E3C, sub_37BCA, `Trigger_TimedRangedSpawnOnce`-style test de portée (sub_378CA, seg109), `Formation_ComputeGeometryHelper_56D43` (seg116), `Missile_ComputeDirectionVector2D_5554E` (seg116), `Matrix_ApplyToVectorZ_576E5` (seg116) — probable calcul de réponse géométrique d'un composant à un impact (position/orientation après dommage). Candidat pour session dédiée."
+"new_name": "Weapon_OnTerrainContact_A089D",
+"summary": "far, 202L, LUE 2026-11-28. Ex-nom « réponse d'un composant à un impact ». CONTACT D'UNE ARME AVEC UN OBJET : rien si l'objet n'est pas « TERRAIN » (comparaison de 8 octets de son nom). Sinon, sauf canon 20 mm (masque +4Bh = 800h) : rayon = int16 +8 du chunk EXPL du modèle (+19h), Terrain_AddCraterToPatches_37BCA(terrain, position, rayon, masque) ; altitude recalée sur le sol si l'arme est dessous ; orientation de l'arme refaite (Formation_ComputeGeometryHelper_56D43, Missile_ComputeDirectionVector2D_5554E, méthode +40h). Rend 1."
 },
 "sub_A0A00": {
 "segment": "seg436",

@@ -1011,10 +1011,13 @@ Terrain_SectorStreamMain	endp
 ; Attributes: bp-based frame
 
 ; ==============================================================================================
-; far,187L — divise une coordonnée par la taille de secteur (+9), calcule un index avec test
-; de signe : résolution d'index de secteur avec gestion des coordonnées négatives.
+; far, 187L, LUE 2026-11-28 (partie utile). OCTET +3 DE LA DONNÉE DU SOMMET de la grille d'un
+; bloc le plus proche du point : coordonnées divisées par la taille de case (+9), arrondies
+; vers le bas (négatifs) ; rang = (+41h − ligne) × (+11h − 1) + (colonne − +3Fh), × 2 ; entrée
+; de 22 o de la table +2Fh ; → +2 → +11h → octet +3. Valeurs vues dans
+; Terrain_AddCraterDecal_98CF0 : 1 à 6 (type du sol).
 ; ==============================================================================================
-Terrain_SectorIndexSigned	proc far		; CODE XREF: Terrain_TestAdjacentVisibility+3EP
+Terrain_VertexTypeAt_33B97	proc far		; CODE XREF: Terrain_GroundTypeAt_37A2E+3EP
 
 var_9C		= word ptr -9Ch
 var_6C		= word ptr -6Ch
@@ -1064,17 +1067,17 @@ arg_2		= word ptr  8
 		jmp	short loc_33BD4
 ; ���������������������������������������������������������������������������
 
-loc_33BD2:				; CODE XREF: Terrain_SectorIndexSigned+34j
+loc_33BD2:				; CODE XREF: Terrain_VertexTypeAt_33B97+34j
 		xor	ax, ax
 
-loc_33BD4:				; CODE XREF: Terrain_SectorIndexSigned+39j
+loc_33BD4:				; CODE XREF: Terrain_VertexTypeAt_33B97+39j
 		or	al, al
 		jz	short loc_33BE0
 
 loc_33BD8:
 		sub	[bp+var_8], 100h
 
-loc_33BE0:				; CODE XREF: Terrain_SectorIndexSigned+3Fj
+loc_33BE0:				; CODE XREF: Terrain_VertexTypeAt_33B97+3Fj
 		mov	eax, [si+9]
 		mov	[bp+var_14], eax
 		mov	eax, [bp+var_8]
@@ -1095,15 +1098,15 @@ loc_33BE0:				; CODE XREF: Terrain_SectorIndexSigned+3Fj
 		jmp	short loc_33C25
 ; ���������������������������������������������������������������������������
 
-loc_33C23:				; CODE XREF: Terrain_SectorIndexSigned+85j
+loc_33C23:				; CODE XREF: Terrain_VertexTypeAt_33B97+85j
 		xor	ax, ax
 
-loc_33C25:				; CODE XREF: Terrain_SectorIndexSigned+8Aj
+loc_33C25:				; CODE XREF: Terrain_VertexTypeAt_33B97+8Aj
 		or	al, al
 		jz	short loc_33C31
 		add	[bp+var_4], 100h
 
-loc_33C31:				; CODE XREF: Terrain_SectorIndexSigned+90j
+loc_33C31:				; CODE XREF: Terrain_VertexTypeAt_33B97+90j
 		mov	eax, [si+9]
 		mov	[bp+var_20], eax
 		mov	eax, [bp+var_4]
@@ -1200,7 +1203,7 @@ loc_33D41:
 		pop	si
 		leave
 		retf
-Terrain_SectorIndexSigned	endp
+Terrain_VertexTypeAt_33B97	endp
 
 
 ; ��������������� S U B	R O U T	I N E ���������������������������������������
@@ -2101,8 +2104,8 @@ loc_34580:
 		retf
 ; ���������������������������������������������������������������������������
 
-loc_34595:				; DATA XREF: Terrain_SectorIndexSigned+134o
-					; Terrain_SectorIndexSigned+14Eo ...
+loc_34595:				; DATA XREF: Terrain_VertexTypeAt_33B97+134o
+					; Terrain_VertexTypeAt_33B97+14Eo ...
 		push	bp
 		mov	bp, sp
 		mov	dx, [bp+6]
