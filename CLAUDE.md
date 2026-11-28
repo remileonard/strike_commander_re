@@ -296,6 +296,7 @@ strike_commander_re/
 │   │                                  ; DEBUG_A_TRAITER.md : points à traiter pour déboguer Pacific Strike dans libRealSpace
 │   │                                  ; OUTILS_MISSION.md : outils du rapport de mission (ps_mission_dump.py, ps_mission_map.py)
 │   │                                  ; IMPL_PS_MIDGAMES.md : à porter, introduction et fins dans libRealSpace (archives « #k », textes BEGN, PSAnimationPlayer)
+│   │                                  ; PACIFIC_MENU.md : menu principal (OPTSHPS.PAK 85 / 86, 6 boutons et touches, retour à l'intro, choix)
 │   │                                  ; PACIFIC_CINEMATIQUES.md : cinématiques hors vol (voyage départ / carte / arrivée, pont du
 │   │                                  porte-avions à l'aller et au retour, funérailles, introduction, fin du jeu), MAPDATA.IFF, fichiers pour SCAnimationArchive (§ 13)
 │   ├── wings/                       analyse de WINGS_OF.EXE (Wings of Glory, --exe wings) : README.md, noms repris de
@@ -411,6 +412,7 @@ strike_commander_re/
     │                                  (SCAnimationArchive) → analysis/pacific/midgames_iff/ (PS_INTRO_*.IFF, PS_ENDING_*.IFF, plans.json)
     ├── ps_midgame_ref/              introduction et fins dans libRealSpace : fichiers modifiés (SCAnimationArchive, RSMidgame,
     │                                  PSAnimationPlayer, PSGameFlow, main.cpp), build.sh, ps_midgame_test — pacific/IMPL_PS_MIDGAMES.md
+    ├── ps_menu_render.py            menu principal de Pacific Strike : image de référence (PNG) — pacific/PACIFIC_MENU.md
     ├── ps_midgame_render.py         cinématiques hors vol de Pacific Strike : rendu de référence (GIF / PNG) du départ, de l'arrivée,
     │                                  des funérailles, du pont (aller et retour), de l'introduction et des cartes de MAPDATA.IFF — pacific/PACIFIC_CINEMATIQUES.md
     ├── ps_mission_dump.py           mission de Pacific Strike → texte et JSON (zones, points, objets, scènes, programmes) ;
