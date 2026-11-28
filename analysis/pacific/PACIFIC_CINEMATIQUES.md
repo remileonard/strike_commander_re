@@ -23,6 +23,7 @@ autres, `MIDGAME_SYSTEM.md`). Ses animations hors vol sont six petites séquence
 | 4 | dans le hangar, l'ascenseur monte l'avion vers le pont d'envol | `LAUNCH_MISSION` (22) | *`Deck_PlayLaunch_D9A80`* | `MIDGAMES\BACKGRND.PAK`, `MIDGAMES\ELEVATOR.PAK`, `MIDGAMES\<avion>.PAK`, `MIDGAMES\SKYWISE.PAK`, `GAMEFLOW\OPTSHPS.PAK`, `GAMEFLOW\STRTSPCH.PAK` |
 | 5 | l'ascenseur redescend l'avion dans le hangar | fin d'un vol (§ 5.3) | *`Deck_PlayReturn_DA5B0`* | mêmes fichiers que 4, sans `OPTSHPS` ni `STRTSPCH` |
 | 6 | funérailles en mer | `PLAY_ENDING` (2), argument hors de 1 à 5 | `Gameflow_PlayFuneral_E4EBB` → *`Funeral_Play_E4C5A`* | `MIDGAMES\FUNERAL.PAK`, `MIDGAMES\FUNERAL.PAL`, `GAMEFLOW\STRTSPCH.PAK` |
+| 7 | introduction | menu principal, une seule fois (§ 11) | *`Intro_Play_D6C6E`* | `MIDGAMES\INTRO.PAK`, `MIDGAMES\INTRO.PAL`, `GAMEFLOW\STRTSPCH.PAK`, `GAMEFLOW\STRTTEXT.IFF`, conversations 182 et 183 |
 
 `PLAY_SHOT` (8, `Gameflow_PlayShot_C7A2C`, `OPTIONS.IFF` : `ESTB`, `SHOT`…) affiche les plans fixes du déroulement ; il
 n'a pas été relu ici (§ 7).
@@ -32,8 +33,8 @@ Les noms de fichiers sont formés par `Path_BuildComposite` à partir d'une tabl
 les fichiers présents dans `PACIFIC.DAT` : dossier 1 = `GAMEFLOW`, 3 = `FONTS`, 4 = `MIDGAMES` ; extension 80 = `.PAK`,
 81 = `.IFF`, 83 = `.SHP`, 84 = `.PAL`.
 
-`MIDGAMES` contient aussi `INTRO.PAK` / `INTRO.PAL` (8 entrées) et `ENDGAME.PAK` / `ENDGAME.PAL` (10 entrées), dans un
-autre format que les suites d'images ci-dessous : l'introduction et la fin du jeu, à voir avec le menu principal.
+`MIDGAMES` contient aussi `INTRO.PAK` / `INTRO.PAL` (8 entrées, l'introduction, § 11) et `ENDGAME.PAK` / `ENDGAME.PAL`
+(10 entrées, la fin du jeu, pas encore lue) : chaque entrée y est elle-même une archive PAK de suites d'images.
 
 ## 2. Ce qui est commun
 
@@ -421,6 +422,22 @@ l'écran, c'est la prochaine fonction à lire.
 | `sub_5EFE1` | `Voice_Stop_5EFE1` | arrête le son |
 | `sub_D5289` | `StartSpeech_Play_D5289` | joue un rang d'une banque de `STRTSPCH` |
 | `sub_6AB8C` | `Shape_ImageCount_6AB8C` | nombre d'images d'une forme |
+| `sub_D6C6E` | `Intro_Play_D6C6E` | l'introduction (§ 11) |
+| `sub_D61AC` | `Intro_PlayTitles_D61AC` | scène 0 : les deux titres |
+| `sub_D649D` | `Intro_PlayPanorama_D649D` | scène 1 : panorama de Pearl Harbor |
+| `sub_D56C6` | `Intro_PlayScene2_D56C6` | scène 2 |
+| `sub_D5D0D` | `Intro_PlayScene3_D5D0D` | scène 3 |
+| `sub_D5868` | `Intro_PlayScene4_D5868` | scène 4 |
+| `sub_D5EAF` | `Intro_PlayScene5_D5EAF` | scène 5 |
+| `sub_D68B6` | `Intro_PlayFinale_D68B6` | dernière scène (entrées 7 et 6) |
+| `sub_D5BA8` | `Intro_PlayEntry7_D5BA8` | entrée 7 seule ; appelant non trouvé |
+| `sub_D5548` | `Intro_PlayAnimations_D5548` | joue une suite d'animations dans la fenêtre du haut, 8 tops par image |
+| `sub_D53FA` | `IntroPak_LoadScene_D53FA` | charge les animations d'une entrée-archive |
+| `sub_D54F6` | `Intro_PreloadScenes_D54F6` | charge d'avance les 8 scènes s'il y a assez de mémoire |
+| `sub_D50D3` | `Intro_LoadSpeech_D50D3` | charge les 19 voix |
+| `sub_D52F4` | `Intro_PlaySpeech_D52F4` | joue une des 19 voix |
+| `sub_D4FA0` | `Intro_LoadSubtitles_D4FA0` | lit les sous-titres de `STRTTEXT.IFF` |
+| `sub_60CD9` | `Palette_BuildGrayscale_60CD9` | palette affichée et sa version en gris |
 
 ## 9. Vérifications sur les données et rendu de référence
 
@@ -446,3 +463,129 @@ retour au hangar n'a pas d'équivalent. `SCAnimationPlayer` joue les plans `MIDG
 fondus) des cinématiques de Strike Commander ; les séquences 1, 3, 4, 5 et 6 sont des suites d'animations plein écran
 avec une palette et des fondus, et entrent dans ce modèle. La carte du trajet (2) est un dessin à part (fenêtre qui
 défile, tracé progressif, textes) ; aucune classe actuelle ne fait ce dessin.
+
+## 11. Introduction (*`Intro_Play_D6C6E`*)
+
+### 11.1 Quand elle est jouée
+
+Par la fonction pas encore nommée `sub_C9750` (ovr362, 1 052 lignes, qui porte les textes du menu principal : à lire
+avec le menu), avant l'affichage du menu : seulement si Échap n'a pas été posé et une seule fois par lancement du jeu
+(`byte_7A178` passe à 1). L'introduction efface le drapeau 2128.
+
+### 11.2 Données
+
+`INTRO.PAK` : 8 entrées, chacune une archive PAK dont chaque entrée est une suite d'images (entrées compressées comme
+le reste de `PACIFIC.DAT`). `INTRO.PAL` : 8 palettes complètes, une par entrée.
+
+| Entrée | Suites | Images | Contenu |
+|---|---|---|---|
+| 0 | 2 | 1 et 1 | deux images plein écran : « Origin presents », puis « Pacific Strike » |
+| 1 | 2 | 1 et 1 | deux moitiés de 320 × 128 d'un panorama de Pearl Harbor (640 × 128) |
+| 2 | 2 | 26 | pont d'un porte-avions japonais, avions au départ |
+| 3 | 11 | 46 | décollage vu depuis le pont |
+| 4 | 8 | 36 | avions en formation |
+| 5 | 12 | 43 | navires à quai, attaque |
+| 6 | 5 | 42 | avions mitraillés sur un terrain |
+| 7 | 2 | 36 | un chasseur arrive face à la caméra |
+
+`STRTSPCH.PAK` : *`Intro_LoadSpeech_D50D3`* charge 19 voix : banque 0 rangs 0 à 10 → voix 0 à 10, banque 3 rangs 0 à 7
+→ voix 11 à 18. *`Intro_PlaySpeech_D52F4`*(n) arrête la voix en cours et joue la voix n, si la parole est active.
+
+`STRTTEXT.IFF` : `FORM BEGN`, un chunk `TEXT` par sous-titre (au plus 20), lus par *`Intro_LoadSubtitles_D4FA0`* :
+
+| Texte | Contenu |
+|---|---|
+| 0 | December 7, 1941.  A day that will live in infamy. |
+| 1 | On this last Sunday of peace, our sailors and airmen are caught without warning. |
+| 2 | Spies have told the Japanese where to find the American ships. |
+| 3 | Moored in the harbor, the great ships are defenseless. |
+| 4 | Undetected, the Japanese fleet floats into American waters. |
+| 5 | At last in position, the Japanese launch their surprise attack! |
+| 6 | Wave after Wave of enemy bombers take off... |
+| 7 | Their target... |
+| 8 | PEARL HARBOR! |
+
+(Dans le fichier, les textes 1 à 5 portent des retours à la ligne doubles.)
+
+**Sous-titres ou voix, jamais les deux** : les sous-titres ne sont chargés et écrits que si la parole est coupée ou
+sans pilote (`byte_7D180` = 0). Ils sont écrits avec `CONVFONT` dans la zone (0, 152) – (319, 199), effacée avant
+chaque texte ; les images sont dessinées dans la fenêtre (0, 0) – (319, 151).
+
+### 11.3 Le déroulement
+
+```
+police CONVFONT ; si pas de parole : cadre des sous-titres, STRTTEXT.IFF
+voix chargées
+préchargement des 8 scènes si la mémoire libre dépasse 3 500 000 octets (deux touches pendant le chargement l'arrêtent)
+8 palettes d'INTRO.PAL
+étape 0 : morceau 0, scène 0
+étape 1 : scène 1
+étape 2 : scène 2
+étape 3 : scène 3
+étape 4 : scène 4
+étape 5 : scène 5
+étape 6 : conversation 182
+étape 7 : rien
+étape 8 : dernière scène
+étape 9 : conversation 183
+après chaque étape, si les scènes ont été préchargées : 50 tops de pause (pas après les étapes 7 et 8)
+une touche de sortie dans une scène : fin de l'introduction ; voix arrêtée
+```
+Les conversations 182 et 183 sont des conversations de `CONV.PAK` (au bar : « This exercise is so authentic... »,
+« This means war! »…), jouées par `Gameflow_PlayConversation_C781E`.
+
+### 11.4 Les scènes
+
+**Scène 0, les titres (*`Intro_PlayTitles_D61AC`*).** Écran noir. Image 0 dessinée, fondu du noir vers la palette 0
+(clé 3), puis vers le noir (clé 4). Image 1, fondu vers la palette 0 (clé 5), voix 0, fondu complet vers le noir.
+Attente de la fin de la voix. Chaque étape de ces fondus envoie la palette en 4 morceaux, chacun après une attente du
+balayage vertical : la durée dépend de l'écran (environ 4 / 70 s par étape à 70 Hz, au plus 63 étapes).
+
+**Scène 1, le panorama (*`Intro_PlayPanorama_D649D`*).** Palette 1 envoyée, puis *`Palette_BuildGrayscale_60CD9`* lit
+la palette affichée et en fait une version en gris : gris = (R × 11 + G × 59 + B × 30) / 100. Écran noir. Les deux
+moitiés défilent : moitié 0 en (c − 320, 24), moitié 1 en (c, 24), c de 320 à 0, une image tous les 4 tops (321 images,
+environ 21 secondes). Pendant le défilement :
+
+| c | Événement |
+|---|---|
+| 305 | voix 1 |
+| 304 et moins | fondu du noir vers le gris, une étape par image, jusqu'à sa fin |
+| 270 | sous-titre 0 |
+| 240 | voix 4 |
+| 210 | sous-titre 1 |
+| 200 | voix 5 |
+| 169 et moins | fondu vers la palette en couleur, une étape par image |
+| 150 | sous-titre 2 |
+| 135 | voix 9 |
+| 70 | sous-titre 3 |
+| 60 | voix 10 |
+
+Le panorama apparaît donc en noir et blanc et se colore dans sa seconde moitié.
+
+**Scènes 2 à 5.** Toutes les suites de l'entrée en calques animés en (0, 24), jouées l'une après l'autre, une image
+tous les 8 tops (7,5 images/s), palette envoyée d'un coup :
+
+| Scène | Fonction | Entrée et palette | Voix | Sous-titre | Événements |
+|---|---|---|---|---|---|
+| 2 | *`Intro_PlayScene2_D56C6`* | 2 | 2 | 4 | |
+| 3 | *`Intro_PlayScene3_D5D0D`* | 3 | 3 | 5 | |
+| 4 | *`Intro_PlayScene4_D5868`* | 4 | 6 | 6 | image 27 : sous-titre 7 ; image 35 : voix 7 |
+| 5 | *`Intro_PlayScene5_D5EAF`* | 5 | 8 | 8 | image 31 : voix 18 |
+
+Chaque scène attend la fin de sa voix avant de rendre la main.
+
+**Dernière scène (*`Intro_PlayFinale_D68B6`*).** Suites de l'entrée 7 puis de l'entrée 6, en (0, 24), 8 tops par
+image ; palette 7, voix 11 ; image 27 : voix 12 ; image 36 : palette 6 (l'entrée 7 a 36 images : le changement tombe au
+début de l'entrée 6) ; image 58 : voix 13.
+
+![Introduction : titres, panorama en gris puis en couleur, scènes 2 à 5, dernière scène](images/ps_intro.png)
+
+Rendu complet : `tools/ps_midgame_render.py --donnees <DATA> intro <sortie.gif>` (sans conversations, sous-titres ni
+voix ; fondus rejoués ; environ 62 secondes).
+
+### 11.5 Écarts possibles avec libRealSpace
+
+Aucune classe de libRealSpace ne joue cette introduction aujourd'hui (rien ne lit `INTRO.PAK` ni `STRTTEXT.IFF`). Les
+scènes 2 à 5 et la dernière sont des suites d'animations comme celles du § 2 ; les titres et le panorama demandent des
+fondus de palette et un défilement.
+

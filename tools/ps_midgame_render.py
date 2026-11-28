@@ -12,6 +12,8 @@ Séquences :
     return [--avion RANG]            GIF : retour au hangar (enregistrement puis lecture à l'envers)
     map N                            PNG : carte N de MAPDATA.IFF en entier (640 × 480) avec le trajet complet
     deck [--avion RANG]              PNG : une image du départ par calque du pont, tous les calques affichés
+    intro                            GIF : l'introduction (Intro_Play_D6C6E), scènes 0 à 5 et 8, sans les deux
+                                     conversations ni les sous-titres ; fondus de palette rejoués
 
 Ce que l'outil reproduit (lecture des fonctions du jeu) :
   - une entrée de PAK = une suite d'images ; image k dessinée à l'image de scène k, toutes les images ;
@@ -30,6 +32,7 @@ import sys
 from PIL import Image
 
 import sc_data
+from pkware_dcl import explode
 from sc_data import draw_image, pak_entry, palette_block
 
 PLANES = [
@@ -309,6 +312,139 @@ def draw_deck(data, rank, out):
     print(out)
 
 
+def sub_pak(b):
+    """Entrées d'une archive PAK contenue dans une entrée (INTRO.PAK : une archive par scène)."""
+    first = struct.unpack_from('<I', b, 4)[0] & 0x1FFFFFFF
+    n = (first - 4) // 4
+    raw = [struct.unpack_from('<I', b, 4 + 4 * i)[0] for i in range(n)]
+    offs = [r & 0x1FFFFFFF for r in raw]
+    out = []
+    for i in range(n):
+        end = offs[i + 1] if i + 1 < n else len(b)
+        r = b[offs[i]:end]
+        if raw[i] >> 29 == 3 and r[4:6] == b'\x00\x06':
+            r = explode(r[4:])
+        out.append(r)
+    return out
+
+
+def vga_palette(block):
+    """Palette VGA 6 bits, 256 couleurs (liste de 768 valeurs 0 à 63)."""
+    first, count, rgb = palette_block(block)
+    pal = [0] * 768
+    for i in range(count * 3):
+        pal[first * 3 + i] = rgb[i]
+    return pal
+
+
+def to_rgb8(pal):
+    return [(v << 2) | (v >> 4) for v in pal]
+
+
+class Fade:
+    """Palette_StepTowardTarget_DFBEF : chaque composante avance de 1 vers la cible ; nombre d'étapes = plus grand
+    écart ; accumulateurs à la moitié ; une composante avance quand son accumulateur dépasse le nombre d'étapes."""
+
+    def __init__(self, current, target):
+        self.delta = [abs(t - c) for c, t in zip(current, target)]
+        self.sign = [1 if t > c else -1 for c, t in zip(current, target)]
+        self.steps = max(self.delta)
+        self.acc = [self.steps // 2] * len(current)
+        self.left = self.steps
+
+    def step(self, pal):
+        if self.left == 0:
+            return False
+        self.left -= 1
+        for i, d in enumerate(self.delta):
+            self.acc[i] += d
+            if self.acc[i] > self.steps:
+                self.acc[i] -= self.steps
+                pal[i] += self.sign[i]
+        return True
+
+
+def gray_of(pal):
+    """sub_60CD9 : gris = (R × 11 + G × 59 + B × 30) / 100 (poids lus tels quels dans le code)."""
+    out = []
+    for i in range(256):
+        r, g, b = pal[3 * i:3 * i + 3]
+        v = (r * 11 + g * 59 + b * 30) // 100
+        out += [v, v, v]
+    return out
+
+
+RETRACE = 1000 / 70
+
+
+def play_intro(data, out):
+    mid = os.path.join(data, 'MIDGAMES')
+    scenes = [sub_pak(pak_entry(os.path.join(mid, 'INTRO.PAK'), k)) for k in range(8)]
+    pals = [vga_palette(pak_entry(os.path.join(mid, 'INTRO.PAL'), k)) for k in range(8)]
+    frames = []
+
+    def shot(screen, pal, ms):
+        frames.append((bytes(screen), to_rgb8(pal), ms))
+
+    black = [0] * 768
+    # Scène 0 (Intro_PlayTitles_D61AC) : deux images fixes, fondus depuis et vers le noir.
+    for k in (0, 1):
+        screen = bytearray(320 * 200)
+        draw_image(screen, 320, 200, scenes[0][k], 0, 0, 0)
+        pal = list(black)
+        f = Fade(pal, pals[0])
+        while f.step(pal):
+            shot(screen, pal, 4 * RETRACE)
+        f = Fade(pal, black)
+        while f.step(pal):
+            shot(screen, pal, 4 * RETRACE)
+    # Scène 1 (Intro_PlayPanorama_D649D) : défilement de 640 × 128, noir puis gris puis couleur.
+    color = pals[1]
+    gray = gray_of(color)
+    pal = list(black)
+    fade_gray = Fade(pal, gray)
+    fade_color = None
+    gray_done = False
+    for si in range(320, -1, -1):
+        screen = bytearray(320 * 200)
+        draw_image(screen, 320, 200, scenes[1][0], 0, si - 320, 24)
+        draw_image(screen, 320, 200, scenes[1][1], 0, si, 24)
+        if si < 305 and not gray_done:
+            if not fade_gray.step(pal):
+                gray_done = True
+        if si < 170:
+            if fade_color is None:
+                fade_color = Fade(pal, color)
+            fade_color.step(pal)
+        shot(screen, pal, 4 * 1000 / 60)
+
+    def simple(entries, palette, changes=None):
+        seq = Seq(entries)
+        screen = bytearray(320 * 200)
+        pal = palette
+        n = 0
+        while not seq.finished():
+            n += 1
+            seq.draw(screen, 0, 24)
+            shot(screen, pal, 8 * 1000 / 60)
+            seq.advance()
+            if changes and n in changes:
+                pal = changes[n]
+
+    # Scènes 2 à 5 : une archive chacune, palette 2 à 5, 8 tops par image.
+    for k in (2, 3, 4, 5):
+        simple(scenes[k], pals[k])
+    # Scène 8 (Intro_PlayFinale_D68B6) : archive 7 puis archive 6 ; palette 7, puis 6 à l'image 36.
+    simple(scenes[7] + scenes[6], pals[7], {36: pals[6]})
+    ims = []
+    for screen, pal, ms in frames:
+        im = Image.frombytes('P', (320, 200), screen)
+        im.putpalette(pal)
+        ims.append(im.convert('RGB'))
+    ims[0].save(out, save_all=True, append_images=ims[1:], duration=[int(ms) for _, _, ms in frames], loop=0)
+    print(out, len(frames), 'images')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--donnees', required=True)
@@ -331,6 +467,8 @@ def main():
         play_return(data, a.avion, out)
     elif a.sequence == 'map':
         draw_map(data, int(a.args[0]), out)
+    elif a.sequence == 'intro':
+        play_intro(data, out)
     elif a.sequence == 'deck':
         draw_deck(data, a.avion, out)
     else:

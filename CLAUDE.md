@@ -296,7 +296,7 @@ strike_commander_re/
 │   │                                  ; DEBUG_A_TRAITER.md : points à traiter pour déboguer Pacific Strike dans libRealSpace
 │   │                                  ; OUTILS_MISSION.md : outils du rapport de mission (ps_mission_dump.py, ps_mission_map.py)
 │   │                                  ; PACIFIC_CINEMATIQUES.md : cinématiques hors vol (voyage départ / carte / arrivée, pont du
-│   │                                  porte-avions à l'aller et au retour, funérailles), format de MAPDATA.IFF, noms proposés
+│   │                                  porte-avions à l'aller et au retour, funérailles, introduction), format de MAPDATA.IFF, noms proposés
 │   ├── wings/                       analyse de WINGS_OF.EXE (Wings of Glory, --exe wings) : README.md, noms repris de
 │   │                                  PACIFIC, STRIKE et OPTEST (match_functions.py), annotated_segments/ ;
 │   │                                  WINGS_OF_GLORY.html = version illustrée (archives, déroulement, GLORY.EXE, terrain, missions)
@@ -407,7 +407,7 @@ strike_commander_re/
     ├── exe_paths.py                 chemins par exécutable ; tous les outils ci-dessous
     │                                  prennent --exe optest (défaut strike)
     ├── ps_midgame_render.py         cinématiques hors vol de Pacific Strike : rendu de référence (GIF / PNG) du départ, de l'arrivée,
-    │                                  des funérailles, du pont (aller et retour) et des cartes de MAPDATA.IFF — pacific/PACIFIC_CINEMATIQUES.md
+    │                                  des funérailles, du pont (aller et retour), de l'introduction et des cartes de MAPDATA.IFF — pacific/PACIFIC_CINEMATIQUES.md
     ├── ps_mission_dump.py           mission de Pacific Strike → texte et JSON (zones, points, objets, scènes, programmes) ;
     │                                  ps_mission_map.py : cartes PNG (terrain, zones, objets, trajets) — analysis/pacific/OUTILS_MISSION.md
     │                                  ; ps_mission_viewer.py : visionneuse Tkinter autonome des 51 missions (carte, scripts cliquables,
