@@ -406,6 +406,8 @@ strike_commander_re/
 └── tools/
     ├── exe_paths.py                 chemins par exécutable ; tous les outils ci-dessous
     │                                  prennent --exe optest (défaut strike)
+    ├── ps_midgame_render.py         cinématiques hors vol de Pacific Strike : rendu de référence (GIF / PNG) du départ, de l'arrivée,
+    │                                  des funérailles, du pont (aller et retour) et des cartes de MAPDATA.IFF — pacific/PACIFIC_CINEMATIQUES.md
     ├── ps_mission_dump.py           mission de Pacific Strike → texte et JSON (zones, points, objets, scènes, programmes) ;
     │                                  ps_mission_map.py : cartes PNG (terrain, zones, objets, trajets) — analysis/pacific/OUTILS_MISSION.md
     │                                  ; ps_mission_viewer.py : visionneuse Tkinter autonome des 51 missions (carte, scripts cliquables,

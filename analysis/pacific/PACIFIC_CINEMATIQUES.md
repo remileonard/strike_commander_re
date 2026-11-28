@@ -2,8 +2,8 @@
 
 Rédigé le 2026-11-28, à la demande de Rémi, pour préparer leur portage dans libRealSpace. Lu dans
 `analysis/pacific/annotated_segments/` (ovr378, ovr384, ovr385, ovr397, seg142, seg154, ovr373, ovr392, ovr393).
-Les données (`PACIFIC.DAT`) n'étaient pas disponibles pendant cette lecture : rien ici n'a été vérifié sur les fichiers
-(voir § 9).
+Vérifié le même jour sur `PACIFIC.DAT` (fichiers, nombre d'images, `MAPDATA.IFF`, `STRING.IFF`) et par un rendu de
+référence de chaque séquence (`tools/ps_midgame_render.py`, § 9).
 
 **Les noms en italique sont des noms proposés, pas encore appliqués** dans `known_functions.json` (liste au § 8).
 Toutes les positions sont en pixels de l'écran 320 × 200. Les couleurs sont des composantes VGA de 0 à 63. Les durées
@@ -17,21 +17,23 @@ autres, `MIDGAME_SYSTEM.md`). Ses animations hors vol sont six petites séquence
 
 | N° | Séquence | Lancée par | Fonction | Fichiers |
 |---|---|---|---|---|
-| 1 | départ (« Leaving … ») | `TRAVEL` (18) | *`Travel_PlayDeparture_D1EB9`* | `DEPART.PAK`, `MIDGAME` entrée 2, `CONVFONT`, `STRING.IFF` (`PLAC`, `DATE`) |
-| 2 | carte du trajet | `TRAVEL` (18) | *`Travel_PlayRouteMap_D254D`* | `MAPDATA.IFF`, `MIDMAP.PAK`, `MAPFONT` |
-| 3 | arrivée | `TRAVEL` (18) | *`Travel_PlayArrival_D1A1C`* | `ARRIVE.PAK`, `MIDGAME` entrée 1 |
-| 4 | avion monté sur le pont par l'ascenseur | `LAUNCH_MISSION` (22) | *`Deck_PlayLaunch_D9A80`* | `BACKGRND.PAK`, `ELEVATOR.PAK`, fichier de l'avion, `SKYWISE`, `OPTSHPS.PAK`, `STRTSPCH` |
-| 5 | avion redescendu au hangar | fin d'un vol (§ 5.3) | *`Deck_PlayReturn_DA5B0`* | `BACKGRND.PAK`, `ELEVATOR.PAK`, fichier de l'avion, `SKYWISE` |
-| 6 | funérailles | `PLAY_ENDING` (2), argument hors de 1 à 5 | `Gameflow_PlayFuneral_E4EBB` → *`Funeral_Play_E4C5A`* | `FUNERAL.PAK`, `FUNERAL` (palette), `STRTSPCH` |
+| 1 | départ (« Leaving … ») : la flotte quitte le port | `TRAVEL` (18) | *`Travel_PlayDeparture_D1EB9`* | `MIDGAMES\DEPART.PAK`, `MIDGAMES\MIDGAME.PAL` entrée 2, `FONTS\CONVFONT.SHP`, `GAMEFLOW\STRING.IFF` (`PLAC`, `DATE`) |
+| 2 | carte du trajet | `TRAVEL` (18) | *`Travel_PlayRouteMap_D254D`* | `GAMEFLOW\MAPDATA.IFF`, `MIDGAMES\MIDMAP.PAK`, `FONTS\MAPFONT.SHP` |
+| 3 | arrivée : la flotte arrive au mouillage | `TRAVEL` (18) | *`Travel_PlayArrival_D1A1C`* | `MIDGAMES\ARRIVE.PAK`, `MIDGAMES\MIDGAME.PAL` entrée 1 |
+| 4 | dans le hangar, l'ascenseur monte l'avion vers le pont d'envol | `LAUNCH_MISSION` (22) | *`Deck_PlayLaunch_D9A80`* | `MIDGAMES\BACKGRND.PAK`, `MIDGAMES\ELEVATOR.PAK`, `MIDGAMES\<avion>.PAK`, `MIDGAMES\SKYWISE.PAK`, `GAMEFLOW\OPTSHPS.PAK`, `GAMEFLOW\STRTSPCH.PAK` |
+| 5 | l'ascenseur redescend l'avion dans le hangar | fin d'un vol (§ 5.3) | *`Deck_PlayReturn_DA5B0`* | mêmes fichiers que 4, sans `OPTSHPS` ni `STRTSPCH` |
+| 6 | funérailles en mer | `PLAY_ENDING` (2), argument hors de 1 à 5 | `Gameflow_PlayFuneral_E4EBB` → *`Funeral_Play_E4C5A`* | `MIDGAMES\FUNERAL.PAK`, `MIDGAMES\FUNERAL.PAL`, `GAMEFLOW\STRTSPCH.PAK` |
 
 `PLAY_SHOT` (8, `Gameflow_PlayShot_C7A2C`, `OPTIONS.IFF` : `ESTB`, `SHOT`…) affiche les plans fixes du déroulement ; il
 n'a pas été relu ici (§ 7).
 
 Les noms de fichiers sont formés par `Path_BuildComposite` à partir d'une table de dossiers et d'extensions
-(fonction pas encore nommée `sub_C54EE`, proposée *`PathTable_GetEntry_C54EE`* : rend le texte n de la table). Les
-cinématiques emploient le dossier n° 4 et l'extension n° 80 pour les animations (`MIDGAMES\FUNERAL.PAK`, vu dans les
-données le 2026-11-05), et l'extension n° 84 pour les palettes (`MIDGAME`, `FUNERAL`) : **le texte de l'extension 84
-n'est pas connu** sans les données.
+(fonction pas encore nommée `sub_C54EE`, proposée *`PathTable_GetEntry_C54EE`* : rend le texte n de la table). D'après
+les fichiers présents dans `PACIFIC.DAT` : dossier 1 = `GAMEFLOW`, 3 = `FONTS`, 4 = `MIDGAMES` ; extension 80 = `.PAK`,
+81 = `.IFF`, 83 = `.SHP`, 84 = `.PAL`.
+
+`MIDGAMES` contient aussi `INTRO.PAK` / `INTRO.PAL` (8 entrées) et `ENDGAME.PAK` / `ENDGAME.PAL` (10 entrées), dans un
+autre format que les suites d'images ci-dessous : l'introduction et la fin du jeu, à voir avec le menu principal.
 
 ## 2. Ce qui est commun
 
@@ -44,13 +46,24 @@ C'est une version réduite du moteur des cinématiques d'OPTEST (`MIDGAME_SYSTEM
 | scène | *`Scene_Create_60273`*(scène, images/s, couleur de fond, fenêtre) | groupe de calques (`LayerGroup_Construct_66650`) ; les cinématiques passent 12 images/s et la couleur 255 = pas d'effacement |
 | image de scène | *`Scene_Render_D0660`*(scène, recopie) | dessine chaque calque, recopie la surface de dessin, fait avancer les calques, note la touche de sortie dans la scène |
 | calque animé | `AnimLayer_Construct_66FB9`(ressource, x, y) | une entrée de PAK = une suite d'images, une image par image de scène |
-| fin d'animation | `AnimLayer_IsFinished_6703E` | vrai quand la dernière image est atteinte |
+| fin d'animation | `AnimLayer_IsFinished_6703E` | vrai quand le rang de l'image atteint le nombre d'images, donc après que la dernière a été dessinée |
 | ajout, retrait | `LayerGroup_Add_6656E`, *`LayerGroup_Remove_665AB`* | le retrait détruit le calque |
 | calque fixe | `Layer_Construct_66985`, `ImageLayer_Construct_66A16` | une image d'une ressource |
 
 Toutes les séquences 1, 3, 4, 5 et 6 suivent le même schéma : **les entrées du PAK sont jouées l'une après l'autre** ;
 quand l'animation en cours est finie, elle est retirée et la suivante est ajoutée ; après la dernière, la séquence
-s'arrête.
+s'arrête. Chaque image de scène dessine l'image courante puis passe à la suivante ; toutes les images d'une entrée sont
+montées, une par image de scène.
+
+**Les images sont des retouches.** La scène est créée sans effacement (couleur 255) : chaque image s'ajoute sur la
+précédente. Dans les données, l'image 0 de la première entrée est l'image complète, les suivantes ne couvrent que ce qui
+change (par exemple `DEPART.PAK` entrée 0 : 43 200 points, puis 17 229 et 17 249). Un portage doit garder l'écran
+d'une image à l'autre.
+
+Le nombre d'images d'une forme est lu par la fonction pas encore nommée `sub_6AB8C` (proposée
+*`Shape_ImageCount_6AB8C`*) : premier décalage ÷ 4 − 1, soit le nombre d'images. Dans OPTEST, la fonction de même rôle
+s'appelle `Struct_GetElementCountMinusOne_33352` ; ici, la valeur rendue est bien le nombre d'images, pas le dernier
+rang.
 
 ### 2.2 La touche de sortie
 
@@ -87,7 +100,7 @@ si pas Échap : Travel_PlayArrival
 
 ### 3.1 Départ (*`Travel_PlayDeparture_D1EB9`*)
 
-1. Palette affichée : 256 couleurs noires. Cible : `MIDGAME` entrée 2.
+1. Palette affichée : 256 couleurs noires. Cible : `MIDGAME.PAL` entrée 2.
 2. Toutes les entrées de `DEPART.PAK` deviennent des calques animés en (0, 24) ; la première est ajoutée.
 3. Texte écrit une fois, avec la police `CONVFONT`, dans la zone (0, 159) – (319, 199) :
    ```
@@ -96,7 +109,9 @@ si pas Échap : Travel_PlayArrival
    %S %d, 19%d            DATE[variable 82], variable 81, variable 83
    ```
    `PLAC` et `DATE` sont des chunks de `STRING.IFF` (textes de 20 octets ; `Strings_Get_CA536`). Exemple attendu :
-   « Leaving Pearl Harbor: » puis « December 7, 1941 » (non vérifié). Réglages de la police et de la zone
+   « Leaving Pearl Harbor: » puis « December 7, 1941 ». `DATE` : 12 mois, de `January` (0) à `December` (11) ; `PLAC` :
+   `Pearl Harbor`, `Marshall Islands`, `Japanese waters`, `the Coral Sea`, `Midway Island`, `the Central Pacific`,
+   `the Marianas`, `the Philippines`, `the Solomons` (0 à 8), puis 11 fois `Leaving Enyo System`. Réglages de la police et de la zone
    (valeurs 45, 32 et 2 passées à la police et au cadre) : rôle non établi.
 4. Boucle, une image tous les 5 tops (12 images/s) :
    ```
@@ -106,6 +121,11 @@ si pas Échap : Travel_PlayArrival
    touche de sortie : fin
    ```
 5. Fin : le fondu en cours est terminé sans être affiché, puis fondu complet vers la couleur (38, 27, 24).
+
+![Départ : images 0, 13, 26 et 40](images/ps_mid_depart.png)
+
+`DEPART.PAK` : 14 entrées (13 de 3 images, la dernière de 2), soit 41 images de 320 × 135 posées en y = 24 : environ
+3,4 secondes à 12 images/s. Le texte, en y = 159 et au-dessous, n'est pas couvert par l'animation.
 
 ### 3.2 Carte du trajet (*`Travel_PlayRouteMap_D254D`*)
 
@@ -140,9 +160,13 @@ tant que la fenêtre a bougé à la dernière image : même image, la fenêtre c
 ```
 Après le dernier segment : dernière image (tout le trajet), affichée 30 tops (une demi-seconde) ou jusqu'à une touche.
 
+![Carte 0 en entier (640 × 480), trajet tracé, sans les textes](images/ps_mid_map0.png)
+
 `t` est une fraction en 1/4096 : le tracé va du point i à point i + t/4096 × (point i + 1 − point i) ; un segment
-déjà parcouru est tracé avec t = 4096. **Il n'y a pas d'attente entre deux images** dans cette boucle : la vitesse
-dépend de la machine (un pas par image dessinée). Pour le portage, une cadence fixe est à choisir.
+déjà parcouru est tracé avec t = 4096. **Il n'y a pas d'attente entre deux images** dans cette boucle, ni dans la recopie vers l'écran (fonction pas encore
+nommée `sub_69806`, simple copie de rectangle) : la vitesse dépend de la machine (un pas par image dessinée). Dans les
+données, `vitesse` va de 8 à 90 : un segment dure de 46 à 512 images. À 30 images/s, cela donne de 1,5 à 17 secondes
+par segment. Pour le portage, une cadence fixe est à choisir.
 
 **Le tracé** (*`TravelMap_DrawSegment_D160F`*) : droite de Bresenham, épaisseur 3 (des traits de 3 pixels
 perpendiculaires au plus grand axe), couleur = octet `couleur` du point i.
@@ -158,12 +182,16 @@ du premier ≠ 0.
 
 ### 3.3 Arrivée (*`Travel_PlayArrival_D1A1C`*)
 
+`ARRIVE.PAK` : 14 entrées, 40 images (dont une seule dans la dernière entrée).
+
 1. Palette affichée lue, puis deux fondus complets : vers (15, 33, 45), puis vers (46, 40, 27). Palette de travail :
-   256 couleurs (46, 40, 27), envoyée. Cible : `MIDGAME` entrée 1.
+   256 couleurs (46, 40, 27), envoyée. Cible : `MIDGAME.PAL` entrée 1.
 2. Toutes les entrées d'`ARRIVE.PAK` deviennent des calques animés en (0, 24).
 3. Même boucle que le départ (5 tops par image, deux étapes de fondu par image, clé 10, palette envoyée après chaque
    étape qui change quelque chose), sans texte.
 4. Fin : le fondu en cours est terminé sans être affiché.
+
+![Arrivée : images 0, 13, 26 et 39](images/ps_mid_arrive.png)
 
 ### 3.4 Format de `MAPDATA.IFF` (lu par la carte)
 
@@ -200,7 +228,19 @@ FORM WRLD
 | 8 | u8 | couleur |
 | 9 | u16 | vitesse (pas de t par image) |
 
-Les noms des champs 4 à 9 viennent de leur emploi au dessin (§ 3.2). Erreurs du jeu : plus de 30 `LABL` (49 153), plus
+Les noms des champs 4 à 9 viennent de leur emploi au dessin (§ 3.2). Dans les données : 25 cartes (`INFO` 0 à 24),
+`longueur` vaut 4096 partout, `couleur` vaut 12 pour tous les `LINE` et 0 pour tous les `LABL`, `alignement` vaut 0,
+1 ou 2, `repère` 0, 1 ou 2. Exemple, la carte 0 :
+
+| Point | x | y | Texte | Alignement | Repère | Étiquette suivante | Vitesse |
+|---|---|---|---|---|---|---|---|
+| 0 | 503 | 196 | | 0 | 0 | 1 | 16 |
+| 1 | 445 | 413 | deliver reinforcements | 2 | 2 | 0 | 50 |
+| 2 | 439 | 350 | refuel | 2 | 2 | 0 | 30 |
+| 3 | 401 | 252 | deploy fleet | 2 | 2 | 0 | 50 |
+| 4 | 354 | 252 | | 2 | 1 | 0 | 30 |
+
+Erreurs du jeu : plus de 30 `LABL` (49 153), plus
 de 30 `LINE` (49 154), moins de 2 `LINE` (49 155).
 
 ## 4. Le pont : départ en mission (*`Deck_PlayLaunch_D9A80`*)
@@ -221,12 +261,28 @@ l'avion :
 | 8 | 2105 | `SB2C` |
 
 (Le rang 8 et son drapeau viennent du retour au hangar, § 5.3 ; `Gameflow_ChooseAircraft_CAAF2` n'a pas été relu
-jusqu'à ce rang.)
+jusqu'à ce rang.) `SKYWISE.PAK` ne contient qu'une palette.
+
+Nombre d'images, entrée par entrée :
+
+| Fichier | Entrées | Images |
+|---|---|---|
+| `BACKGRND.PAK` | 4 | 6, 8, 6, 5 (25) |
+| `ELEVATOR.PAK` | 2 | 17, 9 (26) |
+| `F4F.PAK` | 3 | 6, 10, 10 (26) |
+| `HELLCAT.PAK` | 2 | 7, 19 (26) |
+| `CORSAIR.PAK` | 3 | 5, 6, 15 (26) |
+| `TBD.PAK` | 3 | 5, 9, 12 (26) |
+| `SBD5.PAK` | 2 | 6, 20 (26) |
+| `TBF.PAK` | 3 | 6, 8, 12 (26) |
+| `SB2C.PAK` | 3 | 5, 7, 14 (26) |
+
+`BACKGRND` finit donc le premier : la montée dure 25 images, environ 2,9 secondes.
 
 **Préparation.**
 1. Voix : l'entrée 4 de `STRTSPCH` est elle-même une archive ; ses entrées 0, 1 et 2 sont chargées.
 2. Échap déjà posé : rien d'autre.
-3. Palette : `SKYWISE` entrée 0, envoyée telle quelle (pas de fondu).
+3. Palette : `SKYWISE.PAK` entrée 0, envoyée telle quelle (pas de fondu).
 4. Calques animés en (0, 0) : toutes les entrées de `BACKGRND.PAK` (au plus 10 ; erreur 8 738), de l'avion, et
    d'`ELEVATOR.PAK` (au plus 10 ; erreur 8 739). La première de `BACKGRND` est ajoutée à la scène ; l'avion et
    l'ascenseur sont dessinés à part.
@@ -245,10 +301,14 @@ avion avancé
 fin de l'animation de BACKGRND, de l'avion ou de l'ascenseur : la suivante ; après la dernière d'une des trois : fin
 touche de sortie : fin
 ```
-L'avion passe donc devant l'ascenseur pendant les 13 premières images, puis derrière.
+L'avion passe donc devant l'ascenseur pendant les 13 premières images, puis derrière (le plateau traverse le plafond
+du hangar).
 
-**Calque 13** : dessiné deux fois par image, avec son image 0 puis avec l'image k (k = 5 au départ). À chaque image,
-si un tirage de 0 à 99 dépasse 85, k devient un nombre de 1 à 10 tiré au hasard.
+![Montée de l'avion (F4F) : images 0, 5, 10, 15, 20 et 24, calques du pont non dessinés](images/ps_mid_launch.png)
+
+**Calque 13** : un mécanicien (entrée 6 d'`OPTSHPS.PAK`, 12 images). Il est dessiné deux fois par image, avec son
+image 0 puis avec l'image k (k = 5 au départ). À chaque image, si un tirage de 0 à 99 dépasse 85, k devient un nombre de
+1 à 10 tiré au hasard.
 
 **Fin.** Sans touche : attente de la fin de la voix 0, voix 1, attente de sa fin. Avec une touche : voix arrêtée. La
 voix 2 est chargée mais n'est pas jouée par cette fonction.
@@ -274,8 +334,11 @@ Le rang est celui de l'avion du joueur. « Drapeau 2127 » est demandé pour les
 | 12 | 27 | variable 113 ≠ 0, drapeau 2113 non posé |
 | 13 | 6 | toujours |
 
-Les conditions sur le rang retirent l'appareil du même type que celui du joueur (il est sur l'ascenseur) ; c'est une
-lecture des conditions, le contenu des images n'a pas été vu.
+Contenu des images (rendu ci-dessous) : calques 0 à 6 = avions rangés dans le hangar, 7 à 12 = chariots d'armes,
+13 = le mécanicien. Les conditions sur le rang retirent l'avion du même type que celui du joueur, qui est sur
+l'ascenseur. Chaque calque est une image unique de 320 × 200 posée en (0, 0).
+
+![Les 14 calques du pont, chacun seul sur le fond assombri (calques 0 à 4 en haut)](images/ps_mid_deck_layers.png)
 
 ## 5. Le pont : retour au hangar (*`Deck_PlayReturn_DA5B0`*)
 
@@ -283,15 +346,16 @@ lecture des conditions, le contenu des images n'a pas été vu.
 
 Mêmes fichiers que le départ, sans voix ni calques du pont. Échap déjà posé : rien.
 
-1. Palette `SKYWISE` entrée 0, envoyée.
+1. Palette `SKYWISE.PAK` entrée 0, envoyée.
 2. **Enregistrement, hors écran et sans attente** : pour chaque entrée de `BACKGRND.PAK`, jouée jusqu'à sa fin :
    ```
    image de scène
    tant que ni l'avion ni l'ascenseur n'est fini : ascenseur dessiné et avancé, puis avion dessiné et avancé
    image copiée dans le tampon m (320 × 200), m = m + 1
    ```
-   26 tampons sont alloués ; le nombre d'images enregistrées n'est pas borné dans le code.
-3. **Lecture à l'envers** : tampons 24, 23, …, 0, un tous les 4 tops (15 images/s), à l'écran.
+   26 tampons sont alloués ; le nombre d'images enregistrées n'est pas borné dans le code. Avec les données,
+   `BACKGRND.PAK` donne 25 images : tampons 0 à 24.
+3. **Lecture à l'envers** : tampons 24, 23, …, 0, un tous les 4 tops (15 images/s), à l'écran, soit 1,7 seconde.
 
 C'est donc l'animation de montée jouée à l'envers : l'avion redescend dans le hangar.
 
@@ -308,12 +372,15 @@ l'avion est choisi par les mêmes drapeaux 2100 à 2106 ; ce que le résultat 1 
 
 ## 6. Funérailles (`Gameflow_PlayFuneral_E4EBB`)
 
-1. Palette `FUNERAL` (extension n° 84) entrée 0, chargée par *`Palette_LoadSetFromFile_D532A`* puis envoyée.
+1. Palette `FUNERAL.PAL` entrée 0, chargée par *`Palette_LoadSetFromFile_D532A`* puis envoyée.
 2. Échap déjà posé : rien d'autre.
 3. *`Funeral_Play_E4C5A`* : toutes les entrées de `FUNERAL.PAK` (au plus 20, *`Funeral_LoadFrames_E4BD0`*) en calques
-   animés en (0, 24), jouées l'une après l'autre, **une image tous les 10 tops** (6 images/s).
+   animés en (0, 24), jouées l'une après l'autre, **une image tous les 10 tops** (6 images/s). Données : 6 entrées de
+   11, 10, 12, 8, 7 et 7 images, soit 55 images, environ 9 secondes.
 4. Voix : `STRTSPCH` banque 3 rang 5 au début ; à la première image où elle ne joue plus, banque 3 rang 6.
 5. Fin : dernière animation finie ou touche de sortie ; la voix est arrêtée si elle joue encore.
+
+![Funérailles : images 0, 18, 36 et 53](images/ps_mid_funeral.png)
 
 ## 7. `PLAY_SHOT`
 
@@ -353,15 +420,24 @@ l'écran, c'est la prochaine fonction à lire.
 | `sub_5EFBF` | `Voice_IsPlaying_5EFBF` | le son joue encore |
 | `sub_5EFE1` | `Voice_Stop_5EFE1` | arrête le son |
 | `sub_D5289` | `StartSpeech_Play_D5289` | joue un rang d'une banque de `STRTSPCH` |
+| `sub_6AB8C` | `Shape_ImageCount_6AB8C` | nombre d'images d'une forme |
 
-## 9. À vérifier sur les données
+## 9. Vérifications sur les données et rendu de référence
 
-`PACIFIC.DAT` n'était pas dans le conteneur. À contrôler :
-- le texte de l'extension n° 84 (palettes `MIDGAME` et `FUNERAL`) et les dossiers réels des fichiers ;
-- le nombre d'entrées et d'images de `DEPART.PAK`, `ARRIVE.PAK`, `FUNERAL.PAK`, `BACKGRND.PAK`, `ELEVATOR.PAK` et des 7
-  fichiers d'avion ;
-- les valeurs `longueur` et `vitesse` des `LINE` de `MAPDATA.IFF` (`longueur` = 4096 attendu) ;
-- le contenu des banques 3 et 4 de `STRTSPCH`.
+Faites le 2026-11-28 sur `PACIFIC.DAT` :
+- noms et dossiers des fichiers (§ 1) ; extension 84 = `.PAL` ;
+- `MIDGAME.PAL` : 3 palettes complètes (entrées 0 à 2 ; l'entrée 0 n'est pas employée par ces séquences) ;
+  `FUNERAL.PAL` et `SKYWISE.PAK` : une palette ; `MIDMAP.PAK` : 6 images de 320 × 200, puis la palette ;
+- nombre d'images de chaque fichier (§ 3, § 4, § 6) ;
+- `MAPDATA.IFF` (§ 3.4) et `STRING.IFF` (§ 3.1) ;
+- `STRTSPCH.PAK` : 5 banques de 11, 4, 5, 8 et 3 sons ; la banque 3 a bien des rangs 5 et 6, la banque 4 des rangs 0 à 2.
+  Les sons sont des entrées compressées de type 5, que `PakArchive` de libRealSpace sait déjà lire ; leur contenu n'a
+  pas été écouté.
+
+`tools/ps_midgame_render.py --donnees <DATA> <séquence> <sortie>` reproduit les séquences 1, 3, 4, 5 et 6 en GIF, à leur
+cadence, avec la palette finale (sans les fondus, les textes ni les voix), et la carte n en entier (`map n`). C'est
+l'outil qui a produit les images de ce document. Il a confirmé la lecture : retouches successives, toutes les images
+montrées, 25 images au pont, montée de l'avion à l'aller et descente au retour.
 
 ## 10. libRealSpace aujourd'hui
 
