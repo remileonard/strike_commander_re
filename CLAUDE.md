@@ -295,6 +295,8 @@ strike_commander_re/
 │   │                                  écarts de libRealSpace) — tools/ps_mission_dump.py, tools/ps_mission_map.py
 │   │                                  ; DEBUG_A_TRAITER.md : points à traiter pour déboguer Pacific Strike dans libRealSpace
 │   │                                  ; OUTILS_MISSION.md : outils du rapport de mission (ps_mission_dump.py, ps_mission_map.py)
+│   │                                  ; PACIFIC_CINEMATIQUES.md : cinématiques hors vol (voyage départ / carte / arrivée, pont du
+│   │                                  porte-avions à l'aller et au retour, funérailles), format de MAPDATA.IFF, noms proposés
 │   ├── wings/                       analyse de WINGS_OF.EXE (Wings of Glory, --exe wings) : README.md, noms repris de
 │   │                                  PACIFIC, STRIKE et OPTEST (match_functions.py), annotated_segments/ ;
 │   │                                  WINGS_OF_GLORY.html = version illustrée (archives, déroulement, GLORY.EXE, terrain, missions)
