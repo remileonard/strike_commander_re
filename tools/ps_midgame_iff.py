@@ -314,7 +314,7 @@ def animations_only(key, entry, sub=None, note=''):
 
 
 def ending_weapon(key):
-    """Ending_PlayWeaponSealed_E2229 : entrée 9, puis entrée 5 (trois plans qui glissent, puis animations)."""
+    """Ending_PlaySealedAway_E2229 : entrée 9, puis entrée 5 (trois plans qui glissent, puis animations)."""
     out = first_then_animations(key, 9, 3, 120)
     out.append(hold(out[-1], 90, note='attente, puis fondu vers le noir (non exprimé)'))
     arch = f'{ENDGAME}#5'

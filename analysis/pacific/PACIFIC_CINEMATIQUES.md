@@ -608,16 +608,16 @@ emploient 1, 2, 4 et 5 (§ 3 du README) : la fin 3 n'est appelée par aucun scri
 
 | Entrée | Suites | Contenu |
 |---|---|---|
-| 0 | 3 | drapeau japonais |
+| 0 | 3 | cérémonie devant le drapeau japonais, officiers |
 | 1 | 3 | signature de la reddition sur le pont d'un navire |
 | 2 | 4 | carte de l'invasion, explosions |
 | 3 | 4 | deux fonds de nuages et un B-29 qui traverse |
 | 4 | 7 | Hiroshima : flash sur les collines |
-| 5 | 5 | entrepôt : caisse « RESTRICTED », plans qui glissent, puis animations |
+| 5 | 5 | entrepôt de caisses (trois plans qui glissent, puis animations) |
 | 6 | 2 | le mont Fuji et des navires (fond fixe et trois images de navires) |
-| 7 | 6 | scène de la fin 5 (« To the victors go the spoils of war ») |
-| 8 | 2 | ciel, puis cimetière militaire |
-| 9 | 5 | une arme rangée dans une caisse |
+| 7 | 6 | drapeau japonais qui flotte |
+| 8 | 2 | ciel et croix, puis cimetière militaire |
+| 9 | 5 | caisse « RESTRICTED » / « TOP SECRET » |
 
 ### 12.3 Les 5 fins
 
@@ -641,7 +641,7 @@ après l'autre en (0, 24), 8 tops par image (`Intro_PlayAnimations_D5548`).
 |---|---|---|---|
 | `Ending_PlaySkyPan_E2AE4` | 6 | 100 images de 9 tops ; fond en (0, 24) ; images 2, 1, 0 de la suite 1 en (320 − f, 110), (325 − 2f, 105), (320 − 3f, 125) ; fondu depuis le noir ou le blanc, 3 étapes par image ; fondu vers le noir à la fin | 0 à l'image 10, 1 à l'image 55 |
 | `Ending_PlayEntry1_E1DC9` | 1 | 1re image en (0, 24), fondu depuis le noir, 160 tops, puis animations | 2 |
-| `Ending_PlayWeaponSealed_E2229` | 9 puis 5 | entrée 9 : 1re image, fondu, 120 tops, animations, 90 tops, fondu vers le noir ; entrée 5 dans la fenêtre (0, 24) – (319, 145) : suites 2, 1, 0 en (0, k − 40), (0, 2k + 17), (0, 2k + 24), k de 0 à 63, 9 tops ; puis animations des suites 2 à 4 | 3, puis 4 |
+| `Ending_PlaySealedAway_E2229` | 9 puis 5 | entrée 9 : 1re image, fondu, 120 tops, animations, 90 tops, fondu vers le noir ; entrée 5 dans la fenêtre (0, 24) – (319, 145) : suites 2, 1, 0 en (0, k − 40), (0, 2k + 17), (0, 2k + 24), k de 0 à 63, 9 tops ; puis animations des suites 2 à 4 | 3, puis 4 |
 | `Ending_PlayBomber_E2825` | 3 | 10 tops par image ; fonds en (v − 299, 24) et (v + 20, 24), v + 3 par image ; suites 2 et 3 en (120 − w, 84), w + 2 par image ; fin avec la dernière suite | 5 |
 | `Ending_PlayEntry4_E1FFD` | 4 | 1re image, fondu depuis le noir, 100 tops, écran effacé, voix `STRTSPCH` banque 3 rang 8, animations | 12 |
 | `Ending_PlayEntry2_E1C1D` | 2 | animations, fondu vers le noir | |
@@ -668,7 +668,7 @@ dans les données. `ENDTEXT3.IFF` n'a pas de texte 12.
 | `sub_E1833` | `EndgamePak_LoadScene_E1833` |
 | `sub_E2AE4` | `Ending_PlaySkyPan_E2AE4` |
 | `sub_E1DC9` | `Ending_PlayEntry1_E1DC9` |
-| `sub_E2229` | `Ending_PlayWeaponSealed_E2229` |
+| `sub_E2229` | `Ending_PlaySealedAway_E2229` |
 | `sub_E2825` | `Ending_PlayBomber_E2825` |
 | `sub_E1FFD` | `Ending_PlayEntry4_E1FFD` |
 | `sub_E1C1D` | `Ending_PlayEntry2_E1C1D` |
