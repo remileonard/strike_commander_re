@@ -313,7 +313,7 @@ def animations_only(key, entry, sub=None, note=''):
     return [s]
 
 
-def ending_weapon(key):
+def ending_sealed(key):
     """Ending_PlaySealedAway_E2229 : entrée 9, puis entrée 5 (trois plans qui glissent, puis animations)."""
     out = first_then_animations(key, 9, 3, 120)
     out.append(hold(out[-1], 90, note='attente, puis fondu vers le noir (non exprimé)'))
@@ -413,7 +413,7 @@ def ending(n):
     key = f'ENDTEXT{n}'
     if n == 1:
         return (with_music(ending_sky(key, white=False), 11) + first_then_animations(key, 1, 2, 160) +
-                ending_weapon(key))
+                ending_sealed(key))
     if n == 2:
         b = ending_bomber(key)
         e4 = first_then_animations(key, 4, 12, 100, voice=(3, 8))

@@ -622,7 +622,7 @@ emploient 1, 2, 4 et 5 (§ 3 du README) : la fin 3 n'est appelée par aucun scri
 ### 12.3 Les 5 fins
 
 ```
-fin 1 : morceau 11 ; Ending_PlaySkyPan(depuis le noir) ; Ending_PlayEntry1 ; Ending_PlayWeaponSealed
+fin 1 : morceau 11 ; Ending_PlaySkyPan(depuis le noir) ; Ending_PlayEntry1 ; Ending_PlaySealedAway
 fin 2 : morceau 15 ; Ending_PlayBomber ; arrêt de la musique ; Ending_PlayEntry4 ; morceau 12 ;
         Ending_PlaySkyPan(depuis le blanc) ; Ending_PlayEntry1
 fin 3 : morceau 10 ; Ending_PlayEntry4 ; morceau 12 ; Ending_PlaySkyPan(depuis le blanc) ; Ending_PlayEntry1
