@@ -23,7 +23,7 @@ sub_763D0	endp
 ; Attributes: thunk
 
 sub_763D5	proc far
-		jmp	sub_E4BD0
+		jmp	Funeral_LoadFrames_E4BD0
 sub_763D5	endp
 
 ; ----------------------------------------------------------------------
@@ -31,7 +31,7 @@ sub_763D5	endp
 ; Attributes: thunk
 
 sub_763DA	proc far
-		jmp	sub_E4C5A
+		jmp	Funeral_Play_E4C5A
 sub_763DA	endp
 		db 0
 stub397		ends

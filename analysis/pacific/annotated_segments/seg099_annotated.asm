@@ -415,7 +415,7 @@ loc_3E419:
 		push	ax
 		nop
 		push	cs
-		call	near ptr WeaponSystem_ReleaseBomb_3F391
+		call	near ptr sub_3F391
 		add	sp, 16h
 
 loc_3E438:
@@ -586,7 +586,7 @@ loc_3E595:
 		push	ax
 		nop
 		push	cs
-		call	near ptr WeaponSystem_LaunchRocket_3F657
+		call	near ptr sub_3F657
 		add	sp, 12h
 		jmp	loc_3E438
 
@@ -1340,7 +1340,7 @@ loc_3EC75:
 		les	bx, word ptr [bp+arg_0]
 		push	word ptr es:[bx+9]
 		push	1
-		call	SoundFX_Stop_5ECE8
+		call	sub_5ECE8
 		add	sp, 4
 
 loc_3EC86:
@@ -2290,11 +2290,7 @@ sub_3F2EC		endp
 
 ; Attributes: bp-based frame
 
-; ==============================================================================================
-; far. LUE EN PARTIE 2026-11-25. Lâcher d'une bombe (WeaponSystem_LaunchFromStation_3E2EC,
-; catégories 9 et 26) : effet 7 à la distance de la caméra.
-; ==============================================================================================
-WeaponSystem_ReleaseBomb_3F391		proc far
+sub_3F391		proc far
 
 var_6A		= dword ptr -6Ah
 var_66		= dword ptr -66h
@@ -2622,17 +2618,13 @@ loc_3F64D:
 		pop	si
 		leave
 		retf
-WeaponSystem_ReleaseBomb_3F391		endp
+sub_3F391		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-; ==============================================================================================
-; far. LUE EN PARTIE 2026-11-25. Départ d'une roquette (catégorie 8) : effet 26, non
-; positionné.
-; ==============================================================================================
-WeaponSystem_LaunchRocket_3F657		proc far
+sub_3F657		proc far
 
 var_42		= word ptr -42h
 var_36		= word ptr -36h
@@ -2921,7 +2913,7 @@ loc_3F8A9:
 		pop	si
 		leave
 		retf
-WeaponSystem_LaunchRocket_3F657		endp
+sub_3F657		endp
 
 ; ----------------------------------------------------------------------
 
@@ -3015,6 +3007,6 @@ loc_3F940:
 		les	bx, word ptr [bp+arg_0]
 		push	word ptr es:[bx+9]
 		push	14h
-		call	SoundFX_Stop_5ECE8
+		call	sub_5ECE8
 sub_3F8AD		endp
 seg099		ends

@@ -6,7 +6,11 @@ ovr378		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_D1570		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 3.2). Borne un point aux
+; limites de la fenêtre de la carte.
+; ==============================================================================================
+TravelMap_ClampToView_D1570		proc far
 
 arg_0		= word ptr  6
 arg_2		= word ptr  8
@@ -103,13 +107,19 @@ loc_D1606:
 		pop	si
 		pop	bp
 		retf
-sub_D1570		endp
+TravelMap_ClampToView_D1570		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D160F		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 3.2). Trace un segment de la
+; carte du point A vers A + t/4096 × (B − A) (Bresenham), traits de 3 pixels si largeur ≥ 2 ;
+; rend le bout du tracé. Branche « pente forte, largeur < 2 » : y décalé par la fenêtre x (non
+; atteint, largeur toujours 3).
+; ==============================================================================================
+TravelMap_DrawSegment_D160F		proc far
 
 var_1C		= word ptr -1Ch
 var_1A		= word ptr -1Ah
@@ -412,13 +422,18 @@ loc_D1833:
 		pop	si
 		leave
 		retf
-sub_D160F		endp
+TravelMap_DrawSegment_D160F		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D1840		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 3.2). Étiquette d'un point
+; (LABL ou LINE) : carré 2 × 2 si repère ≠ 0 ; texte MAPFONT à y + 5, x décalé selon
+; alignement (1 : − nombre de caractères ; 2 : − nombre × 5 / 2).
+; ==============================================================================================
+TravelMap_DrawLabel_D1840		proc far
 
 var_2		= word ptr -2
 arg_0		= word ptr  6
@@ -501,13 +516,19 @@ loc_D18B6:
 		pop	si
 		leave
 		retf
-sub_D1840		endp
+TravelMap_DrawLabel_D1840		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D18E3		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 3.2). Dessine toutes les
+; étiquettes LABL puis, pour chaque paire de points LINE atteints, le segment entier,
+; l'étiquette du premier et celle du second si son repère ≠ 0 ou si « étiquette suivante » du
+; premier ≠ 0.
+; ==============================================================================================
+TravelMap_DrawAll_D18E3		proc far
 
 var_14		= word ptr -14h
 var_10		= word ptr -10h
@@ -546,7 +567,7 @@ loc_D18F2:
 		push	[bp+arg_2]
 		push	[bp+arg_0]
 		push	cs
-		call	near ptr sub_D1840
+		call	near ptr TravelMap_DrawLabel_D1840
 		add	sp, 8
 
 loc_D191D:
@@ -598,7 +619,7 @@ loc_D1945:
 		lea	ax, [bp+var_8]
 		push	ax
 		push	cs
-		call	near ptr sub_D1570
+		call	near ptr TravelMap_ClampToView_D1570
 		add	sp, 6
 		mov	bx, si
 		imul	bx, bx, 2Ch
@@ -626,7 +647,7 @@ loc_D1945:
 		lea	ax, [bp+var_14]
 		push	ax
 		push	cs
-		call	near ptr sub_D160F
+		call	near ptr TravelMap_DrawSegment_D160F
 		add	sp, 16h
 		push	[bp+arg_8]
 		mov	ax, si
@@ -637,7 +658,7 @@ loc_D1945:
 		push	[bp+arg_2]
 		push	[bp+arg_0]
 		push	cs
-		call	near ptr sub_D1840
+		call	near ptr TravelMap_DrawLabel_D1840
 		add	sp, 8
 		mov	bx, si
 		inc	bx
@@ -660,7 +681,7 @@ loc_D19F4:
 		push	[bp+arg_2]
 		push	[bp+arg_0]
 		push	cs
-		call	near ptr sub_D1840
+		call	near ptr TravelMap_DrawLabel_D1840
 		add	sp, 8
 
 loc_D1A0F:
@@ -676,13 +697,18 @@ loc_D1A18:
 		pop	si
 		leave
 		retf
-sub_D18E3		endp
+TravelMap_DrawAll_D18E3		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D1A1C		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 3.3). TRAVEL, arrivée :
+; fondus de la palette affichée vers (15, 33, 45) puis (46, 40, 27), puis ARRIVE.PAK en
+; calques animés (0, 24), 5 tops par image, fondu vers MIDGAME.PAL entrée 1 (clé 10).
+; ==============================================================================================
+Travel_PlayArrival_D1A1C		proc far
 
 var_380		= word ptr -380h
 var_35E		= word ptr -35Eh
@@ -844,7 +870,7 @@ var_2		= word ptr -2
 		push	0Ch
 		lea	ax, [bp+var_380]
 		push	ax
-		call	sub_60273
+		call	Scene_Create_60273
 		add	sp, 8
 		xor	si, si
 		jmp	short loc_D1BC7
@@ -1014,7 +1040,7 @@ loc_D1D21:
 		push	word ptr [bx]
 		lea	ax, [bp+var_380]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		inc	di
 		cmp	di, [bp+var_2]
@@ -1058,7 +1084,7 @@ loc_D1D8B:
 		push	word ptr [bx]
 		lea	ax, [bp+var_380]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		mov	[bp+var_3], 1
 
@@ -1172,13 +1198,20 @@ loc_D1E5E:
 		pop	si
 		leave
 		retf
-sub_D1A1C		endp
+Travel_PlayArrival_D1A1C		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D1EB9		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 3.1). TRAVEL, départ :
+; DEPART.PAK en calques animés (0, 24) joués l'un après l'autre, 5 tops par image ; fondu du
+; noir vers MIDGAME.PAL entrée 2 (clé 11, deux étapes par image) ; texte CONVFONT en (0,
+; 159)-(319, 199) : « Leaving %S: » (PLAC[variable 86]), deux retours à la ligne, « %S %d,
+; 19%d » (DATE[variable 82], variables 81 et 83) ; fin : fondu vers (38, 27, 24).
+; ==============================================================================================
+Travel_PlayDeparture_D1EB9		proc far
 
 var_696		= word ptr -696h
 var_646		= word ptr -646h
@@ -1374,7 +1407,7 @@ var_2		= word ptr -2
 		push	0Ch
 		lea	ax, [bp+var_614]
 		push	ax
-		call	sub_60273
+		call	Scene_Create_60273
 		add	sp, 8
 		xor	si, si
 		jmp	short loc_D2086
@@ -1644,7 +1677,7 @@ loc_D2334:
 		push	word ptr [bx]
 		lea	ax, [bp+var_614]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		inc	di
 		cmp	di, [bp+var_2]
@@ -1688,7 +1721,7 @@ loc_D239E:
 		push	word ptr [bx]
 		lea	ax, [bp+var_614]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		mov	[bp+var_3], 1
 
@@ -1844,13 +1877,20 @@ loc_D24F2:
 		pop	si
 		leave
 		retf
-sub_D1EB9		endp
+Travel_PlayDeparture_D1EB9		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D254D		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 3.2). TRAVEL, carte n : FORM
+; MAPS de MAPDATA.IFF dont INFO = n (LABL et LINE, 30 au plus chacun) ; carte 640 × 480 des 6
+; images de MIDMAP.PAK (entrée 6 = palette), fenêtre 320 × 200 qui suit le tracé (1 pixel par
+; image, bornée) ; chaque segment tracé jusqu'à t/4096, t += vitesse ; pas d'attente entre
+; images ; 1re image : fondu depuis (38, 27, 24) ; fin : 30 tops.
+; ==============================================================================================
+Travel_PlayRouteMap_D254D		proc far
 
 var_DA8		= word ptr -0DA8h
 var_DA6		= word ptr -0DA6h
@@ -2972,7 +3012,7 @@ loc_D2EDC:
 		push	ax
 		push	word_7AF7C
 		push	cs
-		call	near ptr sub_D18E3
+		call	near ptr TravelMap_DrawAll_D18E3
 		add	sp, 0Ah
 		mov	bx, si
 		imul	bx, bx, 2Ch
@@ -3009,7 +3049,7 @@ loc_D2EDC:
 		lea	ax, word ptr [bp+var_A0]
 		push	ax
 		push	cs
-		call	near ptr sub_D160F
+		call	near ptr TravelMap_DrawSegment_D160F
 		add	sp, 16h
 		mov	eax, [bp+var_A0]
 		mov	[bp+var_68], eax
@@ -3024,7 +3064,7 @@ loc_D2EDC:
 		push	ax
 		push	word_7AF7C
 		push	cs
-		call	near ptr sub_D1840
+		call	near ptr TravelMap_DrawLabel_D1840
 		add	sp, 8
 		call	sub_7575F
 		or	al, al
@@ -3565,7 +3605,7 @@ loc_D35A8:
 		push	ax
 		push	word_7AF7C
 		push	cs
-		call	near ptr sub_D18E3
+		call	near ptr TravelMap_DrawAll_D18E3
 		add	sp, 0Ah
 		mov	bx, si
 		imul	bx, bx, 2Ch
@@ -3602,7 +3642,7 @@ loc_D35A8:
 		lea	ax, word ptr [bp+var_C6]
 		push	ax
 		push	cs
-		call	near ptr sub_D160F
+		call	near ptr TravelMap_DrawSegment_D160F
 		add	sp, 16h
 		mov	eax, [bp+var_C6]
 		mov	[bp+var_68], eax
@@ -3617,7 +3657,7 @@ loc_D35A8:
 		push	ax
 		push	word_7AF7C
 		push	cs
-		call	near ptr sub_D1840
+		call	near ptr TravelMap_DrawLabel_D1840
 		add	sp, 8
 		call	sub_7575F
 		or	al, al
@@ -3852,7 +3892,7 @@ loc_D3A29:
 		push	ax
 		push	word_7AF7C
 		push	cs
-		call	near ptr sub_D18E3
+		call	near ptr TravelMap_DrawAll_D18E3
 		add	sp, 0Ah
 		lea	ax, [bp+var_D84]
 		push	ax
@@ -3865,7 +3905,7 @@ loc_D3A29:
 		push	ax
 		push	word_7AF7C
 		push	cs
-		call	near ptr sub_D1840
+		call	near ptr TravelMap_DrawLabel_D1840
 		add	sp, 8
 		push	word_7AF7C
 		push	word_7AF7C
@@ -4217,7 +4257,7 @@ loc_D3E67:
 		pop	si
 		leave
 		retf
-sub_D254D		endp
+Travel_PlayRouteMap_D254D		endp
 
 ; ----------------------------------------------------------------------
 
@@ -4244,7 +4284,7 @@ arg_2		= byte ptr  8
 		call	Music_SetPendingTune_5ED30
 		pop	cx
 		push	cs
-		call	near ptr sub_D1EB9
+		call	near ptr Travel_PlayDeparture_D1EB9
 		mov	al, byte_7D13E
 		mov	ah, 0
 		or	ax, ax
@@ -4252,7 +4292,7 @@ arg_2		= byte ptr  8
 		mov	al, [bp+arg_2]
 		push	ax
 		push	cs
-		call	near ptr sub_D254D
+		call	near ptr Travel_PlayRouteMap_D254D
 		pop	cx
 
 loc_D3EBA:
@@ -4261,7 +4301,7 @@ loc_D3EBA:
 		or	ax, ax
 		jnz	short loc_D3EC7
 		push	cs
-		call	near ptr sub_D1A1C
+		call	near ptr Travel_PlayArrival_D1A1C
 
 loc_D3EC7:
 		mov	byte ptr [si+7C5h], 1

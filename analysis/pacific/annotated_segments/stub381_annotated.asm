@@ -47,7 +47,7 @@ sub_75E3F	endp
 ; Attributes: thunk
 
 sub_75E44	proc far
-		jmp	sub_D6C6E
+		jmp	Intro_Play_D6C6E
 sub_75E44	endp
 
 ; ----------------------------------------------------------------------
@@ -55,7 +55,7 @@ sub_75E44	endp
 ; Attributes: thunk
 
 sub_75E49	proc far
-		jmp	sub_D4FA0
+		jmp	Intro_LoadSubtitles_D4FA0
 sub_75E49	endp
 
 ; ----------------------------------------------------------------------
@@ -63,7 +63,7 @@ sub_75E49	endp
 ; Attributes: thunk
 
 sub_75E4E	proc far
-		jmp	sub_D50D3
+		jmp	Intro_LoadSpeech_D50D3
 sub_75E4E	endp
 
 ; ----------------------------------------------------------------------
@@ -71,7 +71,7 @@ sub_75E4E	endp
 ; Attributes: thunk
 
 sub_75E53	proc far
-		jmp	sub_D5289
+		jmp	StartSpeech_Play_D5289
 sub_75E53	endp
 
 ; ----------------------------------------------------------------------
@@ -79,7 +79,7 @@ sub_75E53	endp
 ; Attributes: thunk
 
 sub_75E58	proc far
-		jmp	sub_D52F4
+		jmp	Intro_PlaySpeech_D52F4
 sub_75E58	endp
 
 ; ----------------------------------------------------------------------
@@ -87,7 +87,7 @@ sub_75E58	endp
 ; Attributes: thunk
 
 sub_75E5D	proc far
-		jmp	sub_D532A
+		jmp	Palette_LoadSetFromFile_D532A
 sub_75E5D	endp
 
 ; ----------------------------------------------------------------------
@@ -95,7 +95,7 @@ sub_75E5D	endp
 ; Attributes: thunk
 
 sub_75E62	proc far
-		jmp	sub_D53FA
+		jmp	IntroPak_LoadScene_D53FA
 sub_75E62	endp
 
 ; ----------------------------------------------------------------------
@@ -103,7 +103,7 @@ sub_75E62	endp
 ; Attributes: thunk
 
 sub_75E67	proc far
-		jmp	sub_D54F6
+		jmp	Intro_PreloadScenes_D54F6
 sub_75E67	endp
 
 ; ----------------------------------------------------------------------
@@ -111,7 +111,7 @@ sub_75E67	endp
 ; Attributes: thunk
 
 sub_75E6C	proc far
-		jmp	sub_D5548
+		jmp	Intro_PlayAnimations_D5548
 sub_75E6C	endp
 
 ; ----------------------------------------------------------------------
@@ -119,7 +119,7 @@ sub_75E6C	endp
 ; Attributes: thunk
 
 sub_75E71	proc far
-		jmp	sub_D56C6
+		jmp	Intro_PlayScene2_D56C6
 sub_75E71	endp
 
 ; ----------------------------------------------------------------------
@@ -127,7 +127,7 @@ sub_75E71	endp
 ; Attributes: thunk
 
 sub_75E76	proc far
-		jmp	sub_D5868
+		jmp	Intro_PlayScene4_D5868
 sub_75E76	endp
 
 ; ----------------------------------------------------------------------
@@ -135,7 +135,7 @@ sub_75E76	endp
 ; Attributes: thunk
 
 sub_75E7B	proc far
-		jmp	sub_D5BA8
+		jmp	Intro_PlayEntry7_D5BA8
 sub_75E7B	endp
 
 ; ----------------------------------------------------------------------
@@ -143,7 +143,7 @@ sub_75E7B	endp
 ; Attributes: thunk
 
 sub_75E80	proc far
-		jmp	sub_D5D0D
+		jmp	Intro_PlayScene3_D5D0D
 sub_75E80	endp
 
 ; ----------------------------------------------------------------------
@@ -151,7 +151,7 @@ sub_75E80	endp
 ; Attributes: thunk
 
 sub_75E85	proc far
-		jmp	sub_D5EAF
+		jmp	Intro_PlayScene5_D5EAF
 sub_75E85	endp
 
 ; ----------------------------------------------------------------------
@@ -159,7 +159,7 @@ sub_75E85	endp
 ; Attributes: thunk
 
 sub_75E8A	proc far
-		jmp	sub_D61AC
+		jmp	Intro_PlayTitles_D61AC
 sub_75E8A	endp
 
 ; ----------------------------------------------------------------------
@@ -167,7 +167,7 @@ sub_75E8A	endp
 ; Attributes: thunk
 
 sub_75E8F	proc far
-		jmp	sub_D649D
+		jmp	Intro_PlayPanorama_D649D
 sub_75E8F	endp
 
 ; ----------------------------------------------------------------------
@@ -175,7 +175,7 @@ sub_75E8F	endp
 ; Attributes: thunk
 
 sub_75E94	proc far
-		jmp	sub_D68B6
+		jmp	Intro_PlayFinale_D68B6
 sub_75E94	endp
 		db 0, 0, 0, 0, 0, 0, 0
 stub381		ends

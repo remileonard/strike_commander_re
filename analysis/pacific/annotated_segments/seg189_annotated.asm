@@ -10,7 +10,11 @@ loc_6AB87:
 
 ; Attributes: bp-based frame
 
-sub_6AB8C		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.1). Nombre d'images d'une
+; forme : premier décalage ÷ 4 − 1 (le nombre, pas le dernier rang).
+; ==============================================================================================
+Shape_ImageCount_6AB8C		proc far
 
 arg_0		= word ptr  6
 
@@ -26,9 +30,9 @@ arg_0		= word ptr  6
 		pop	ds
 		pop	si
 		pop	bp
-sub_6AB8C		endp
+Shape_ImageCount_6AB8C		endp
 
-; START OF FUNCTION CHUNK FOR sub_6AB8C
+; START OF FUNCTION CHUNK FOR Shape_ImageCount_6AB8C
 		db 0CAh
-; END OF FUNCTION CHUNK FOR sub_6AB8C
+; END OF FUNCTION CHUNK FOR Shape_ImageCount_6AB8C
 seg189		ends

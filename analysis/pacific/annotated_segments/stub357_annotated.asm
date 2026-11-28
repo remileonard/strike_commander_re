@@ -39,7 +39,7 @@ sub_7575A	endp
 ; Attributes: thunk
 
 sub_7575F	proc far
-		jmp	sub_C6D91
+		jmp	Input_SkipRequested_C6D91
 sub_7575F	endp
 
 ; ----------------------------------------------------------------------

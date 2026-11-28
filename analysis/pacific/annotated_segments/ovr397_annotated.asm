@@ -6,7 +6,11 @@ ovr397		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_E4BD0		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 6). Charge toutes les
+; entrées de FUNERAL.PAK et rend leur nombre.
+; ==============================================================================================
+Funeral_LoadFrames_E4BD0		proc far
 
 var_CA		= word ptr -0CAh
 var_6D		= word ptr -6Dh
@@ -76,13 +80,18 @@ loc_E4C3D:
 		pop	si
 		leave
 		retf
-sub_E4BD0		endp
+Funeral_LoadFrames_E4BD0		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_E4C5A		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 6). Funérailles :
+; FUNERAL.PAK en calques animés (0, 24), 10 tops par image ; voix STRTSPCH banque 3 rang 5
+; puis rang 6 ; fin : dernière animation ou touche.
+; ==============================================================================================
+Funeral_Play_E4C5A		proc far
 
 var_56		= word ptr -56h
 var_37		= byte ptr -37h
@@ -109,11 +118,11 @@ arg_4		= word ptr  0Ah
 		push	0Ch
 		lea	ax, [bp+var_56]
 		push	ax
-		call	sub_60273
+		call	Scene_Create_60273
 		add	sp, 8
 		push	di
 		push	cs
-		call	near ptr sub_E4BD0
+		call	near ptr Funeral_LoadFrames_E4BD0
 		pop	cx
 		mov	[bp+var_2], ax
 		xor	si, si
@@ -198,7 +207,7 @@ loc_E4D10:
 		push	word ptr [bx]
 		lea	ax, [bp+var_56]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		inc	si
 		cmp	si, [bp+var_2]
@@ -235,7 +244,7 @@ loc_E4DA2:
 		cmp	[bp+var_3], 0
 		jz	short loc_E4DCE
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -260,7 +269,7 @@ loc_E4DDD:
 		push	word ptr [bx]
 		lea	ax, [bp+var_56]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		mov	[bp+var_4], 1
 
@@ -341,11 +350,11 @@ loc_E4E90:
 
 loc_E4E98:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jz	short loc_E4EA9
-		call	sub_5EFE1
+		call	Voice_Stop_5EFE1
 
 loc_E4EA9:
 		push	0
@@ -357,7 +366,7 @@ loc_E4EA9:
 		pop	si
 		leave
 		retf
-sub_E4C5A		endp
+Funeral_Play_E4C5A		endp
 
 ; ----------------------------------------------------------------------
 
@@ -443,7 +452,7 @@ arg_0		= word ptr  6
 		lea	ax, [bp+var_132]
 		push	ax
 		push	cs
-		call	near ptr sub_E4C5A
+		call	near ptr Funeral_Play_E4C5A
 		add	sp, 6
 
 loc_E4F7F:

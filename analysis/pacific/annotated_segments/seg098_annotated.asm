@@ -644,12 +644,7 @@ sub_3D77C		endp
 
 ; Attributes: bp-based frame
 
-; ==============================================================================================
-; far. LUE EN PARTIE 2026-11-25. Équivalent d'Aircraft_Update_3DEFB de STRIKE pour le train :
-; effet 5 quand le train rentre, 6 quand il sort, pour le joueur quand la caméra suit le
-; joueur (objet suivi = joueur, ou son +36 = joueur), après 5 images.
-; ==============================================================================================
-Aircraft_Update_3D7AE		proc far
+sub_3D7AE		proc far
 
 var_6		= dword ptr -6
 var_2		= byte ptr -2
@@ -914,7 +909,7 @@ loc_3D9F7:
 		pop	si
 		leave
 		retf
-Aircraft_Update_3D7AE		endp
+sub_3D7AE		endp
 
 ; ----------------------------------------------------------------------
 

@@ -1150,7 +1150,7 @@ arg_0		= word ptr  6
 		add	sp, 0Ah
 		push	dx
 		push	ax
-		call	sub_6AB8C
+		call	Shape_ImageCount_6AB8C
 		mov	[si+20h], ax
 		cmp	word ptr [si+20h], 1
 		jle	short loc_CE2D7

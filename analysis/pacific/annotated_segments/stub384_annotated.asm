@@ -15,7 +15,7 @@ stru_75FC0	db 0CDh, 3Fh		; int_code
 ; Attributes: thunk
 
 sub_75FE0	proc far
-		jmp	sub_D9A80
+		jmp	Deck_PlayLaunch_D9A80
 sub_75FE0	endp
 
 ; ----------------------------------------------------------------------
@@ -23,7 +23,7 @@ sub_75FE0	endp
 ; Attributes: thunk
 
 sub_75FE5	proc far
-		jmp	sub_D9630
+		jmp	Deck_BuildParkedLayers_D9630
 sub_75FE5	endp
 		db 0, 0, 0, 0, 0, 0
 stub384		ends

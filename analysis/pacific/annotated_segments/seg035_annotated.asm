@@ -4241,7 +4241,7 @@ arg_0		= word ptr  6
 		add	sp, 0Ah
 		push	dx
 		push	ax
-		call	sub_6AB8C
+		call	Shape_ImageCount_6AB8C
 		mov	cx, ax
 		les	bx, [di+5Fh]
 		cmp	byte ptr es:[bx+0Ch], 0

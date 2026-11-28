@@ -1280,7 +1280,7 @@ loc_C7C1F:
 		push	0Fh
 		lea	ax, [bp+var_244]
 		push	ax
-		call	sub_60273
+		call	Scene_Create_60273
 		add	sp, 8
 		mov	[bp+var_A], 0
 		push	0

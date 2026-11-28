@@ -63,7 +63,7 @@ sub_76259	endp
 ; Attributes: thunk
 
 sub_7625E	proc far
-		jmp	sub_DF73D
+		jmp	Palette_ReadFromDAC_DF73D
 sub_7625E	endp
 
 ; ----------------------------------------------------------------------
@@ -103,7 +103,7 @@ sub_76272	endp
 ; Attributes: thunk
 
 sub_76277	proc far
-		jmp	sub_DF98D
+		jmp	Palette_FadeStep_DF98D
 sub_76277	endp
 
 ; ----------------------------------------------------------------------
@@ -127,7 +127,7 @@ sub_76281	endp
 ; Attributes: thunk
 
 sub_76286	proc far
-		jmp	sub_DFA0A
+		jmp	Palette_FadeToColor_DFA0A
 sub_76286	endp
 
 ; ----------------------------------------------------------------------
@@ -135,6 +135,6 @@ sub_76286	endp
 ; Attributes: thunk
 
 sub_7628B	proc far
-		jmp	sub_DFAD1
+		jmp	Palette_FadeFromColor_DFAD1
 sub_7628B	endp
 stub392		ends

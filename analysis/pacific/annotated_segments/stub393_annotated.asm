@@ -31,7 +31,7 @@ sub_762B5	endp
 ; Attributes: thunk
 
 sub_762BA	proc far
-		jmp	sub_DFBEF
+		jmp	Palette_StepTowardTarget_DFBEF
 sub_762BA	endp
 		db 0
 stub393		ends

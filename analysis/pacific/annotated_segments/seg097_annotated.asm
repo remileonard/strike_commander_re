@@ -635,12 +635,7 @@ Aircraft_ContactWithObject_3CA69		endp
 
 ; Attributes: bp-based frame
 
-; ==============================================================================================
-; far. LUE EN PARTIE 2026-11-25. Dégâts reçus par un avion (dégâts divisés par 2 pour le
-; joueur avec Flight Model Veteran ou Rookie) : effet 8 si c'est le joueur, sinon 9 (non
-; positionné) ; puis sub_3F8AD.
-; ==============================================================================================
-Aircraft_ApplyHitDamage_3D019		proc far
+sub_3D019		proc far
 
 var_DE		= word ptr -0DEh
 var_A8		= dword ptr -0A8h
@@ -850,7 +845,7 @@ loc_3D213:
 		pop	si
 		leave
 		retf
-Aircraft_ApplyHitDamage_3D019		endp
+sub_3D019		endp
 
 ; ----------------------------------------------------------------------
 

@@ -1367,7 +1367,11 @@ off_60C85	dw offset loc_6066F
 
 ; Attributes: bp-based frame
 
-sub_60CD9		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Lit la palette
+; affichée et en fait une version en gris : (R × 11 + G × 59 + B × 30) / 100.
+; ==============================================================================================
+Palette_BuildGrayscale_60CD9		proc far
 
 var_A		= word ptr -0Ah
 var_8		= word ptr -8
@@ -1464,7 +1468,7 @@ loc_60DA1:
 		pop	si
 		leave
 		retf
-sub_60CD9		endp
+Palette_BuildGrayscale_60CD9		endp
 
 ; ----------------------------------------------------------------------
 
@@ -1546,7 +1550,7 @@ loc_60E2E:
 		mov	[bp+var_16], ax
 		push	si
 		push	cs
-		call	near ptr sub_60CD9
+		call	near ptr Palette_BuildGrayscale_60CD9
 		pop	cx
 		push	100h
 		push	0
@@ -1982,7 +1986,13 @@ sub_6102D		endp
 
 ; Attributes: bp-based frame
 
-sub_61233		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 5.3 ; lue en partie). Un pas
+; de la boucle du déroulement selon [partie+1254] ; état 1 : vol (résultat en [partie+1261]) ;
+; résultat 1 et mission [partie+1263] ≠ 1 → Deck_PlayReturn_DA5B0 avec le rang choisi par les
+; drapeaux 2100 à 2106.
+; ==============================================================================================
+Gameflow_RunPartState_61233		proc far
 
 var_52		= word ptr -52h
 var_1		= byte ptr -1
@@ -2213,9 +2223,9 @@ loc_613F7:
 		pop	si
 		leave
 		retf
-sub_61233		endp
+Gameflow_RunPartState_61233		endp
 
-; START OF FUNCTION CHUNK FOR sub_61233
+; START OF FUNCTION CHUNK FOR Gameflow_RunPartState_61233
 off_613FB	dw offset loc_6127B
 		dw offset loc_612FF
 		dw offset loc_61304
@@ -2225,7 +2235,7 @@ off_61405	dw offset loc_61369
 		dw offset loc_61258
 		dw offset loc_61387
 		dw offset loc_61399
-; END OF FUNCTION CHUNK FOR sub_61233
+; END OF FUNCTION CHUNK FOR Gameflow_RunPartState_61233
 
 ; ----------------------------------------------------------------------
 
@@ -2522,7 +2532,7 @@ loc_6166C:
 		push	ax
 		push	si
 		push	cs
-		call	near ptr sub_61233
+		call	near ptr Gameflow_RunPartState_61233
 		add	sp, 8
 		mov	byte ptr [si+4E6h], 4
 		cmp	byte ptr [bp+var_C], 0

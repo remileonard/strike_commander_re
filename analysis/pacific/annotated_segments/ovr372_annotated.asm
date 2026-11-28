@@ -516,7 +516,7 @@ loc_D0617:
 		mov	ax, si
 		add	ax, 0A8h
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		inc	di
 

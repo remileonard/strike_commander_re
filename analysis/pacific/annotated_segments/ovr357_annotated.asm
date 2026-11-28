@@ -1350,7 +1350,11 @@ sub_C6D68		endp
 
 ; Attributes: bp-based frame
 
-sub_C6D91		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.2). Rend vrai pour Échap,
+; Espace ou un clic ; Échap pose aussi byte_7D13E (saut des étapes suivantes).
+; ==============================================================================================
+Input_SkipRequested_C6D91		proc far
 
 var_C		= word ptr -0Ch
 var_4		= word ptr -4
@@ -1410,5 +1414,5 @@ loc_C6DF5:
 loc_C6DFD:
 		leave
 		retf
-sub_C6D91		endp
+Input_SkipRequested_C6D91		endp
 ovr357		ends

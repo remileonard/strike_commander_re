@@ -7296,7 +7296,7 @@ loc_552D8:
 		push	si
 		call	sub_752C6
 		pop	cx
-		call	sub_5EFE1
+		call	Voice_Stop_5EFE1
 		cmp	word_79E71, 0
 		jz	short loc_5532E
 		mov	bx, word_79E71

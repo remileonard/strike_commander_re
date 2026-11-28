@@ -15,7 +15,7 @@ stru_75FF0	db 0CDh, 3Fh		; int_code
 ; Attributes: thunk
 
 sub_76010	proc far
-		jmp	sub_DA5B0
+		jmp	Deck_PlayReturn_DA5B0
 sub_76010	endp
 		db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 stub385		ends

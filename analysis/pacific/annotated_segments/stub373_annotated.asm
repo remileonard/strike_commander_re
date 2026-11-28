@@ -15,7 +15,7 @@ stru_75BD0	db 0CDh, 3Fh		; int_code
 ; Attributes: thunk
 
 sub_75BF0	proc far
-		jmp	sub_D0660
+		jmp	Scene_Render_D0660
 sub_75BF0	endp
 
 ; ----------------------------------------------------------------------

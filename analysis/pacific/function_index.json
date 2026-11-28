@@ -19480,8 +19480,8 @@
 "sub_4DC07",
 "sub_4E882"
 ],
-"new_name": "Aircraft_ApplyHitDamage_3D019",
-"summary": "far. LUE EN PARTIE 2026-11-25. Dégâts reçus par un avion (dégâts divisés par 2 pour le joueur avec Flight Model Veteran ou Rookie) : effet 8 si c'est le joueur, sinon 9 (non positionné) ; puis sub_3F8AD."
+"new_name": "sub_3D019",
+"summary": ""
 },
 "sub_3D217": {
 "segment": "seg097",
@@ -19610,8 +19610,8 @@
 "sub_5EB62",
 "sub_3D5FB"
 ],
-"new_name": "Aircraft_Update_3D7AE",
-"summary": "far. LUE EN PARTIE 2026-11-25. Équivalent d'Aircraft_Update_3DEFB de STRIKE pour le train : effet 5 quand le train rentre, 6 quand il sort, pour le joueur quand la caméra suit le joueur (objet suivi = joueur, ou son +36 = joueur), après 5 images."
+"new_name": "sub_3D7AE",
+"summary": ""
 },
 "sub_3D9FA": {
 "segment": "seg098",
@@ -20035,8 +20035,8 @@
 "sub_5EB62",
 "sub_76A"
 ],
-"new_name": "WeaponSystem_ReleaseBomb_3F391",
-"summary": "far. LUE EN PARTIE 2026-11-25. Lâcher d'une bombe (WeaponSystem_LaunchFromStation_3E2EC, catégories 9 et 26) : effet 7 à la distance de la caméra."
+"new_name": "sub_3F391",
+"summary": ""
 },
 "sub_3F657": {
 "segment": "seg099",
@@ -20057,8 +20057,8 @@
 "sub_5EB62",
 "sub_76A"
 ],
-"new_name": "WeaponSystem_LaunchRocket_3F657",
-"summary": "far. LUE EN PARTIE 2026-11-25. Départ d'une roquette (catégorie 8) : effet 26, non positionné."
+"new_name": "sub_3F657",
+"summary": ""
 },
 "sub_3F8AD": {
 "segment": "seg099",
@@ -23478,8 +23478,8 @@
 "sub_5A065",
 "sub_5EB62"
 ],
-"new_name": "Weapon_OnImpact_4E3C0",
-"summary": "far. LUE 2026-11-25. Équivalent de loc_4DECF de STRIKE : objet touché = joueur en vue cockpit (byte_7CEF8 = 4) → effet 8 ; sinon effet 9 à la distance de la caméra."
+"new_name": "sub_4E3C0",
+"summary": ""
 },
 "sub_4E46F": {
 "segment": "seg118",
@@ -23773,8 +23773,8 @@
 "sub_1E24C",
 "sub_4F567"
 ],
-"new_name": "Tracer_OnImpact_4F13B",
-"summary": "far. LUE EN PARTIE 2026-11-25. Impact d'une traçante : sur l'eau (Ground_IsWaterUnderPoint_3677E) effet 15 ; sinon objet d'impact créé et effet 21, à la distance de la caméra."
+"new_name": "sub_4F13B",
+"summary": ""
 },
 "sub_4F567": {
 "segment": "seg119",
@@ -26932,8 +26932,8 @@
 "calls": [
 "sub_5EFBF"
 ],
-"new_name": "DigitalSFX_RequestSample_5B12B",
-"summary": "far. LUE 2026-11-25. Un seul canal numérique. Refus si word_7974E (moins de 3 000 000 octets libres) et rang ≥ 4, ou si une voix joue (sub_5EFBF(2)). Accepté si rien ne joue, si l'échantillon en cours est du même effet, ou si le rang demandé est plus petit (priorité au plus petit rang) : rang noté en [+200], bit 1 posé, émetteur rangé."
+"new_name": "sub_5B12B",
+"summary": ""
 },
 "sub_5B206": {
 "segment": "seg132",
@@ -26948,8 +26948,8 @@
 "sub_5EFBF",
 "sub_5EF6D"
 ],
-"new_name": "DigitalSFX_Tick_5B206",
-"summary": "far. LUE 2026-11-25. Lance l'échantillon demandé : DigitalSFX_PlaySampleFromPak_5EF6D(DSOUNDFX.PAK, banque 0 et rang si rang < 4, sinon banque 1 et rang − 4, boucle = bit 0). Canal libre : relance la première entrée qui a le bit 1 (sons en boucle)."
+"new_name": "sub_5B206",
+"summary": ""
 },
 "sub_5B328": {
 "segment": "seg132",
@@ -26960,8 +26960,8 @@
 "calls": [
 "sub_5B364"
 ],
-"new_name": "DigitalSFX_StopEffect_5B328",
-"summary": "far. LUE 2026-11-25. Arrête toutes les entrées de l'effet n (sub_5B364)."
+"new_name": "sub_5B328",
+"summary": ""
 },
 "sub_5B364": {
 "segment": "seg132",
@@ -27001,8 +27001,8 @@
 "sub_5B12B",
 "sub_5B364"
 ],
-"new_name": "DigitalSFX_EngineTick_5B434",
-"summary": "far. LUE 2026-11-25. Moteur numérique de l'avion suivi par la caméra (le joueur si byte_7769B) : cran de manette c (≥ 1) → échantillon 27 + c en vue cockpit (méthode +20 de la caméra = 4), sinon 38 + c. Avec byte_76D44 (plus de 4 500 000 octets libres), le cran entendu suit le vrai cran d'un pas à la fois. Rend 1 s'il joue."
+"new_name": "sub_5B434",
+"summary": ""
 },
 "sub_5B682": {
 "segment": "seg132",
@@ -27013,8 +27013,8 @@
 "calls": [
 "sub_76A"
 ],
-"new_name": "DigitalSFX_InitEntry_5B682",
-"summary": "far. LUE 2026-11-25. Entrée de la table : effet 255, émetteur 0, bits à 0."
+"new_name": "sub_5B682",
+"summary": ""
 },
 "sub_5B6C3": {
 "segment": "seg133",
@@ -27312,8 +27312,8 @@
 "sub_1DC07",
 "sub_5C915"
 ],
-"new_name": "SoundFX_Tick_5C898",
-"summary": "far. LUE 2026-11-25. Libère le canal d'effet synthétisé (un seul, marque libre 28) dont la séquence est finie."
+"new_name": "sub_5C898",
+"summary": ""
 },
 "sub_5C90D": {
 "segment": "seg134",
@@ -27935,8 +27935,8 @@
 "sub_7546A",
 "sub_754B4"
 ],
-"new_name": "Sound_StopAll_5EB2A",
-"summary": "far. LUE 2026-11-25. Arrête la musique (word_79E6F), les effets synthétisés (word_79E6D) et la voix (word_79E71) s'ils existent."
+"new_name": "sub_5EB2A",
+"summary": ""
 },
 "sub_5EB62": {
 "segment": "seg139",
@@ -27981,8 +27981,8 @@
 "sub_5B328",
 "sub_5C812"
 ],
-"new_name": "SoundFX_Stop_5ECE8",
-"summary": "far. LUE 2026-11-25. Façade : arrête l'effet n de l'émetteur dans les deux parties (DigitalSFX_StopEffect_5B328 et SoundFX_StopEffect_5C812)."
+"new_name": "sub_5ECE8",
+"summary": ""
 },
 "sub_5ED30": {
 "segment": "seg139",
@@ -28162,8 +28162,8 @@
 "calls": [
 "sub_5E743"
 ],
-"new_name": "sub_5EF3D",
-"summary": ""
+"new_name": "Voice_PlayResource_5EF3D",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.4). Joue un son numérique déjà chargé si la parole est active (byte_7CB1B) et la voix présente (word_79E71)."
 },
 "sub_5EF6D": {
 "segment": "seg139",
@@ -28174,8 +28174,8 @@
 "calls": [
 "sub_5E355"
 ],
-"new_name": "DigitalSFX_PlaySampleFromPak_5EF6D",
-"summary": "far. LUE 2026-11-25. Si byte_7CB1C et la voix (word_79E71) existent : sub_5E355(voix, nom, banque, rang, 1, boucle) — lecture d'une entrée d'un fichier PAK chargé par son nom."
+"new_name": "sub_5EF6D",
+"summary": ""
 },
 "sub_5EFA3": {
 "segment": "seg139",
@@ -28196,8 +28196,8 @@
 "calls": [
 "sub_5E9BC"
 ],
-"new_name": "sub_5EFBF",
-"summary": ""
+"new_name": "Voice_IsPlaying_5EFBF",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.4). Rend vrai si le son numérique joue encore."
 },
 "sub_5EFE1": {
 "segment": "seg139",
@@ -28208,8 +28208,8 @@
 "calls": [
 "sub_1DB8F"
 ],
-"new_name": "sub_5EFE1",
-"summary": ""
+"new_name": "Voice_Stop_5EFE1",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.4). Arrête le son numérique."
 },
 "sub_5F005": {
 "segment": "seg139",
@@ -28222,8 +28222,8 @@
 "sub_578DF",
 "sub_1E7CF"
 ],
-"new_name": "SoundFX_CheckFlyBy_5F005",
-"summary": "far. LUE 2026-11-25. Passage d'avion près du point de vue (word_7CEF9) : avion (type 6) autre que celui suivi, à moins de 200 m, angle de croisement > 30° : rend 2 (30 à 80°) ou 1 (> 80°) ; sinon 0."
+"new_name": "sub_5F005",
+"summary": ""
 },
 "sub_5F202": {
 "segment": "seg139",
@@ -28259,8 +28259,8 @@
 "sub_5BBF8",
 "sub_5B206"
 ],
-"new_name": "Sound_FrameUpdate_5F28E",
-"summary": "far. LUE 2026-11-25. Équivalent de Sound_FrameUpdate_5AB79 de STRIKE. Passage d'avion (SoundFX_CheckFlyBy_5F005) → DigitalSFX_PlayEffect_5B04F(10, 750 × résultat) : 1 → 750 (variante proche), 2 → 1500 (lointaine) ; pas de version synthétisée. Moteur : si byte_7CB1D, DigitalSFX_EngineTick_5B434 (s'il joue : arrêt de l'effet synthétisé 13), sinon effet synthétisé (sub_5C90D) seulement musique coupée (byte_7CB19 = 0) ; byte_7CB1D à 0 : effet 13 arrêté des deux côtés. Puis SoundFX_Tick_5C898, voix (sub_5E9F9), musique une image sur 16, DigitalSFX_Tick_5B206."
+"new_name": "sub_5F28E",
+"summary": ""
 },
 "sub_5F3CA": {
 "segment": "seg139",
@@ -28715,8 +28715,8 @@
 "sub_701E1",
 "sub_75750"
 ],
-"new_name": "sub_60273",
-"summary": ""
+"new_name": "Scene_Create_60273",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.1). Crée une scène (33 octets, allouée si nulle) : LayerGroup_Construct_66650(images/s, couleur de fond, fenêtre) ; 255 = pas d'effacement ; vide le clavier."
 },
 "sub_602BF": {
 "segment": "seg142",
@@ -28926,8 +28926,8 @@
 "calls": [
 "sub_76263"
 ],
-"new_name": "sub_60CD9",
-"summary": ""
+"new_name": "Palette_BuildGrayscale_60CD9",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Lit la palette affichée et en fait une version en gris : (R × 11 + G × 59 + B × 30) / 100."
 },
 "sub_60DA5": {
 "segment": "seg143",
@@ -29037,8 +29037,8 @@
 "sub_759F5",
 "sub_1DDFE"
 ],
-"new_name": "sub_61233",
-"summary": ""
+"new_name": "Gameflow_RunPartState_61233",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 5.3 ; lue en partie). Un pas de la boucle du déroulement selon [partie+1254] ; état 1 : vol (résultat en [partie+1261]) ; résultat 1 et mission [partie+1263] ≠ 1 → Deck_PlayReturn_DA5B0 avec le rang choisi par les drapeaux 2100 à 2106."
 },
 "sub_6140D": {
 "segment": "seg143",
@@ -32030,8 +32030,8 @@
 "sub_688C5",
 "sub_68976"
 ],
-"new_name": "sub_665AB",
-"summary": ""
+"new_name": "LayerGroup_Remove_665AB",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.1). Retire un calque de la liste du groupe et le détruit."
 },
 "sub_66608": {
 "segment": "seg154",
@@ -34266,8 +34266,8 @@
 "lines": 17,
 "type": "far",
 "calls": [],
-"new_name": "sub_6AB8C",
-"summary": ""
+"new_name": "Shape_ImageCount_6AB8C",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.1). Nombre d'images d'une forme : premier décalage ÷ 4 − 1 (le nombre, pas le dernier rang)."
 },
 "sub_6ABA2": {
 "segment": "seg190",
@@ -71839,8 +71839,8 @@
 "sub_6534F",
 "sub_6534F"
 ],
-"new_name": "sub_C54EE",
-"summary": ""
+"new_name": "PathTable_GetEntry_C54EE",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 1). Rend le texte n de la table des dossiers et extensions (0 à 49 : 40 octets ; 50 à 79 : 10 ; 80 à 99 : 5 ; 100 et plus : 10). Dossiers 1 GAMEFLOW, 3 FONTS, 4 MIDGAMES ; extensions 80 .PAK, 81 .IFF, 83 .SHP, 84 .PAL."
 },
 "sub_C55A4": {
 "segment": "ovr353",
@@ -72407,8 +72407,8 @@
 "sub_2334E",
 "sub_23191"
 ],
-"new_name": "sub_C6D91",
-"summary": ""
+"new_name": "Input_SkipRequested_C6D91",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.2). Rend vrai pour Échap, Espace ou un clic ; Échap pose aussi byte_7D13E (saut des étapes suivantes)."
 },
 "sub_C6E00": {
 "segment": "ovr358",
@@ -74838,8 +74838,8 @@
 "sub_67F02",
 "sub_7575F"
 ],
-"new_name": "sub_D0660",
-"summary": ""
+"new_name": "Scene_Render_D0660",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.1). Une image de scène : efface si couleur ≠ 255, dessine chaque calque, recopie la surface si demandé, avance les calques (Scene_AdvanceFrame_667FE), note la touche de sortie en [+31]."
 },
 "sub_D06E9": {
 "segment": "ovr373",
@@ -75350,8 +75350,8 @@
 "lines": 98,
 "type": "far",
 "calls": [],
-"new_name": "sub_D1570",
-"summary": ""
+"new_name": "TravelMap_ClampToView_D1570",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 3.2). Borne un point aux limites de la fenêtre de la carte."
 },
 "sub_D160F": {
 "segment": "ovr378",
@@ -75365,8 +75365,8 @@
 "sub_6A11A",
 "sub_69F22"
 ],
-"new_name": "sub_D160F",
-"summary": ""
+"new_name": "TravelMap_DrawSegment_D160F",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 3.2). Trace un segment de la carte du point A vers A + t/4096 × (B − A) (Bresenham), traits de 3 pixels si largeur ≥ 2 ; rend le bout du tracé. Branche « pente forte, largeur < 2 » : y décalé par la fenêtre x (non atteint, largeur toujours 3)."
 },
 "sub_D1840": {
 "segment": "ovr378",
@@ -75381,8 +75381,8 @@
 "sub_75D27",
 "sub_75D4A"
 ],
-"new_name": "sub_D1840",
-"summary": ""
+"new_name": "TravelMap_DrawLabel_D1840",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 3.2). Étiquette d'un point (LABL ou LINE) : carré 2 × 2 si repère ≠ 0 ; texte MAPFONT à y + 5, x décalé selon alignement (1 : − nombre de caractères ; 2 : − nombre × 5 / 2)."
 },
 "sub_D18E3": {
 "segment": "ovr378",
@@ -75397,8 +75397,8 @@
 "sub_D1840",
 "sub_D1840"
 ],
-"new_name": "sub_D18E3",
-"summary": ""
+"new_name": "TravelMap_DrawAll_D18E3",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 3.2). Dessine toutes les étiquettes LABL puis, pour chaque paire de points LINE atteints, le segment entier, l'étiquette du premier et celle du second si son repère ≠ 0 ou si « étiquette suivante » du premier ≠ 0."
 },
 "sub_D1A1C": {
 "segment": "ovr378",
@@ -75455,8 +75455,8 @@
 "sub_73BD",
 "sub_67E97"
 ],
-"new_name": "sub_D1A1C",
-"summary": ""
+"new_name": "Travel_PlayArrival_D1A1C",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 3.3). TRAVEL, arrivée : fondus de la palette affichée vers (15, 33, 45) puis (46, 40, 27), puis ARRIVE.PAK en calques animés (0, 24), 5 tops par image, fondu vers MIDGAME.PAL entrée 1 (clé 10)."
 },
 "sub_D1EB9": {
 "segment": "ovr378",
@@ -75533,8 +75533,8 @@
 "sub_73BD",
 "sub_67E97"
 ],
-"new_name": "sub_D1EB9",
-"summary": ""
+"new_name": "Travel_PlayDeparture_D1EB9",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 3.1). TRAVEL, départ : DEPART.PAK en calques animés (0, 24) joués l'un après l'autre, 5 tops par image ; fondu du noir vers MIDGAME.PAL entrée 2 (clé 11, deux étapes par image) ; texte CONVFONT en (0, 159)-(319, 199) : « Leaving %S: » (PLAC[variable 86]), deux retours à la ligne, « %S %d, 19%d » (DATE[variable 82], variables 81 et 83) ; fin : fondu vers (38, 27, 24)."
 },
 "sub_D254D": {
 "segment": "ovr378",
@@ -75711,8 +75711,8 @@
 "sub_6D61E",
 "sub_6DFAB"
 ],
-"new_name": "sub_D254D",
-"summary": ""
+"new_name": "Travel_PlayRouteMap_D254D",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 3.2). TRAVEL, carte n : FORM MAPS de MAPDATA.IFF dont INFO = n (LABL et LINE, 30 au plus chacun) ; carte 640 × 480 des 6 images de MIDMAP.PAK (entrée 6 = palette), fenêtre 320 × 200 qui suit le tracé (1 pixel par image, bornée) ; chaque segment tracé jusqu'à t/4096, t += vitesse ; pas d'attente entre images ; 1re image : fondu depuis (38, 27, 24) ; fin : 30 tops."
 },
 "sub_D3E8B": {
 "segment": "ovr378",
@@ -75937,8 +75937,8 @@
 "sub_6D61E",
 "sub_6DFAB"
 ],
-"new_name": "sub_D4FA0",
-"summary": ""
+"new_name": "Intro_LoadSubtitles_D4FA0",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.2). Lit les chunks TEXT de FORM BEGN de STRTTEXT.IFF (20 au plus) dans une table de textes."
 },
 "sub_D50D3": {
 "segment": "ovr381",
@@ -75963,8 +75963,8 @@
 "sub_73BD",
 "sub_73BD"
 ],
-"new_name": "sub_D50D3",
-"summary": ""
+"new_name": "Intro_LoadSpeech_D50D3",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.2). Charge 19 voix de STRTSPCH : banque 0 rangs 0 à 10, banque 3 rangs 0 à 7."
 },
 "sub_D5289": {
 "segment": "ovr381",
@@ -75980,8 +75980,8 @@
 "sub_5EFE1",
 "sub_5EF07"
 ],
-"new_name": "sub_D5289",
-"summary": ""
+"new_name": "StartSpeech_Play_D5289",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.4). Joue banque, rang de GAMEFLOW\\STRTSPCH.PAK si la parole est active (arrête la voix en cours)."
 },
 "sub_D52F4": {
 "segment": "ovr381",
@@ -75994,8 +75994,8 @@
 "sub_5EFE1",
 "sub_5EF3D"
 ],
-"new_name": "sub_D52F4",
-"summary": ""
+"new_name": "Intro_PlaySpeech_D52F4",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.2). Arrête la voix en cours et joue la voix n de l'introduction, si la parole est active."
 },
 "sub_D532A": {
 "segment": "ovr381",
@@ -76013,8 +76013,8 @@
 "sub_73BD",
 "sub_652D2"
 ],
-"new_name": "sub_D532A",
-"summary": ""
+"new_name": "Palette_LoadSetFromFile_D532A",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 6). Charge n palettes, entrées 0 à n − 1 du fichier <nom>.PAL de MIDGAMES."
 },
 "sub_D53FA": {
 "segment": "ovr381",
@@ -76033,8 +76033,8 @@
 "sub_73BD",
 "sub_73BD"
 ],
-"new_name": "sub_D53FA",
-"summary": ""
+"new_name": "IntroPak_LoadScene_D53FA",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.2). Charge l'entrée k d'un PAK de MIDGAMES, elle-même une archive, dans une structure de scène : drapeau chargé, nombre, ressources."
 },
 "sub_D54F6": {
 "segment": "ovr381",
@@ -76047,8 +76047,8 @@
 "sub_D53FA",
 "sub_7575F"
 ],
-"new_name": "sub_D54F6",
-"summary": ""
+"new_name": "Intro_PreloadScenes_D54F6",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.3). Si la mémoire libre dépasse 3 500 000 octets, charge les 8 scènes d'INTRO.PAK (deux touches arrêtent) et rend 1."
 },
 "sub_D5548": {
 "segment": "ovr381",
@@ -76067,8 +76067,8 @@
 "sub_665AB",
 "sub_666E6"
 ],
-"new_name": "sub_D5548",
-"summary": ""
+"new_name": "Intro_PlayAnimations_D5548",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.2). Joue une suite de calques animés dans la fenêtre (0, 0)-(319, 151), 8 tops par image, recopie tout l'écran ; rend 1 sur touche de sortie. Aussi appelée par les fonctions de la fin du jeu (ovr395)."
 },
 "sub_D56C6": {
 "segment": "ovr381",
@@ -76088,8 +76088,8 @@
 "sub_652D2",
 "sub_5EFBF"
 ],
-"new_name": "sub_D56C6",
-"summary": ""
+"new_name": "Intro_PlayScene2_D56C6",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Scène 2 : entrée 2 d'INTRO.PAK, palette 2, voix 2, sous-titre 4."
 },
 "sub_D5868": {
 "segment": "ovr381",
@@ -76121,8 +76121,8 @@
 "sub_652D2",
 "sub_5EFBF"
 ],
-"new_name": "sub_D5868",
-"summary": ""
+"new_name": "Intro_PlayScene4_D5868",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Scène 4 : entrée 4, palette 4, voix 6, sous-titre 6 ; image 27 : sous-titre 7 ; image 35 : voix 7."
 },
 "sub_D5BA8": {
 "segment": "ovr381",
@@ -76140,8 +76140,8 @@
 "sub_652D2",
 "sub_5EFBF"
 ],
-"new_name": "sub_D5BA8",
-"summary": ""
+"new_name": "Intro_PlayEntry7_D5BA8",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 8). Joue l'entrée 7 d'INTRO.PAK seule (voix 11) ; aucun appelant trouvé dans l'index."
 },
 "sub_D5D0D": {
 "segment": "ovr381",
@@ -76161,8 +76161,8 @@
 "sub_652D2",
 "sub_5EFBF"
 ],
-"new_name": "sub_D5D0D",
-"summary": ""
+"new_name": "Intro_PlayScene3_D5D0D",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Scène 3 : entrée 3, palette 3, voix 3, sous-titre 5."
 },
 "sub_D5EAF": {
 "segment": "ovr381",
@@ -76192,8 +76192,8 @@
 "sub_652D2",
 "sub_5EFBF"
 ],
-"new_name": "sub_D5EAF",
-"summary": ""
+"new_name": "Intro_PlayScene5_D5EAF",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Scène 5 : entrée 5, palette 5, voix 8, sous-titre 8 ; image 31 : voix 18."
 },
 "sub_D61AC": {
 "segment": "ovr381",
@@ -76234,8 +76234,8 @@
 "sub_7627C",
 "sub_7627C"
 ],
-"new_name": "sub_D61AC",
-"summary": ""
+"new_name": "Intro_PlayTitles_D61AC",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Scène 0 : images « Origin presents » et « Pacific Strike », fondus depuis et vers le noir (palette 0), voix 0."
 },
 "sub_D649D": {
 "segment": "ovr381",
@@ -76283,8 +76283,8 @@
 "sub_7627C",
 "sub_7627C"
 ],
-"new_name": "sub_D649D",
-"summary": ""
+"new_name": "Intro_PlayPanorama_D649D",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Scène 1 : panorama 640 × 128 qui défile (c de 320 à 0, 4 tops), noir puis gris puis couleur ; voix 1, 4, 5, 9, 10 et sous-titres 0 à 3 selon c."
 },
 "sub_D68B6": {
 "segment": "ovr381",
@@ -76318,8 +76318,8 @@
 "sub_5EFBF",
 "sub_5EFE1"
 ],
-"new_name": "sub_D68B6",
-"summary": ""
+"new_name": "Intro_PlayFinale_D68B6",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Dernière scène : entrées 7 puis 6, palette 7 puis 6 à l'image 36, voix 11, 12 (image 27), 13 (image 58)."
 },
 "sub_D6C6E": {
 "segment": "ovr381",
@@ -76368,8 +76368,8 @@
 "sub_69368",
 "sub_652D2"
 ],
-"new_name": "sub_D6C6E",
-"summary": ""
+"new_name": "Intro_Play_D6C6E",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11). Introduction : CONVFONT ; sous-titres STRTTEXT seulement sans parole ; 19 voix ; préchargement ; 8 palettes INTRO.PAL ; étapes : titres, panorama, scènes 2 à 5, conversation 182, dernière scène, conversation 183 ; 50 tops entre étapes si préchargé ; touche : fin."
 },
 "sub_D7149": {
 "segment": "ovr381",
@@ -77025,8 +77025,8 @@
 "sub_66985",
 "sub_73BD"
 ],
-"new_name": "sub_D9630",
-"summary": ""
+"new_name": "Deck_BuildParkedLayers_D9630",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 4.1). 14 calques fixes d'OPTSHPS.PAK pour le hangar (avions rangés, chariots d'armes, mécanicien) selon les drapeaux 2120 à 2127, les variables 111 à 116, les drapeaux 2110 à 2115 et le rang de l'avion du joueur."
 },
 "sub_D9A80": {
 "segment": "ovr384",
@@ -77132,8 +77132,8 @@
 "sub_73BD",
 "sub_12AB"
 ],
-"new_name": "sub_D9A80",
-"summary": ""
+"new_name": "Deck_PlayLaunch_D9A80",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 4). LAUNCH_MISSION : dans le hangar, l'ascenseur monte l'avion (rang 0 à 8 → F4F, HELLCAT, CORSAIR, TBD, SBD5, TBF, SB2C). BACKGRND, ELEVATOR et fichier de l'avion, palette SKYWISE, 14 calques d'OPTSHPS (Deck_BuildParkedLayers_D9630), voix STRTSPCH banque 4 ; 7 tops par image ; avion devant l'ascenseur jusqu'à l'image 13, derrière ensuite ; fin à la fin d'une des trois suites (25 images avec les données)."
 },
 "sub_DA5B0": {
 "segment": "ovr385",
@@ -77219,8 +77219,8 @@
 "sub_73BD",
 "sub_7627C"
 ],
-"new_name": "sub_DA5B0",
-"summary": ""
+"new_name": "Deck_PlayReturn_DA5B0",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 5). Après un vol (résultat 1, mission ≠ 1) : la montée de l'ascenseur est enregistrée hors écran (26 tampons de 320 × 200 ; 25 images avec les données) puis rejouée à l'envers, 4 tops par image : l'avion redescend au hangar."
 },
 "sub_DAEC0": {
 "segment": "ovr386",
@@ -78487,8 +78487,8 @@
 "calls": [
 "sub_6815D"
 ],
-"new_name": "sub_DF73D",
-"summary": ""
+"new_name": "Palette_ReadFromDAC_DF73D",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.3). Lit la palette affichée dans l'objet palette."
 },
 "sub_DF75B": {
 "segment": "ovr392",
@@ -78557,8 +78557,8 @@
 "calls": [
 "sub_762BA"
 ],
-"new_name": "sub_DF98D",
-"summary": ""
+"new_name": "Palette_FadeStep_DF98D",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.3). Une étape de fondu d'une palette vers une autre (Palette_StepTowardTarget_DFBEF, clé donnée) ; rend 0 quand c'est fini."
 },
 "sub_DF9CD": {
 "segment": "ovr392",
@@ -78599,8 +78599,8 @@
 "sub_3B2",
 "sub_DF9CD"
 ],
-"new_name": "sub_DFA0A",
-"summary": ""
+"new_name": "Palette_FadeToColor_DFA0A",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.3). Fondu complet et bloquant vers une couleur unie (clé 99), palette envoyée à chaque étape avec le pas donné."
 },
 "sub_DFAD1": {
 "segment": "ovr392",
@@ -78616,8 +78616,8 @@
 "sub_DF98D",
 "sub_DF9CD"
 ],
-"new_name": "sub_DFAD1",
-"summary": ""
+"new_name": "Palette_FadeFromColor_DFAD1",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.3). Fondu complet et bloquant d'une couleur unie vers la palette."
 },
 "sub_DFB51": {
 "segment": "ovr392",
@@ -78672,8 +78672,8 @@
 "sub_DFB70",
 "sub_DFBB5"
 ],
-"new_name": "sub_DFBEF",
-"summary": ""
+"new_name": "Palette_StepTowardTarget_DFBEF",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.3). Étape de fondu sur n octets : chaque composante avance de 1 vers la cible, toutes arrivent ensemble (accumulateurs à la moitié, étapes = plus grand écart) ; pile de 5 fondus repérés par une clé ; rend 0 à la fin."
 },
 "sub_DFE10": {
 "segment": "ovr394",
@@ -79626,8 +79626,8 @@
 "sub_75B60",
 "sub_73BD"
 ],
-"new_name": "sub_E4BD0",
-"summary": ""
+"new_name": "Funeral_LoadFrames_E4BD0",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 6). Charge toutes les entrées de FUNERAL.PAK et rend leur nombre."
 },
 "sub_E4C5A": {
 "segment": "ovr397",
@@ -79657,8 +79657,8 @@
 "sub_5EFE1",
 "sub_666E6"
 ],
-"new_name": "sub_E4C5A",
-"summary": ""
+"new_name": "Funeral_Play_E4C5A",
+"summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 6). Funérailles : FUNERAL.PAK en calques animés (0, 24), 10 tops par image ; voix STRTSPCH banque 3 rang 5 puis rang 6 ; fin : dernière animation ou touche."
 },
 "sub_E4EBB": {
 "segment": "ovr397",

@@ -119,7 +119,7 @@ arg_28		= byte ptr  2Eh
 		push	0Ah
 		lea	ax, [bp+var_2C]
 		push	ax
-		call	sub_60273
+		call	Scene_Create_60273
 		add	sp, 8
 		push	large 0
 		lea	ax, word ptr [bp+arg_0]

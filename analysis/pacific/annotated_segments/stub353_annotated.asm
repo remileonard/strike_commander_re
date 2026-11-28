@@ -39,7 +39,7 @@ sub_7562A	endp
 ; Attributes: thunk
 
 sub_7562F	proc far
-		jmp	sub_C54EE
+		jmp	PathTable_GetEntry_C54EE
 sub_7562F	endp
 
 ; ----------------------------------------------------------------------

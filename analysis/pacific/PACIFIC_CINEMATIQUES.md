@@ -5,7 +5,7 @@ Rédigé le 2026-11-28, à la demande de Rémi, pour préparer leur portage dans
 Vérifié le même jour sur `PACIFIC.DAT` (fichiers, nombre d'images, `MAPDATA.IFF`, `STRING.IFF`) et par un rendu de
 référence de chaque séquence (`tools/ps_midgame_render.py`, § 9).
 
-**Les noms en italique sont des noms proposés, pas encore appliqués** dans `known_functions.json` (liste au § 8).
+Les noms en italique sont ceux attribués le 2026-11-28 dans `known_functions.json` (liste au § 8).
 Toutes les positions sont en pixels de l'écran 320 × 200. Les couleurs sont des composantes VGA de 0 à 63. Les durées
 sont en tops de l'horloge du jeu (`dword_7B29D`) ; 5 tops par image donnent les 12 images/s déclarées à la création de
 la scène, ce qui correspond à une horloge à 60 Hz, comme dans OPTEST.
@@ -29,7 +29,7 @@ autres, `MIDGAME_SYSTEM.md`). Ses animations hors vol sont six petites séquence
 n'a pas été relu ici (§ 7).
 
 Les noms de fichiers sont formés par `Path_BuildComposite` à partir d'une table de dossiers et d'extensions
-(fonction pas encore nommée `sub_C54EE`, proposée *`PathTable_GetEntry_C54EE`* : rend le texte n de la table). D'après
+(*`PathTable_GetEntry_C54EE`* : rend le texte n de la table). D'après
 les fichiers présents dans `PACIFIC.DAT` : dossier 1 = `GAMEFLOW`, 3 = `FONTS`, 4 = `MIDGAMES` ; extension 80 = `.PAK`,
 81 = `.IFF`, 83 = `.SHP`, 84 = `.PAL`.
 
@@ -61,8 +61,7 @@ précédente. Dans les données, l'image 0 de la première entrée est l'image c
 change (par exemple `DEPART.PAK` entrée 0 : 43 200 points, puis 17 229 et 17 249). Un portage doit garder l'écran
 d'une image à l'autre.
 
-Le nombre d'images d'une forme est lu par la fonction pas encore nommée `sub_6AB8C` (proposée
-*`Shape_ImageCount_6AB8C`*) : premier décalage ÷ 4 − 1, soit le nombre d'images. Dans OPTEST, la fonction de même rôle
+Le nombre d'images d'une forme est lu par *`Shape_ImageCount_6AB8C`* : premier décalage ÷ 4 − 1, soit le nombre d'images. Dans OPTEST, la fonction de même rôle
 s'appelle `Struct_GetElementCountMinusOne_33352` ; ici, la valeur rendue est bien le nombre d'images, pas le dernier
 rang.
 
@@ -366,8 +365,7 @@ Pas de bascule devant/derrière comme au départ : l'ascenseur est toujours dess
 
 ### 5.3 Quand elle est jouée
 
-Par la boucle du déroulement (fonction pas encore nommée `sub_61233` de seg143, proposée *`Gameflow_RunPartState_61233`*,
-appelée avec l'état `[partie+1254]`) : dans l'état 1 (vol), après le vol, si le résultat rangé en `[partie+1261]` vaut 1
+Par la boucle du déroulement (*`Gameflow_RunPartState_61233`*, seg143, appelée avec l'état `[partie+1254]`) : dans l'état 1 (vol), après le vol, si le résultat rangé en `[partie+1261]` vaut 1
 et que la mission `[partie+1263]` n'est pas la mission 1 (`PRLH-M1`, qui part d'un aérodrome à terre). Le rang de
 l'avion est choisi par les mêmes drapeaux 2100 à 2106 ; ce que le résultat 1 représente n'a pas été lu.
 
@@ -389,9 +387,9 @@ l'avion est choisi par les mêmes drapeaux 2100 à 2106 ; ce que le résultat 1 
 avec `SCShot`, commun aux deux jeux (`PSGameFlow::initInstructions` reprend `SCGameFlow::opShot`). S'il y a des écarts à
 l'écran, c'est la prochaine fonction à lire.
 
-## 8. Noms proposés (non appliqués)
+## 8. Noms attribués (2026-11-28)
 
-| Fonction | Nom proposé | Rôle |
+| Fonction | Nom | Rôle |
 |---|---|---|
 | `sub_D1EB9` | `Travel_PlayDeparture_D1EB9` | séquence de départ (§ 3.1) |
 | `sub_D254D` | `Travel_PlayRouteMap_D254D` | carte du trajet (§ 3.2) |

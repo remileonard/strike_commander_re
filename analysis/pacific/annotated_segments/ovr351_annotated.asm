@@ -2910,7 +2910,7 @@ loc_C37FE:
 
 loc_C3850:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jnz	short loc_C3850
@@ -2998,7 +2998,7 @@ loc_C38FA:
 		cmp	[bp+var_1], 0
 		jz	short loc_C3923
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jz	short loc_C3923
@@ -3011,7 +3011,7 @@ loc_C390E:
 
 loc_C3917:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jnz	short loc_C390E
@@ -3019,7 +3019,7 @@ loc_C3917:
 loc_C3923:
 		cmp	[bp+var_1], 0
 		jz	short loc_C3971
-		call	sub_5EFE1
+		call	Voice_Stop_5EFE1
 		mov	bx, word_79E71
 		cmp	byte ptr [bx+1Dh], 0
 		jz	short loc_C3959
@@ -3776,7 +3776,7 @@ loc_C402B:
 
 loc_C407C:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jnz	short loc_C407C
@@ -3813,12 +3813,12 @@ loc_C40C7:
 		or	al, al
 		jz	short loc_C40DC
 		mov	[bp+var_16], 1
-		call	sub_5EFE1
+		call	Voice_Stop_5EFE1
 		jmp	loc_C415B
 
 loc_C40DC:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -3826,7 +3826,7 @@ loc_C40DC:
 		cmp	[bp+var_1], 0
 		jz	short loc_C413E
 		mov	[bp+var_16], 1
-		call	sub_5EFE1
+		call	Voice_Stop_5EFE1
 		mov	bx, word_79E71
 		cmp	byte ptr [bx+1Dh], 0
 		jz	short loc_C4124
@@ -3881,7 +3881,7 @@ loc_C415B:
 		cmp	[bp+var_1], 0
 		jz	short loc_C41B5
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jz	short loc_C41B5
@@ -3894,7 +3894,7 @@ loc_C419E:
 
 loc_C41A7:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jnz	short loc_C419E
@@ -3915,7 +3915,7 @@ loc_C41C9:
 		call	sub_7575F
 		or	al, al
 		jz	short loc_C41D9
-		call	sub_5EFE1
+		call	Voice_Stop_5EFE1
 		jmp	short loc_C4200
 
 loc_C41D9:
@@ -3943,7 +3943,7 @@ loc_C41FA:
 loc_C4200:
 		cmp	[bp+var_1], 0
 		jz	short loc_C424E
-		call	sub_5EFE1
+		call	Voice_Stop_5EFE1
 		mov	bx, word_79E71
 		cmp	byte ptr [bx+1Dh], 0
 		jz	short loc_C4236

@@ -92,7 +92,13 @@ sub_DFBB5		endp
 
 ; Attributes: bp-based frame
 
-sub_DFBEF		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.3). Étape de fondu sur n
+; octets : chaque composante avance de 1 vers la cible, toutes arrivent ensemble
+; (accumulateurs à la moitié, étapes = plus grand écart) ; pile de 5 fondus repérés par une
+; clé ; rend 0 à la fin.
+; ==============================================================================================
+Palette_StepTowardTarget_DFBEF		proc far
 
 arg_0		= word ptr  6
 arg_2		= word ptr  8
@@ -337,5 +343,5 @@ loc_DFE05:
 		pop	si
 		pop	bp
 		retf
-sub_DFBEF		endp
+Palette_StepTowardTarget_DFBEF		endp
 ovr393		ends

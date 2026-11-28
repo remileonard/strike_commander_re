@@ -208,7 +208,11 @@ sub_DF718		endp
 
 ; Attributes: bp-based frame
 
-sub_DF73D		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.3). Lit la palette
+; affichée dans l'objet palette.
+; ==============================================================================================
+Palette_ReadFromDAC_DF73D		proc far
 
 arg_0		= word ptr  6
 
@@ -228,7 +232,7 @@ loc_DF758:
 		pop	si
 		pop	bp
 		retf
-sub_DF73D		endp
+Palette_ReadFromDAC_DF73D		endp
 
 ; ----------------------------------------------------------------------
 
@@ -615,7 +619,12 @@ sub_DF963		endp
 
 ; Attributes: bp-based frame
 
-sub_DF98D		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.3). Une étape de fondu
+; d'une palette vers une autre (Palette_StepTowardTarget_DFBEF, clé donnée) ; rend 0 quand
+; c'est fini.
+; ==============================================================================================
+Palette_FadeStep_DF98D		proc far
 
 var_6		= word ptr -6
 var_4		= word ptr -4
@@ -652,7 +661,7 @@ arg_4		= word ptr  0Ah
 		pop	si
 		leave
 		retf
-sub_DF98D		endp
+Palette_FadeStep_DF98D		endp
 
 ; ----------------------------------------------------------------------
 
@@ -716,7 +725,11 @@ Palette_LoadAndUpload_DF9E5		endp
 
 ; Attributes: bp-based frame
 
-sub_DFA0A		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.3). Fondu complet et
+; bloquant vers une couleur unie (clé 99), palette envoyée à chaque étape avec le pas donné.
+; ==============================================================================================
+Palette_FadeToColor_DFA0A		proc far
 
 var_10		= word ptr -10h
 var_E		= word ptr -0Eh
@@ -808,7 +821,7 @@ loc_DFAA9:
 		push	ax
 		push	di
 		push	cs
-		call	near ptr sub_DF98D
+		call	near ptr Palette_FadeStep_DF98D
 		add	sp, 6
 		or	al, al
 		jnz	short loc_DFA94
@@ -824,13 +837,17 @@ loc_DFAA9:
 		pop	si
 		leave
 		retf
-sub_DFA0A		endp
+Palette_FadeToColor_DFA0A		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_DFAD1		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.3). Fondu complet et
+; bloquant d'une couleur unie vers la palette.
+; ==============================================================================================
+Palette_FadeFromColor_DFAD1		proc far
 
 var_C		= word ptr -0Ch
 var_A		= word ptr -0Ah
@@ -897,7 +914,7 @@ loc_DFB2F:
 		push	ax
 		push	si
 		push	cs
-		call	near ptr sub_DF98D
+		call	near ptr Palette_FadeStep_DF98D
 		add	sp, 6
 		or	al, al
 		jnz	short loc_DFB1D
@@ -910,7 +927,7 @@ loc_DFB2F:
 		pop	si
 		leave
 		retf
-sub_DFAD1		endp
+Palette_FadeFromColor_DFAD1		endp
 
 ; ----------------------------------------------------------------------
 

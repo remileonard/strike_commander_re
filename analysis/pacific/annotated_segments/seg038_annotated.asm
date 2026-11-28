@@ -382,7 +382,7 @@ loc_1B250:
 		or	al, al
 		jnz	short loc_1B260
 		push	2
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jz	short loc_1B267

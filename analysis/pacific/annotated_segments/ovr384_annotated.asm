@@ -6,7 +6,13 @@ ovr384		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_D9630		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 4.1). 14 calques fixes
+; d'OPTSHPS.PAK pour le hangar (avions rangés, chariots d'armes, mécanicien) selon les
+; drapeaux 2120 à 2127, les variables 111 à 116, les drapeaux 2110 à 2115 et le rang de
+; l'avion du joueur.
+; ==============================================================================================
+Deck_BuildParkedLayers_D9630		proc far
 
 var_C8		= word ptr -0C8h
 var_50		= word ptr -50h
@@ -463,13 +469,21 @@ loc_D9A40:
 		pop	si
 		leave
 		retf
-sub_D9630		endp
+Deck_BuildParkedLayers_D9630		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D9A80		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 4). LAUNCH_MISSION : dans le
+; hangar, l'ascenseur monte l'avion (rang 0 à 8 → F4F, HELLCAT, CORSAIR, TBD, SBD5, TBF,
+; SB2C). BACKGRND, ELEVATOR et fichier de l'avion, palette SKYWISE, 14 calques d'OPTSHPS
+; (Deck_BuildParkedLayers_D9630), voix STRTSPCH banque 4 ; 7 tops par image ; avion devant
+; l'ascenseur jusqu'à l'image 13, derrière ensuite ; fin à la fin d'une des trois suites (25
+; images avec les données).
+; ==============================================================================================
+Deck_PlayLaunch_D9A80		proc far
 
 var_5F4		= word ptr -5F4h
 var_5D5		= byte ptr -5D5h
@@ -947,7 +961,7 @@ loc_D9D07:
 		push	0Ch
 		lea	ax, [bp+var_5F4]
 		push	ax
-		call	sub_60273
+		call	Scene_Create_60273
 		add	sp, 8
 		mov	[bp+var_2B], 0
 		xor	di, di
@@ -1005,7 +1019,7 @@ loc_D9F34:
 		push	2
 		lea	ax, [bp+var_5E]
 		push	ax
-		call	sub_5EF3D
+		call	Voice_PlayResource_5EF3D
 		add	sp, 6
 		xor	si, si
 		jmp	short loc_D9F6A
@@ -1053,7 +1067,7 @@ loc_D9F90:
 		lea	ax, [bp+var_516]
 		push	ax
 		push	cs
-		call	near ptr sub_D9630
+		call	near ptr Deck_BuildParkedLayers_D9630
 		add	sp, 6
 		mov	bx, [bp+var_57C]
 		mov	word ptr [bx+1Bh], 0
@@ -1334,7 +1348,7 @@ loc_DA1E7:
 		push	word ptr [bx]
 		lea	ax, [bp+var_5F4]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		inc	[bp+var_2E]
 		mov	ax, [bp+var_2E]
@@ -1410,7 +1424,7 @@ loc_DA2DC:
 		push	word ptr [bx]
 		lea	ax, [bp+var_5F4]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		mov	[bp+var_2B], 1
 
@@ -1429,7 +1443,7 @@ loc_DA306:
 
 loc_DA30F:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jnz	short loc_DA30F
@@ -1437,19 +1451,19 @@ loc_DA30F:
 		push	2
 		lea	ax, [bp+var_54]
 		push	ax
-		call	sub_5EF3D
+		call	Voice_PlayResource_5EF3D
 		add	sp, 6
 
 loc_DA32B:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jnz	short loc_DA32B
 		jmp	short loc_DA33E
 
 loc_DA339:
-		call	sub_5EFE1
+		call	Voice_Stop_5EFE1
 
 loc_DA33E:
 		lea	ax, [bp+var_3C2]
@@ -1706,9 +1720,9 @@ loc_DA566:
 		pop	si
 		leave
 		retf
-sub_D9A80		endp
+Deck_PlayLaunch_D9A80		endp
 
-; START OF FUNCTION CHUNK FOR sub_D9A80
+; START OF FUNCTION CHUNK FOR Deck_PlayLaunch_D9A80
 off_DA593	dw offset loc_D9C4C
 		dw offset loc_D9C4C
 		dw offset loc_D9CA8
@@ -1718,5 +1732,5 @@ off_DA593	dw offset loc_D9C4C
 		dw offset loc_D9C7E
 		dw offset loc_D9CD2
 		dw offset loc_D9CE8
-; END OF FUNCTION CHUNK FOR sub_D9A80
+; END OF FUNCTION CHUNK FOR Deck_PlayLaunch_D9A80
 ovr384		ends

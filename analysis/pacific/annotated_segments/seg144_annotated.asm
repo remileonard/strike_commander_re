@@ -1873,7 +1873,7 @@ arg_0		= word ptr  6
 		add	sp, 0Ah
 		push	dx
 		push	ax
-		call	sub_6AB8C
+		call	Shape_ImageCount_6AB8C
 		cmp	ax, [si+1Bh]
 		jnz	short loc_62722
 		mov	ax, 1
@@ -2141,7 +2141,7 @@ arg_0		= word ptr  6
 		add	sp, 0Ah
 		push	dx
 		push	ax
-		call	sub_6AB8C
+		call	Shape_ImageCount_6AB8C
 		mov	[si+1Fh], ax
 		cmp	word ptr [si+1Fh], 1
 		jle	short loc_628E9
@@ -2284,7 +2284,7 @@ arg_2		= word ptr  8
 		mov	word ptr [si+0Ah], 3F31h
 		push	si
 		push	si
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		push	0
 		push	si
@@ -2900,7 +2900,7 @@ arg_0		= word ptr  6
 		add	sp, 0Ah
 		push	dx
 		push	ax
-		call	sub_6AB8C
+		call	Shape_ImageCount_6AB8C
 		mov	[bp+var_2], ax
 		dec	ax
 		cmp	[si+1Bh], ax
@@ -2937,7 +2937,7 @@ arg_0		= word ptr  6
 		add	sp, 0Ah
 		push	dx
 		push	ax
-		call	sub_6AB8C
+		call	Shape_ImageCount_6AB8C
 		dec	ax
 		cmp	ax, [si+1Bh]
 		jnz	short loc_62D68

@@ -7,7 +7,12 @@ seg142		segment	para public 'CODE' use16
 
 ; Attributes: bp-based frame
 
-sub_60273		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.1). Crée une scène (33
+; octets, allouée si nulle) : LayerGroup_Construct_66650(images/s, couleur de fond, fenêtre) ;
+; 255 = pas d'effacement ; vide le clavier.
+; ==============================================================================================
+Scene_Create_60273		proc far
 
 arg_0		= word ptr  6
 arg_2		= word ptr  8
@@ -47,7 +52,7 @@ loc_602BA:
 		pop	si
 		pop	bp
 		retf
-sub_60273		endp
+Scene_Create_60273		endp
 
 ; ----------------------------------------------------------------------
 

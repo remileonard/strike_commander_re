@@ -1947,7 +1947,7 @@ loc_41402:
 loc_4143B:
 		push	word_7CADA
 		push	0
-		call	SoundFX_Stop_5ECE8
+		call	sub_5ECE8
 		add	sp, 4
 
 loc_41449:

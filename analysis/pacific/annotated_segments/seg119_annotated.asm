@@ -19,12 +19,7 @@ sub_4F134		endp
 
 ; Attributes: bp-based frame
 
-; ==============================================================================================
-; far. LUE EN PARTIE 2026-11-25. Impact d'une traçante : sur l'eau
-; (Ground_IsWaterUnderPoint_3677E) effet 15 ; sinon objet d'impact créé et effet 21, à la
-; distance de la caméra.
-; ==============================================================================================
-Tracer_OnImpact_4F13B		proc far
+sub_4F13B		proc far
 
 var_A4		= dword ptr -0A4h
 var_9C		= dword ptr -9Ch
@@ -431,7 +426,7 @@ loc_4F563:
 		pop	si
 		leave
 		retf
-Tracer_OnImpact_4F13B		endp
+sub_4F13B		endp
 
 ; ----------------------------------------------------------------------
 

@@ -638,7 +638,7 @@ loc_4C563:
 		add	sp, 0Ah
 		push	dx
 		push	ax
-		call	sub_6AB8C
+		call	Shape_ImageCount_6AB8C
 		dec	ax
 		mov	cx, ax
 

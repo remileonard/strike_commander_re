@@ -6,7 +6,11 @@ ovr381		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_D4FA0		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.2). Lit les chunks TEXT
+; de FORM BEGN de STRTTEXT.IFF (20 au plus) dans une table de textes.
+; ==============================================================================================
+Intro_LoadSubtitles_D4FA0		proc far
 
 var_100		= word ptr -100h
 var_A3		= dword ptr -0A3h
@@ -132,13 +136,17 @@ loc_D50AB:
 		pop	si
 		leave
 		retf
-sub_D4FA0		endp
+Intro_LoadSubtitles_D4FA0		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D50D3		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.2). Charge 19 voix de
+; STRTSPCH : banque 0 rangs 0 à 10, banque 3 rangs 0 à 7.
+; ==============================================================================================
+Intro_LoadSpeech_D50D3		proc far
 
 var_150		= word ptr -150h
 var_D8		= word ptr -0D8h
@@ -331,13 +339,17 @@ loc_D5276:
 		pop	si
 		leave
 		retf
-sub_D50D3		endp
+Intro_LoadSpeech_D50D3		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D5289		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.4). Joue banque, rang de
+; GAMEFLOW\STRTSPCH.PAK si la parole est active (arrête la voix en cours).
+; ==============================================================================================
+StartSpeech_Play_D5289		proc far
 
 var_50		= word ptr -50h
 arg_0		= word ptr  6
@@ -369,11 +381,11 @@ arg_2		= word ptr  8
 		call	Path_BuildComposite
 		add	sp, 0Eh
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jz	short loc_D52DC
-		call	sub_5EFE1
+		call	Voice_Stop_5EFE1
 
 loc_D52DC:
 		push	0
@@ -388,13 +400,17 @@ loc_D52DC:
 loc_D52F2:
 		leave
 		retf
-sub_D5289		endp
+StartSpeech_Play_D5289		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D52F4		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.2). Arrête la voix en
+; cours et joue la voix n de l'introduction, si la parole est active.
+; ==============================================================================================
+Intro_PlaySpeech_D52F4		proc far
 
 arg_0		= word ptr  6
 
@@ -403,11 +419,11 @@ arg_0		= word ptr  6
 		cmp	byte_7D180, 0
 		jz	short loc_D5328
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jz	short loc_D530F
-		call	sub_5EFE1
+		call	Voice_Stop_5EFE1
 
 loc_D530F:
 		push	0
@@ -417,19 +433,23 @@ loc_D530F:
 		mov	dx, word_7D154
 		add	dx, ax
 		push	dx
-		call	sub_5EF3D
+		call	Voice_PlayResource_5EF3D
 		add	sp, 6
 
 loc_D5328:
 		pop	bp
 		retf
-sub_D52F4		endp
+Intro_PlaySpeech_D52F4		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D532A		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 6). Charge n palettes,
+; entrées 0 à n − 1 du fichier <nom>.PAL de MIDGAMES.
+; ==============================================================================================
+Palette_LoadSetFromFile_D532A		proc far
 
 var_D2		= word ptr -0D2h
 var_5A		= word ptr -5Ah
@@ -526,13 +546,18 @@ loc_D53F6:
 		pop	si
 		leave
 		retf
-sub_D532A		endp
+Palette_LoadSetFromFile_D532A		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D53FA		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.2). Charge l'entrée k
+; d'un PAK de MIDGAMES, elle-même une archive, dans une structure de scène : drapeau chargé,
+; nombre, ressources.
+; ==============================================================================================
+IntroPak_LoadScene_D53FA		proc far
 
 var_14C		= word ptr -14Ch
 var_EF		= word ptr -0EFh
@@ -652,13 +677,17 @@ loc_D54C3:
 		pop	si
 		leave
 		retf
-sub_D53FA		endp
+IntroPak_LoadScene_D53FA		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D54F6		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.3). Si la mémoire libre
+; dépasse 3 500 000 octets, charge les 8 scènes d'INTRO.PAK (deux touches arrêtent) et rend 1.
+; ==============================================================================================
+Intro_PreloadScenes_D54F6		proc far
 
 arg_0		= word ptr  6
 
@@ -685,7 +714,7 @@ loc_D5512:
 		add	dx, ax
 		push	dx
 		push	cs
-		call	near ptr sub_D53FA
+		call	near ptr IntroPak_LoadScene_D53FA
 		add	sp, 6
 		call	sub_7575F
 		or	al, al
@@ -711,13 +740,18 @@ loc_D5544:
 		pop	si
 		pop	bp
 		retf
-sub_D54F6		endp
+Intro_PreloadScenes_D54F6		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D5548		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.2). Joue une suite de
+; calques animés dans la fenêtre (0, 0)-(319, 151), 8 tops par image, recopie tout l'écran ;
+; rend 1 sur touche de sortie. Aussi appelée par les fonctions de la fin du jeu (ovr395).
+; ==============================================================================================
+Intro_PlayAnimations_D5548		proc far
 
 var_2E		= word ptr -2Eh
 var_F		= byte ptr -0Fh
@@ -747,7 +781,7 @@ arg_4		= word ptr  0Ah
 		push	0Ch
 		lea	ax, [bp+var_2E]
 		push	ax
-		call	sub_60273
+		call	Scene_Create_60273
 		add	sp, 8
 		xor	di, di
 		mov	ax, di
@@ -801,7 +835,7 @@ loc_D55A8:
 		push	word ptr [bx]
 		lea	ax, [bp+var_2E]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		inc	di
 		cmp	di, [bp+arg_2]
@@ -844,7 +878,7 @@ loc_D5660:
 		push	word ptr [bx]
 		lea	ax, [bp+var_2E]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		mov	[bp+var_1], 1
 		mov	[bp+var_2], 1
@@ -873,13 +907,17 @@ loc_D5697:
 		pop	si
 		leave
 		retf
-sub_D5548		endp
+Intro_PlayAnimations_D5548		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D56C6		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Scène 2 : entrée 2
+; d'INTRO.PAK, palette 2, voix 2, sous-titre 4.
+; ==============================================================================================
+Intro_PlayScene2_D56C6		proc far
 
 var_1E		= word ptr -1Eh
 var_3		= byte ptr -3
@@ -904,7 +942,7 @@ arg_4		= word ptr  0Ah
 		add	ax, 10Ah
 		push	ax
 		push	cs
-		call	near ptr sub_D53FA
+		call	near ptr IntroPak_LoadScene_D53FA
 		add	sp, 6
 		jmp	short loc_D56F3
 
@@ -939,7 +977,7 @@ loc_D5724:
 		jl	short loc_D56FA
 		push	2
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 		push	0
 		push	word_7AF7E
@@ -982,7 +1020,7 @@ loc_D5796:
 		lea	ax, [bp+var_1E]
 		push	ax
 		push	cs
-		call	near ptr sub_D5548
+		call	near ptr Intro_PlayAnimations_D5548
 		add	sp, 8
 		mov	[bp+var_3], al
 		xor	si, si
@@ -1059,7 +1097,7 @@ loc_D584E:
 
 loc_D5855:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jnz	short loc_D5855
@@ -1070,13 +1108,17 @@ loc_D5861:
 		pop	si
 		leave
 		retf
-sub_D56C6		endp
+Intro_PlayScene2_D56C6		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D5868		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Scène 4 : entrée 4,
+; palette 4, voix 6, sous-titre 6 ; image 27 : sous-titre 7 ; image 35 : voix 7.
+; ==============================================================================================
+Intro_PlayScene4_D5868		proc far
 
 var_4A		= word ptr -4Ah
 var_28		= word ptr -28h
@@ -1108,7 +1150,7 @@ arg_4		= word ptr  0Ah
 		add	ax, 214h
 		push	ax
 		push	cs
-		call	near ptr sub_D53FA
+		call	near ptr IntroPak_LoadScene_D53FA
 		add	sp, 6
 		jmp	short loc_D58A0
 
@@ -1144,7 +1186,7 @@ loc_D58D2:
 		jl	short loc_D58A7
 		push	6
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 		push	0
 		push	word_7AF7E
@@ -1187,7 +1229,7 @@ loc_D5944:
 		push	0Ch
 		lea	ax, [bp+var_4A]
 		push	ax
-		call	sub_60273
+		call	Scene_Create_60273
 		add	sp, 8
 		xor	si, si
 		mov	[bp+var_6], 0
@@ -1242,7 +1284,7 @@ loc_D5986:
 		push	word ptr [bx]
 		lea	ax, [bp+var_4A]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		inc	si
 		cmp	si, [bp+var_2]
@@ -1293,7 +1335,7 @@ loc_D5A5A:
 		jnz	short loc_D5A70
 		push	7
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 
 loc_D5A70:
@@ -1418,7 +1460,7 @@ loc_D5B8E:
 
 loc_D5B95:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jnz	short loc_D5B95
@@ -1431,13 +1473,17 @@ loc_D5BA4:
 		pop	si
 		leave
 		retf
-sub_D5868		endp
+Intro_PlayScene4_D5868		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D5BA8		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 8). Joue l'entrée 7
+; d'INTRO.PAK seule (voix 11) ; aucun appelant trouvé dans l'index.
+; ==============================================================================================
+Intro_PlayEntry7_D5BA8		proc far
 
 var_1E		= word ptr -1Eh
 var_3		= byte ptr -3
@@ -1462,7 +1508,7 @@ arg_4		= word ptr  0Ah
 		add	ax, 3A3h
 		push	ax
 		push	cs
-		call	near ptr sub_D53FA
+		call	near ptr IntroPak_LoadScene_D53FA
 		add	sp, 6
 		jmp	short loc_D5BD5
 
@@ -1511,7 +1557,7 @@ loc_D5C06:
 		add	sp, 8
 		push	0Bh
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 		push	1
 		push	[bp+arg_4]
@@ -1519,7 +1565,7 @@ loc_D5C06:
 		lea	ax, [bp+var_1E]
 		push	ax
 		push	cs
-		call	near ptr sub_D5548
+		call	near ptr Intro_PlayAnimations_D5548
 		add	sp, 8
 		mov	[bp+var_3], al
 		xor	si, si
@@ -1596,7 +1642,7 @@ loc_D5CF3:
 
 loc_D5CFA:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jnz	short loc_D5CFA
@@ -1607,13 +1653,17 @@ loc_D5D06:
 		pop	si
 		leave
 		retf
-sub_D5BA8		endp
+Intro_PlayEntry7_D5BA8		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D5D0D		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Scène 3 : entrée 3,
+; palette 3, voix 3, sous-titre 5.
+; ==============================================================================================
+Intro_PlayScene3_D5D0D		proc far
 
 var_1E		= word ptr -1Eh
 var_3		= byte ptr -3
@@ -1638,7 +1688,7 @@ arg_4		= word ptr  0Ah
 		add	ax, 18Fh
 		push	ax
 		push	cs
-		call	near ptr sub_D53FA
+		call	near ptr IntroPak_LoadScene_D53FA
 		add	sp, 6
 		jmp	short loc_D5D3A
 
@@ -1673,7 +1723,7 @@ loc_D5D6B:
 		jl	short loc_D5D41
 		push	3
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 		push	0
 		push	word_7AF7E
@@ -1716,7 +1766,7 @@ loc_D5DDD:
 		lea	ax, [bp+var_1E]
 		push	ax
 		push	cs
-		call	near ptr sub_D5548
+		call	near ptr Intro_PlayAnimations_D5548
 		add	sp, 8
 		mov	[bp+var_3], al
 		xor	si, si
@@ -1793,7 +1843,7 @@ loc_D5E95:
 
 loc_D5E9C:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jnz	short loc_D5E9C
@@ -1804,13 +1854,17 @@ loc_D5EA8:
 		pop	si
 		leave
 		retf
-sub_D5D0D		endp
+Intro_PlayScene3_D5D0D		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D5EAF		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Scène 5 : entrée 5,
+; palette 5, voix 8, sous-titre 8 ; image 31 : voix 18.
+; ==============================================================================================
+Intro_PlayScene5_D5EAF		proc far
 
 var_4A		= word ptr -4Ah
 var_28		= word ptr -28h
@@ -1842,7 +1896,7 @@ arg_4		= word ptr  0Ah
 		add	ax, 299h
 		push	ax
 		push	cs
-		call	near ptr sub_D53FA
+		call	near ptr IntroPak_LoadScene_D53FA
 		add	sp, 6
 		jmp	short loc_D5EE7
 
@@ -1878,7 +1932,7 @@ loc_D5F19:
 		jl	short loc_D5EEE
 		push	8
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 		push	0
 		push	word_7AF7E
@@ -1921,7 +1975,7 @@ loc_D5F8B:
 		push	0Ch
 		lea	ax, [bp+var_4A]
 		push	ax
-		call	sub_60273
+		call	Scene_Create_60273
 		add	sp, 8
 		xor	si, si
 		mov	[bp+var_6], 0
@@ -1976,7 +2030,7 @@ loc_D5FCD:
 		push	word ptr [bx]
 		lea	ax, [bp+var_4A]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		inc	si
 		cmp	si, [bp+var_2]
@@ -2027,7 +2081,7 @@ loc_D60A1:
 		jnz	short loc_D60B7
 		push	12h
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 
 loc_D60B7:
@@ -2129,7 +2183,7 @@ loc_D6192:
 
 loc_D6199:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jnz	short loc_D6199
@@ -2142,13 +2196,17 @@ loc_D61A8:
 		pop	si
 		leave
 		retf
-sub_D5EAF		endp
+Intro_PlayScene5_D5EAF		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D61AC		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Scène 0 : images «
+; Origin presents » et « Pacific Strike », fondus depuis et vers le noir (palette 0), voix 0.
+; ==============================================================================================
+Intro_PlayTitles_D61AC		proc far
 
 var_17		= byte ptr -17h
 var_16		= word ptr -16h
@@ -2181,7 +2239,7 @@ arg_4		= word ptr  0Ah
 		push	0
 		push	si
 		push	cs
-		call	near ptr sub_D53FA
+		call	near ptr IntroPak_LoadScene_D53FA
 		add	sp, 6
 		jmp	short loc_D61D8
 
@@ -2388,7 +2446,7 @@ loc_D63B6:
 		jz	short loc_D63EF
 		push	0
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 		push	100h
 		push	0
@@ -2451,7 +2509,7 @@ loc_D6456:
 
 loc_D6462:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jnz	short loc_D6462
@@ -2476,13 +2534,18 @@ loc_D646E:
 		pop	si
 		leave
 		retf
-sub_D61AC		endp
+Intro_PlayTitles_D61AC		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D649D		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Scène 1 : panorama
+; 640 × 128 qui défile (c de 320 à 0, 4 tops), noir puis gris puis couleur ; voix 1, 4, 5, 9,
+; 10 et sous-titres 0 à 3 selon c.
+; ==============================================================================================
+Intro_PlayPanorama_D649D		proc far
 
 var_21		= byte ptr -21h
 var_20		= dword ptr -20h
@@ -2548,7 +2611,7 @@ arg_4		= word ptr  0Ah
 		add	ax, 85h
 		push	ax
 		push	cs
-		call	near ptr sub_D53FA
+		call	near ptr IntroPak_LoadScene_D53FA
 		add	sp, 6
 		jmp	short loc_D6526
 
@@ -2567,7 +2630,7 @@ loc_D6526:
 		call	sub_76259
 		add	sp, 8
 		push	word_7D14D
-		call	sub_60CD9
+		call	Palette_BuildGrayscale_60CD9
 		pop	cx
 		mov	si, word_7D14D
 		add	si, 6AEh
@@ -2659,7 +2722,7 @@ loc_D6649:
 		jnz	short loc_D6656
 		push	1
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 
 loc_D6656:
@@ -2730,7 +2793,7 @@ loc_D66EE:
 		jnz	short loc_D66FB
 		push	4
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 
 loc_D66FB:
@@ -2761,7 +2824,7 @@ loc_D673E:
 		jnz	short loc_D674B
 		push	5
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 
 loc_D674B:
@@ -2792,7 +2855,7 @@ loc_D678E:
 		jnz	short loc_D679B
 		push	9
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 
 loc_D679B:
@@ -2823,7 +2886,7 @@ loc_D67DD:
 		jnz	short loc_D67E9
 		push	0Ah
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 
 loc_D67E9:
@@ -2899,7 +2962,7 @@ loc_D687D:
 
 loc_D6889:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jnz	short loc_D6889
@@ -2920,13 +2983,17 @@ loc_D6895:
 		pop	si
 		leave
 		retf
-sub_D649D		endp
+Intro_PlayPanorama_D649D		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D68B6		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Dernière scène :
+; entrées 7 puis 6, palette 7 puis 6 à l'image 36, voix 11, 12 (image 27), 13 (image 58).
+; ==============================================================================================
+Intro_PlayFinale_D68B6		proc far
 
 var_66		= word ptr -66h
 var_44		= word ptr -44h
@@ -2958,7 +3025,7 @@ arg_4		= word ptr  0Ah
 		add	ax, 3A3h
 		push	ax
 		push	cs
-		call	near ptr sub_D53FA
+		call	near ptr IntroPak_LoadScene_D53FA
 		add	sp, 6
 		jmp	short loc_D68E7
 
@@ -2977,7 +3044,7 @@ loc_D68E7:
 		add	ax, 31Eh
 		push	ax
 		push	cs
-		call	near ptr sub_D53FA
+		call	near ptr IntroPak_LoadScene_D53FA
 		add	sp, 6
 		jmp	short loc_D690C
 
@@ -3037,7 +3104,7 @@ loc_D6973:
 		jl	short loc_D6946
 		push	0Bh
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 		push	0
 		mov	bx, [bp+arg_2]
@@ -3055,7 +3122,7 @@ loc_D6973:
 		push	0Ch
 		lea	ax, [bp+var_66]
 		push	ax
-		call	sub_60273
+		call	Scene_Create_60273
 		add	sp, 8
 		xor	si, si
 		mov	[bp+var_8], 0
@@ -3106,7 +3173,7 @@ loc_D69EC:
 		push	word ptr [bx]
 		lea	ax, [bp+var_66]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		inc	si
 		mov	ax, [bp+var_2]
@@ -3138,7 +3205,7 @@ loc_D6A6D:
 		push	word ptr [bx]
 		lea	ax, [bp+var_66]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		mov	[bp+var_6], 1
 		mov	[bp+var_5], 1
@@ -3163,7 +3230,7 @@ loc_D6AAB:
 		jnz	short loc_D6AC1
 		push	0Ch
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 
 loc_D6AC1:
@@ -3185,7 +3252,7 @@ loc_D6AE2:
 		jnz	short loc_D6AEF
 		push	0Dh
 		push	cs
-		call	near ptr sub_D52F4
+		call	near ptr Intro_PlaySpeech_D52F4
 		pop	cx
 
 loc_D6AEF:
@@ -3343,11 +3410,11 @@ loc_D6C4E:
 
 loc_D6C56:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jz	short loc_D6C67
-		call	sub_5EFE1
+		call	Voice_Stop_5EFE1
 
 loc_D6C67:
 		mov	al, [bp+var_5]
@@ -3355,13 +3422,19 @@ loc_D6C67:
 		pop	si
 		leave
 		retf
-sub_D68B6		endp
+Intro_PlayFinale_D68B6		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_D6C6E		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11). Introduction : CONVFONT
+; ; sous-titres STRTTEXT seulement sans parole ; 19 voix ; préchargement ; 8 palettes
+; INTRO.PAL ; étapes : titres, panorama, scènes 2 à 5, conversation 182, dernière scène,
+; conversation 183 ; 50 tops entre étapes si préchargé ; touche : fin.
+; ==============================================================================================
+Intro_Play_D6C6E		proc far
 
 var_5A4		= word ptr -5A4h
 var_5A0		= word ptr -5A0h
@@ -3509,7 +3582,7 @@ loc_D6D97:
 		mov	bx, word_7D156
 		mov	byte ptr [bx+16h], 2
 		push	cs
-		call	near ptr sub_D4FA0
+		call	near ptr Intro_LoadSubtitles_D4FA0
 
 loc_D6DDC:
 		push	0
@@ -3546,12 +3619,12 @@ loc_D6DDC:
 		lea	ax, [bp+var_16]
 		push	ax
 		push	cs
-		call	near ptr sub_D50D3
+		call	near ptr Intro_LoadSpeech_D50D3
 		pop	cx
 		lea	ax, [bp+var_4E6]
 		push	ax
 		push	cs
-		call	near ptr sub_D54F6
+		call	near ptr Intro_PreloadScenes_D54F6
 		pop	cx
 		mov	[bp+var_5], al
 		push	8
@@ -3561,7 +3634,7 @@ loc_D6DDC:
 		lea	ax, [bp+var_18]
 		push	ax
 		push	cs
-		call	near ptr sub_D532A
+		call	near ptr Palette_LoadSetFromFile_D532A
 		add	sp, 6
 		push	850h
 		call	GameVar_ClearFlag_56520
@@ -3589,7 +3662,7 @@ loc_D6E90:
 		lea	ax, [bp+var_4E6]
 		push	ax
 		push	cs
-		call	near ptr sub_D61AC
+		call	near ptr Intro_PlayTitles_D61AC
 
 loc_D6EAB:
 		add	sp, 6
@@ -3604,7 +3677,7 @@ loc_D6EB4:
 		lea	ax, [bp+var_4E6]
 		push	ax
 		push	cs
-		call	near ptr sub_D649D
+		call	near ptr Intro_PlayPanorama_D649D
 		jmp	short loc_D6EAB
 
 loc_D6EC9:
@@ -3615,7 +3688,7 @@ loc_D6EC9:
 		lea	ax, [bp+var_4E6]
 		push	ax
 		push	cs
-		call	near ptr sub_D56C6
+		call	near ptr Intro_PlayScene2_D56C6
 		jmp	short loc_D6EAB
 
 loc_D6EDE:
@@ -3626,7 +3699,7 @@ loc_D6EDE:
 		lea	ax, [bp+var_4E6]
 		push	ax
 		push	cs
-		call	near ptr sub_D5D0D
+		call	near ptr Intro_PlayScene3_D5D0D
 		jmp	short loc_D6EAB
 
 loc_D6EF3:
@@ -3637,7 +3710,7 @@ loc_D6EF3:
 		lea	ax, [bp+var_4E6]
 		push	ax
 		push	cs
-		call	near ptr sub_D5868
+		call	near ptr Intro_PlayScene4_D5868
 		jmp	short loc_D6EAB
 
 loc_D6F08:
@@ -3648,7 +3721,7 @@ loc_D6F08:
 		lea	ax, [bp+var_4E6]
 		push	ax
 		push	cs
-		call	near ptr sub_D5EAF
+		call	near ptr Intro_PlayScene5_D5EAF
 		jmp	short loc_D6EAB
 
 loc_D6F1D:
@@ -3666,7 +3739,7 @@ loc_D6F24:
 		lea	ax, [bp+var_4E6]
 		push	ax
 		push	cs
-		call	near ptr sub_D68B6
+		call	near ptr Intro_PlayFinale_D68B6
 		add	sp, 6
 		mov	[bp+var_1], al
 
@@ -3727,11 +3800,11 @@ loc_D6FA0:
 
 loc_D6FAC:
 		push	1
-		call	sub_5EFBF
+		call	Voice_IsPlaying_5EFBF
 		pop	cx
 		or	al, al
 		jz	short loc_D6FBD
-		call	sub_5EFE1
+		call	Voice_Stop_5EFE1
 
 loc_D6FBD:
 		xor	di, di
@@ -3886,9 +3959,9 @@ loc_D7131:
 		pop	si
 		leave
 		retf
-sub_D6C6E		endp
+Intro_Play_D6C6E		endp
 
-; START OF FUNCTION CHUNK FOR sub_D6C6E
+; START OF FUNCTION CHUNK FOR Intro_Play_D6C6E
 off_D7135	dw offset loc_D6E90
 		dw offset loc_D6EB4
 		dw offset loc_D6EC9
@@ -3899,7 +3972,7 @@ off_D7135	dw offset loc_D6E90
 		dw offset loc_D6F22
 		dw offset loc_D6F24
 		dw offset loc_D6F43
-; END OF FUNCTION CHUNK FOR sub_D6C6E
+; END OF FUNCTION CHUNK FOR Intro_Play_D6C6E
 
 ; ----------------------------------------------------------------------
 

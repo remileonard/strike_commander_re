@@ -945,7 +945,7 @@ loc_C4DAE:
 		push	word ptr [si+7]
 		lea	ax, [bp+var_E4]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 
 loc_C4DD3:

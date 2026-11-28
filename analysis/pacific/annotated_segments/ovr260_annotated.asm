@@ -3399,7 +3399,7 @@ loc_9DB11:
 		mov	[bp+var_10], ax
 		mov	[bp+var_E], ax
 		push	large [bp+var_4]
-		call	sub_6AB8C
+		call	Shape_ImageCount_6AB8C
 		mov	[bp+var_1A], ax
 		xor	di, di
 		jmp	short loc_9DB5A

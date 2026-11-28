@@ -31,7 +31,7 @@ sub_75D85	endp
 ; Attributes: thunk
 
 sub_75D8A	proc far
-		jmp	sub_D1570
+		jmp	TravelMap_ClampToView_D1570
 sub_75D8A	endp
 
 ; ----------------------------------------------------------------------
@@ -39,7 +39,7 @@ sub_75D8A	endp
 ; Attributes: thunk
 
 sub_75D8F	proc far
-		jmp	sub_D160F
+		jmp	TravelMap_DrawSegment_D160F
 sub_75D8F	endp
 
 ; ----------------------------------------------------------------------
@@ -47,7 +47,7 @@ sub_75D8F	endp
 ; Attributes: thunk
 
 sub_75D94	proc far
-		jmp	sub_D1840
+		jmp	TravelMap_DrawLabel_D1840
 sub_75D94	endp
 
 ; ----------------------------------------------------------------------
@@ -55,7 +55,7 @@ sub_75D94	endp
 ; Attributes: thunk
 
 sub_75D99	proc far
-		jmp	sub_D18E3
+		jmp	TravelMap_DrawAll_D18E3
 sub_75D99	endp
 
 ; ----------------------------------------------------------------------
@@ -63,7 +63,7 @@ sub_75D99	endp
 ; Attributes: thunk
 
 sub_75D9E	proc far
-		jmp	sub_D1A1C
+		jmp	Travel_PlayArrival_D1A1C
 sub_75D9E	endp
 
 ; ----------------------------------------------------------------------
@@ -71,7 +71,7 @@ sub_75D9E	endp
 ; Attributes: thunk
 
 sub_75DA3	proc far
-		jmp	sub_D1EB9
+		jmp	Travel_PlayDeparture_D1EB9
 sub_75DA3	endp
 
 ; ----------------------------------------------------------------------
@@ -79,7 +79,7 @@ sub_75DA3	endp
 ; Attributes: thunk
 
 sub_75DA8	proc far
-		jmp	sub_D254D
+		jmp	Travel_PlayRouteMap_D254D
 sub_75DA8	endp
 		db 0, 0, 0
 stub378		ends

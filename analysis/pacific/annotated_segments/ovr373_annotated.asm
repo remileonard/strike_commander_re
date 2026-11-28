@@ -6,7 +6,12 @@ ovr373		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_D0660		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.1). Une image de scène :
+; efface si couleur ≠ 255, dessine chaque calque, recopie la surface si demandé, avance les
+; calques (Scene_AdvanceFrame_667FE), note la touche de sortie en [+31].
+; ==============================================================================================
+Scene_Render_D0660		proc far
 
 var_2		= word ptr -2
 arg_0		= word ptr  6
@@ -72,7 +77,7 @@ loc_D06E6:
 		pop	si
 		leave
 		retf
-sub_D0660		endp
+Scene_Render_D0660		endp
 
 ; ----------------------------------------------------------------------
 

@@ -431,7 +431,13 @@ sub_C5403		endp
 
 ; Attributes: bp-based frame
 
-sub_C54EE		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 1). Rend le texte n de la
+; table des dossiers et extensions (0 à 49 : 40 octets ; 50 à 79 : 10 ; 80 à 99 : 5 ; 100 et
+; plus : 10). Dossiers 1 GAMEFLOW, 3 FONTS, 4 MIDGAMES ; extensions 80 .PAK, 81 .IFF, 83 .SHP,
+; 84 .PAL.
+; ==============================================================================================
+PathTable_GetEntry_C54EE		proc far
 
 var_4		= dword ptr -4
 arg_0		= word ptr  6
@@ -516,7 +522,7 @@ loc_C5586:
 		pop	si
 		leave
 		retf
-sub_C54EE		endp
+PathTable_GetEntry_C54EE		endp
 
 ; ----------------------------------------------------------------------
 

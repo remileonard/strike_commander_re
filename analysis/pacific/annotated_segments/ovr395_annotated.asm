@@ -441,7 +441,7 @@ loc_E19F7:
 		push	0Ch
 		lea	ax, [bp+var_D0]
 		push	ax
-		call	sub_60273
+		call	Scene_Create_60273
 		add	sp, 8
 		xor	si, si
 		mov	[bp+var_6], 0
@@ -497,7 +497,7 @@ loc_E1A64:
 		push	word ptr [bx]
 		lea	ax, [bp+var_D0]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		inc	si
 		cmp	si, [bp+var_2]
@@ -547,7 +547,7 @@ loc_E1B19:
 		push	word ptr [bx]
 		lea	ax, [bp+var_D0]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		mov	[bp+var_4], 1
 		mov	[bp+var_3], 1

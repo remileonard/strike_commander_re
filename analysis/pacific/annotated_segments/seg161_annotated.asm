@@ -20,7 +20,7 @@ arg_0		= dword ptr  6
 		push	di
 		xor	di, di
 		push	large [bp+arg_0]
-		call	sub_6AB8C
+		call	Shape_ImageCount_6AB8C
 		mov	[bp+var_2], ax
 		xor	si, si
 		jmp	short loc_6809A

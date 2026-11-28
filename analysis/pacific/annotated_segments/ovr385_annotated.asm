@@ -6,7 +6,13 @@ ovr385		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_DA5B0		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 5). Après un vol (résultat
+; 1, mission ≠ 1) : la montée de l'ascenseur est enregistrée hors écran (26 tampons de 320 ×
+; 200 ; 25 images avec les données) puis rejouée à l'envers, 4 tops par image : l'avion
+; redescend au hangar.
+; ==============================================================================================
+Deck_PlayReturn_DA5B0		proc far
 
 var_69C		= word ptr -69Ch
 var_67E		= word ptr -67Eh
@@ -374,7 +380,7 @@ loc_DA735:
 		push	0Ch
 		lea	ax, [bp+var_67E]
 		push	ax
-		call	sub_60273
+		call	Scene_Create_60273
 		add	sp, 8
 		mov	[bp+var_27], 0
 		mov	[bp+var_2A], 0
@@ -697,7 +703,7 @@ loc_DABF6:
 		push	ax
 		lea	ax, [bp+var_67E]
 		push	ax
-		call	sub_665AB
+		call	LayerGroup_Remove_665AB
 		add	sp, 4
 		cmp	[bp+var_21], 0
 		jz	short loc_DAC2C
@@ -966,9 +972,9 @@ loc_DAEA8:
 		pop	si
 		leave
 		retf
-sub_DA5B0		endp
+Deck_PlayReturn_DA5B0		endp
 
-; START OF FUNCTION CHUNK FOR sub_DA5B0
+; START OF FUNCTION CHUNK FOR Deck_PlayReturn_DA5B0
 off_DAEAC	dw offset loc_DA67A
 		dw offset loc_DA67A
 		dw offset loc_DA6D6
@@ -978,5 +984,5 @@ off_DAEAC	dw offset loc_DA67A
 		dw offset loc_DA6AC
 		dw offset loc_DA700
 		dw offset loc_DA716
-; END OF FUNCTION CHUNK FOR sub_DA5B0
+; END OF FUNCTION CHUNK FOR Deck_PlayReturn_DA5B0
 ovr385		ends

@@ -365,7 +365,11 @@ sub_66595		endp
 
 ; Attributes: bp-based frame
 
-sub_665AB		proc far
+; ==============================================================================================
+; far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 2.1). Retire un calque de la
+; liste du groupe et le détruit.
+; ==============================================================================================
+LayerGroup_Remove_665AB		proc far
 
 var_2		= word ptr -2
 arg_0		= word ptr  6
@@ -418,7 +422,7 @@ loc_66605:
 		pop	si
 		leave
 		retf
-sub_665AB		endp
+LayerGroup_Remove_665AB		endp
 
 ; ----------------------------------------------------------------------
 
@@ -1176,7 +1180,7 @@ arg_2		= word ptr  8
 		push	si
 		push	si
 		push	cs
-		call	near ptr sub_665AB
+		call	near ptr LayerGroup_Remove_665AB
 		add	sp, 4
 		cmp	byte ptr [si+16h], 0
 		jz	short loc_66AF4
@@ -2084,7 +2088,7 @@ arg_0		= word ptr  6
 		add	sp, 0Ah
 		push	dx
 		push	ax
-		call	sub_6AB8C
+		call	Shape_ImageCount_6AB8C
 		cmp	ax, [si+1Bh]
 		jbe	short loc_67035
 		inc	word ptr [si+1Bh]
@@ -2136,7 +2140,7 @@ arg_0		= word ptr  6
 		add	sp, 0Ah
 		push	dx
 		push	ax
-		call	sub_6AB8C
+		call	Shape_ImageCount_6AB8C
 		cmp	ax, [si+1Bh]
 		jnz	short loc_67084
 		mov	ax, 1
@@ -2260,7 +2264,7 @@ loc_67109:
 		add	sp, 0Ah
 		push	dx
 		push	ax
-		call	sub_6AB8C
+		call	Shape_ImageCount_6AB8C
 		cmp	ax, [si+1Bh]
 		jnz	short loc_67137
 		mov	word ptr [si+1Bh], 0
@@ -2379,7 +2383,7 @@ arg_0		= word ptr  6
 		add	sp, 0Ah
 		push	dx
 		push	ax
-		call	sub_6AB8C
+		call	Shape_ImageCount_6AB8C
 		dec	ax
 		cmp	ax, [si+1Bh]
 		jnz	short loc_671D1

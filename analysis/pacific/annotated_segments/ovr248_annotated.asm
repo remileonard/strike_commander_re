@@ -665,7 +665,7 @@ loc_8EBF7:
 		add	sp, 0Ah
 		push	dx
 		push	ax
-		call	sub_6AB8C
+		call	Shape_ImageCount_6AB8C
 		les	bx, [bp+arg_0]
 		mov	es:[bx+4], ax
 		jmp	short loc_8EC9D

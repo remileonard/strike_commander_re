@@ -721,7 +721,7 @@ loc_678DB:
 		add	sp, 0Ah
 		push	dx
 		push	ax
-		call	sub_6AB8C
+		call	Shape_ImageCount_6AB8C
 		mov	[bp+var_E], ax
 		xor	di, di
 		jmp	short loc_6794A
