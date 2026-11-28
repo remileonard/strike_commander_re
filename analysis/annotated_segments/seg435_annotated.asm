@@ -261,13 +261,15 @@ PlayerComponentVariantN_ConstructAndInit_A0810	endp
 ; Attributes: bp-based frame
 
 ; ==============================================================================================
-; ⚠️ far, 202 lignes, NON DÉTAILLÉE — combine sub_2E3C, sub_37BCA,
-; Trigger_TimedRangedSpawnOnce-style test de portée (sub_378CA, seg109),
-; Formation_ComputeGeometryHelper_56D43 (seg116), Missile_ComputeDirectionVector2D_5554E
-; (seg116), Matrix_ApplyToVectorZ_576E5 (seg116) — probable calcul de réponse géométrique d'un
-; composant à un impact (position/orientation après dommage). Candidat pour session dédiée.
+; far, 202L, LUE 2026-11-28. Ex-nom « réponse d'un composant à un impact ». CONTACT D'UNE ARME
+; AVEC UN OBJET : rien si l'objet n'est pas « TERRAIN » (comparaison de 8 octets de son nom).
+; Sinon, sauf canon 20 mm (masque +4Bh = 800h) : rayon = int16 +8 du chunk EXPL du modèle
+; (+19h), Terrain_AddCraterToPatches_37BCA(terrain, position, rayon, masque) ; altitude
+; recalée sur le sol si l'arme est dessous ; orientation de l'arme refaite
+; (Formation_ComputeGeometryHelper_56D43, Missile_ComputeDirectionVector2D_5554E, méthode
+; +40h). Rend 1.
 ; ==============================================================================================
-PlayerComponent_ComputeImpactResponse_A089D	proc far		; CODE XREF: VROOMM_StubThunk_6C5AFJ
+Weapon_OnTerrainContact_A089D	proc far		; CODE XREF: VROOMM_StubThunk_6C5AFJ
 
 var_4C		= dword	ptr -4Ch
 var_42		= word ptr -42h
@@ -308,23 +310,23 @@ arg_6		= word ptr  0Ch
 		jmp	short loc_A08C8
 ; ���������������������������������������������������������������������������
 
-loc_A08C6:				; CODE XREF: PlayerComponent_ComputeImpactResponse_A089D+22j
+loc_A08C6:				; CODE XREF: Weapon_OnTerrainContact_A089D+22j
 		xor	ax, ax
 
-loc_A08C8:				; CODE XREF: PlayerComponent_ComputeImpactResponse_A089D+27j
+loc_A08C8:				; CODE XREF: Weapon_OnTerrainContact_A089D+27j
 		or	al, al
 		jnz	short loc_A08CF
 		jmp	loc_A09EF
 ; ���������������������������������������������������������������������������
 
-loc_A08CF:				; CODE XREF: PlayerComponent_ComputeImpactResponse_A089D+2Dj
+loc_A08CF:				; CODE XREF: Weapon_OnTerrainContact_A089D+2Dj
 		les	bx, [bp+arg_0]
 		cmp	word ptr es:[bx+4Bh], 800h
 		jnz	short loc_A08DD
 		jmp	loc_A09EF
 ; ���������������������������������������������������������������������������
 
-loc_A08DD:				; CODE XREF: PlayerComponent_ComputeImpactResponse_A089D+3Bj
+loc_A08DD:				; CODE XREF: Weapon_OnTerrainContact_A089D+3Bj
 		cmp	dword ptr es:[bx+19h], 0
 		jz	short loc_A0905
 		les	bx, es:[bx+19h]
@@ -342,7 +344,7 @@ loc_A08FD:
 		mov	eax, [bp+var_A]
 		mov	[bp+var_4], eax
 
-loc_A0905:				; CODE XREF: PlayerComponent_ComputeImpactResponse_A089D+46j
+loc_A0905:				; CODE XREF: Weapon_OnTerrainContact_A089D+46j
 		les	bx, [bp+arg_0]
 		push	word ptr es:[bx+4Bh]
 		sub	sp, 4
@@ -352,7 +354,7 @@ loc_A0905:				; CODE XREF: PlayerComponent_ComputeImpactResponse_A089D+46j
 		add	ax, 12h
 		push	ax
 		push	word_70474
-		call	Terrain_CheckAdjacentDistance
+		call	Terrain_AddCraterToPatches_37BCA
 		add	sp, 0Ah
 		push	si
 		mov	bx, [si]
@@ -407,16 +409,16 @@ loc_A0966:
 		jmp	short loc_A097A
 ; ���������������������������������������������������������������������������
 
-loc_A0978:				; CODE XREF: PlayerComponent_ComputeImpactResponse_A089D+D4j
+loc_A0978:				; CODE XREF: Weapon_OnTerrainContact_A089D+D4j
 		xor	ax, ax
 
-loc_A097A:				; CODE XREF: PlayerComponent_ComputeImpactResponse_A089D+D9j
+loc_A097A:				; CODE XREF: Weapon_OnTerrainContact_A089D+D9j
 		or	al, al
 		jz	short loc_A0986
 		mov	eax, [bp+var_E]
 		mov	[si+1Ah], eax
 
-loc_A0986:				; CODE XREF: PlayerComponent_ComputeImpactResponse_A089D+DFj
+loc_A0986:				; CODE XREF: Weapon_OnTerrainContact_A089D+DFj
 		lea	ax, [bp+var_42]
 		push	ax
 		call	Formation_ComputeGeometryHelper_56D43
@@ -459,8 +461,8 @@ loc_A09E7:
 loc_A09EC:
 		add	sp, 4
 
-loc_A09EF:				; CODE XREF: PlayerComponent_ComputeImpactResponse_A089D+2Fj
-					; PlayerComponent_ComputeImpactResponse_A089D+3Dj
+loc_A09EF:				; CODE XREF: Weapon_OnTerrainContact_A089D+2Fj
+					; Weapon_OnTerrainContact_A089D+3Dj
 		mov	al, 1
 		pop	di
 		pop	si
@@ -468,6 +470,6 @@ loc_A09EF:				; CODE XREF: PlayerComponent_ComputeImpactResponse_A089D+2Fj
 locret_A09F3:
 		leave
 		retf
-PlayerComponent_ComputeImpactResponse_A089D	endp
+Weapon_OnTerrainContact_A089D	endp
 
 seg435		ends

@@ -700,9 +700,17 @@ Physics_ApplyForceAtPointAlt	endp
 ; Attributes: bp-based frame
 
 ; ==============================================================================================
-; far,210L — alloue/reset un vecteur (4 octets si nul) si la composante verticale (+0x10) est
-; négative : allocation conditionnelle d'un vecteur de correction (probable contrainte
-; d'altitude/sol).
+; far, 210L, LUE 2026-11-28. Ex-résumé faux (« allocation d'un vecteur de correction »).
+; FACTEUR DE CHARGE NÉCESSAIRE POUR SORTIR DU PIQUÉ avant le sol, écrit en dword 24.8 dans la
+; sortie (arg_0 ; allouée de 4 octets si nulle). Args : sortie, objet (arg_4 : vitesse à
+; +8/+C/+10, position du sous-objet [+2] à +12h, altitude +1Ah), altitude du sol (arg_6,
+; Terrain_QueryAltitudeAt). Vitesse verticale +10h ≥ 0 (montée) : 0. θ =
+; −Math_ElevationAngle_552E1(vitesse) = angle de piqué ; h = altitude − sol ; h ≤ 0 : 2000
+; (7D000h). Sinon n = v² · sin θ · tan(θ/2) / (g · h) + cos θ, avec v² =
+; Math_DotProduct3D_5505B(vitesse, vitesse), g = 9CCh (9,8 m/s²), les deux branches h < 1 et h
+; ≥ 1 donnant la même formule ; sin θ · tan(θ/2) ≤ 0 : 0. Lu par
+; Cockpit_WarningsAndSeekerTone_15FD3 (via Physics_ApplyGroundHeightConstraint) : n > 4 g →
+; alarme Betty 2.
 ; ==============================================================================================
 Physics_AllocGroundConstraintVector	proc far		; CODE XREF: Physics_ApplyGroundHeightConstraint+6Ap
 
@@ -921,10 +929,12 @@ Physics_AllocGroundConstraintVector	endp
 ; Attributes: bp-based frame
 
 ; ==============================================================================================
-; far,57L — interroge l'altitude du terrain (Terrain_QueryAltitudeAt, seg077) à la position
-; d'un objet, applique une contrainte via sub_466BC : contrainte de hauteur sol pour la
-; physique de vol (terrain-following / évitement de collision avec le sol) — connecte le
-; moteur physique JDYN au système de terrain.
+; far, 57L, LUE 2026-11-28. Ex-résumé faux (« contrainte de hauteur sol pour la physique »).
+; Lit l'altitude du sol sous l'objet (Terrain_QueryAltitudeAt à la position du sous-objet
+; [+2]+12h) et rend dans la sortie (arg_0) le FACTEUR DE CHARGE NÉCESSAIRE POUR SORTIR DU
+; PIQUÉ avant ce sol, calculé par Physics_AllocGroundConstraintVector. Appelants :
+; Cockpit_WarningsAndSeekerTone_15FD3 (alarme Betty 2 au-delà de 4 g, après 2 images de
+; mission) et seg002:0EB1.
 ; ==============================================================================================
 Physics_ApplyGroundHeightConstraint	proc far		; CODE XREF: seg002:0EB1P
 					; Cockpit_WarningsAndSeekerTone_15FD3+89P ...

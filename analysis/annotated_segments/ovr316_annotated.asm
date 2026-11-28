@@ -379,7 +379,7 @@ loc_9DBA5:
 		add	ax, 12h
 		push	ax
 		push	word_70474
-		call	Terrain_CheckAdjacentDistance
+		call	Terrain_AddCraterToPatches_37BCA
 		add	sp, 0Ah
 		mov	al, 1
 		jmp	loc_9DD1A

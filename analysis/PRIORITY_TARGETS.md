@@ -60,7 +60,7 @@ meilleures candidates pour des sessions dédiées de décodage ligne à ligne.
 | 454 | `sub_61612` | `Render_DrawEllipseOutline_61612` | seg169 |
 | 440 | `sub_73B4F` | `AircraftDamageModel_LoadComponents_73B4F` | ovr228 |
 | 439 | `sub_509EE` | `UIScreen_RenderGraphVGA_509EE` | seg113 |
-| 438 | `sub_98CF0` | `Terrain_ComputeVisibilityAndAltitude_98CF0` | ovr290 |
+| 438 | `sub_98CF0` | `Terrain_AddCraterDecal_98CF0` | ovr290 |
 | 428 | `sub_613B0` | `Render_ClipAndDrawLine_613B0` | seg168 |
 | 420 | `sub_9BA85` | `Object_LoadCommonChunks_9BA85` | ovr302 |
 | 419 | `sub_A21AF` | `PaletteScreen_UpdateWidgetMain_A21AF` | seg442 |

@@ -7,11 +7,23 @@ ovr290		segment	para public 'OVERLAY' use16
 ; Attributes: bp-based frame
 
 ; ==============================================================================================
-; ⭐⚠️ far, 438 lignes, NON DÉTAILLÉE — combine Terrain_TestAdjacentVisibility et
-; Terrain_QueryAltitudeAt (répété) — calcul de visibilité et d'altitude du terrain, lié au
-; pipeline Render_TerrainPipelineMain (seg074). Candidat pour session dédiée.
+; far, 438L, LUE 2026-11-28. Ex-nom faux (« visibilité et altitude »). POSE UN CRATÈRE : un
+; triangle texturé couché sur le terrain, dans un anneau de 20 cratères (byte_6EA15, 0 à 19,
+; repart à 0 après 19). Args : bloc de terrain (arg_0), point d'impact (arg_2 : c0 = +0, c1 =
+; +4), rayon r (arg_4, 24.8), masque de l'arme (arg_8 = 1 << (identifiant − 1)). (1) Type du
+; sol au point = Terrain_GroundTypeAt_37A2E ; 0 → rien. (2) Option byte_7234B à 0 → rien. (3)
+; Masque : 10h (MK-20) → famille 3 ; 40h (Durandal) → famille 6 ; 1, 2, 4, 8, 20h (MK-82, et
+; le crash d'un avion), 80h, 100h, 200h, 400h → famille 0 ; autre (800h = 20 mm) → rien. (4)
+; Trois sommets de 30 octets (+0/+4/+8 position, copie en +11h/+15h/+19h, +1Dh = FFh), dans le
+; plan horizontal : (c0 + r, c1 + 1,859 r), (c0 + r, c1 − r), (c0 − 1,859 r, c1 − r) (1DCh =
+; 1,859) ; altitude de chaque sommet = Terrain_QueryAltitudeAt en ce point. (5) Face de 30
+; octets (word_7259E + 30 × rang) : type du sol ≤ 3 → coordonnées de texture (2, 1), (63, 1),
+; (63, 62) ; > 3 → (0, 1), (0, 62), (61, 62) ; +1Ch = 0, +1Dh = 2 ; texture = famille + 20
+; (type 1 ou 6), + 21 (type 2 ou 5), + 19 (type 3 ou 4), prise dans les tables de textures du
+; terrain word_7254E (6 o, word_7254A entrées) puis word_72550 (12 o) → +14h. (6) byte [54FCh
+; + rang] = 5. Appelée par Terrain_AddCraterToPatches_37BCA.
 ; ==============================================================================================
-Terrain_ComputeVisibilityAndAltitude_98CF0	proc far		; CODE XREF: VROOMM_StubThunk_6BD00J
+Terrain_AddCraterDecal_98CF0	proc far		; CODE XREF: VROOMM_StubThunk_6BD00J
 
 var_64		= dword	ptr -64h
 var_60		= dword	ptr -60h
@@ -53,7 +65,7 @@ arg_8		= word ptr  0Eh
 		mov	si, [bp+arg_2]
 		push	si
 		push	word_70474
-		call	Terrain_TestAdjacentVisibility
+		call	Terrain_GroundTypeAt_37A2E
 		add	sp, 4
 		mov	[bp+var_1], al
 		cmp	[bp+var_1], 0
@@ -61,7 +73,7 @@ arg_8		= word ptr  0Eh
 		jmp	loc_990E1	; default
 ; ���������������������������������������������������������������������������
 
-loc_98D17:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+22j
+loc_98D17:				; CODE XREF: Terrain_AddCraterDecal_98CF0+22j
 		mov	al, byte_7234B
 		mov	ah, 0
 		or	ax, ax
@@ -69,13 +81,13 @@ loc_98D17:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+22j
 		jmp	loc_990E1	; default
 ; ���������������������������������������������������������������������������
 
-loc_98D23:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+2Ej
+loc_98D23:				; CODE XREF: Terrain_AddCraterDecal_98CF0+2Ej
 		mov	ax, [bp+arg_8]
 		mov	[bp+var_4C], ax
 		mov	cx, 0Bh		; switch 11 cases
 		mov	bx, offset word_990F1
 
-loc_98D2F:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+4Aj
+loc_98D2F:				; CODE XREF: Terrain_AddCraterDecal_98CF0+4Aj
 		mov	ax, cs:[bx]
 
 loc_98D32:
@@ -90,7 +102,7 @@ loc_98D3C:				; default
 		jmp	loc_990E1
 ; ���������������������������������������������������������������������������
 
-loc_98D3F:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0:loc_98D35j
+loc_98D3F:				; CODE XREF: Terrain_AddCraterDecal_98CF0:loc_98D35j
 		jmp	word ptr cs:[bx+16h] ; switch jump
 
 loc_98D43:				; DATA XREF: ovr290:0417o
@@ -98,18 +110,18 @@ loc_98D43:				; DATA XREF: ovr290:0417o
 		jmp	short loc_98D4F
 ; ���������������������������������������������������������������������������
 
-loc_98D47:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0:loc_98D3Fj
+loc_98D47:				; CODE XREF: Terrain_AddCraterDecal_98CF0:loc_98D3Fj
 					; DATA XREF: ovr290:0417o
 		mov	di, 3		; case 0x10
 		jmp	short loc_98D4F
 ; ���������������������������������������������������������������������������
 
-loc_98D4C:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0:loc_98D3Fj
+loc_98D4C:				; CODE XREF: Terrain_AddCraterDecal_98CF0:loc_98D3Fj
 					; DATA XREF: ovr290:0417o
 		mov	di, 6		; case 0x40
 
-loc_98D4F:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+55j
-					; Terrain_ComputeVisibilityAndAltitude_98CF0+5Aj
+loc_98D4F:				; CODE XREF: Terrain_AddCraterDecal_98CF0+55j
+					; Terrain_AddCraterDecal_98CF0+5Aj
 		mov	[bp+var_6], 1DCh
 
 loc_98D57:
@@ -355,7 +367,7 @@ loc_9903A:
 		jmp	short loc_9905D
 ; ���������������������������������������������������������������������������
 
-loc_99041:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+331j
+loc_99041:				; CODE XREF: Terrain_AddCraterDecal_98CF0+331j
 		les	bx, [bp+var_4A]
 		mov	byte ptr es:[bx+16h], 0
 		mov	byte ptr es:[bx+17h], 1
@@ -367,7 +379,7 @@ loc_99053:
 loc_99058:
 		mov	byte ptr es:[bx+1Ah], 3Dh ; '='
 
-loc_9905D:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+34Fj
+loc_9905D:				; CODE XREF: Terrain_AddCraterDecal_98CF0+34Fj
 		les	bx, [bp+var_4A]
 		mov	byte ptr es:[bx+1Bh], 3Eh ; '>'
 		mov	al, [bp+var_1]
@@ -384,18 +396,18 @@ loc_99079:				; DATA XREF: ovr290:off_990E5o
 		jmp	short loc_99086	; default
 ; ���������������������������������������������������������������������������
 
-loc_9907E:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+384j
+loc_9907E:				; CODE XREF: Terrain_AddCraterDecal_98CF0+384j
 					; DATA XREF: ovr290:off_990E5o
 		add	di, 15h		; case 0x1
 		jmp	short loc_99086	; default
 ; ���������������������������������������������������������������������������
 
-loc_99083:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+384j
+loc_99083:				; CODE XREF: Terrain_AddCraterDecal_98CF0+384j
 					; DATA XREF: ovr290:off_990E5o
 		add	di, 13h		; case 0x2
 
-loc_99086:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+380j
-					; Terrain_ComputeVisibilityAndAltitude_98CF0+38Cj ...
+loc_99086:				; CODE XREF: Terrain_AddCraterDecal_98CF0+380j
+					; Terrain_AddCraterDecal_98CF0+38Cj ...
 		mov	bx, di		; default
 		cmp	bx, word_7254A
 
@@ -410,7 +422,7 @@ loc_9908C:
 		jmp	short loc_990B6
 ; ���������������������������������������������������������������������������
 
-loc_9909C:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0:loc_9908Cj
+loc_9909C:				; CODE XREF: Terrain_AddCraterDecal_98CF0:loc_9908Cj
 		sub	bx, word_7254A
 		cmp	bx, word_7254C
 		jnb	short loc_990B4
@@ -423,11 +435,11 @@ loc_9909C:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0:loc_9908C
 		jmp	short loc_990B6
 ; ���������������������������������������������������������������������������
 
-loc_990B4:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+3B4j
+loc_990B4:				; CODE XREF: Terrain_AddCraterDecal_98CF0+3B4j
 		xor	ax, ax
 
-loc_990B6:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+3AAj
-					; Terrain_ComputeVisibilityAndAltitude_98CF0+3C2j
+loc_990B6:				; CODE XREF: Terrain_AddCraterDecal_98CF0+3AAj
+					; Terrain_AddCraterDecal_98CF0+3C2j
 		les	bx, [bp+var_4A]
 		mov	es:[bx+14h], ax
 		mov	byte ptr es:[bx+1Ch], 0
@@ -439,25 +451,25 @@ loc_990B6:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+3AAj
 		jbe	short loc_990D8
 		mov	byte_6EA15, 0
 
-loc_990D8:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+3E1j
+loc_990D8:				; CODE XREF: Terrain_AddCraterDecal_98CF0+3E1j
 		mov	dword_6EA68, 0
 
-loc_990E1:				; CODE XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+24j
-					; Terrain_ComputeVisibilityAndAltitude_98CF0+30j ...
+loc_990E1:				; CODE XREF: Terrain_AddCraterDecal_98CF0+24j
+					; Terrain_AddCraterDecal_98CF0+30j ...
 		pop	di		; default
 		pop	si
 		leave
 		retf
-Terrain_ComputeVisibilityAndAltitude_98CF0	endp
+Terrain_AddCraterDecal_98CF0	endp
 
 ; ���������������������������������������������������������������������������
-off_990E5	dw offset loc_99079	; DATA XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+384r
+off_990E5	dw offset loc_99079	; DATA XREF: Terrain_AddCraterDecal_98CF0+384r
 		dw offset loc_9907E	; jump table for switch	statement
 		dw offset loc_99083
 		dw offset loc_99083
 		dw offset loc_9907E
 		dw offset loc_99079
-word_990F1	dw	1,     2,     4,     8 ; DATA XREF: Terrain_ComputeVisibilityAndAltitude_98CF0+3Co
+word_990F1	dw	1,     2,     4,     8 ; DATA XREF: Terrain_AddCraterDecal_98CF0+3Co
 		dw    10h,   20h,   40h,   80h ; value table for switch	statement
 		dw   100h,  200h,  400h
 		dw offset loc_98D43	; jump table for switch	statement

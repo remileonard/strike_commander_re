@@ -1,6 +1,8 @@
 # Effets sonores de Strike Commander et de Pacific Strike : inventaire, synthèse et numérique, déclencheurs
 
-Relevé le 2026-11-25 dans `STRIKE.EXE` et `PACIFIC.EXE`, à la demande de Rémi. La musique est décrite à part
+Relevé le 2026-11-25 dans `STRIKE.EXE` et `PACIFIC.EXE`, à la demande de Rémi. Le `STRIKE.EXE` de `source/strike.asm`
+est celui de la version disquette ; les effets numériques de la **version CD-ROM** (`DSOUNDFX.PAK`) sont au § 2.4, relevés
+le 2026-11-26 dans son `STRIKE.EXE` (sans base IDA, `tools/exe_disasm.py`). La musique est décrite à part
 (`MUSIC_SYSTEM.md`). Les fichiers de sons ne sont pas dans ce conteneur : leur contenu (durées, nombre d'entrées réel)
 n'a pas été contrôlé ; tout ce qui suit vient du code.
 
@@ -19,9 +21,9 @@ Vocabulaire :
 |---|---|---|
 | Effets synthétisés | `SOUND\soundfx.adl` (ou `.rol`), 14 séquences (0 à 13) | `SOUND\soundfx.adl` (ou `.rol`), 27 séquences (0 à 26) |
 | Canaux synthétisés | 5 | 1 |
-| Effets numériques | aucun | `..\..\DATA\SOUND\DSOUNDFX.PAK`, 50 entrées décrites en dur dans le code |
+| Effets numériques | version disquette : aucun ; version CD-ROM : `..\..\DATA\SOUND\DSOUNDFX.PAK`, 32 entrées décrites en dur dans le code (§ 2.4) | `..\..\DATA\SOUND\DSOUNDFX.PAK`, 50 entrées décrites en dur dans le code |
 | Voix numériques | alarmes « Betty » du cockpit, radio (`INTEL\SPEECH\*.PAK`) | radio (même lecteur que les effets numériques) |
-| Choix entre les deux | — | le numérique d'abord ; la synthèse si l'effet n'a pas d'échantillon (§ 3.3) |
+| Choix entre les deux | version CD-ROM : le numérique d'abord, la synthèse s'il ne joue rien (§ 2.4) | le numérique d'abord ; la synthèse si l'effet n'a pas d'échantillon (§ 3.3) |
 
 Les **numéros d'effets ne sont pas les mêmes** dans les deux jeux : le canon est l'effet 2 dans Strike Commander, le 1
 dans Pacific Strike ; le train qui rentre est le 4 dans l'un, le 5 dans l'autre (tableau du § 4).
@@ -63,7 +65,7 @@ Les tonalités 6 et 7 sont aussi arrêtées par `SoundFX_StopSeekerTones_15138` 
 
 ### 2.3 Les sons numériques : la voix « Betty » et la radio
 
-Il n'y a pas d'effet numérique. Deux sortes de voix passent par `Speech_PlayClip_5AAD7` (objet `word_7099F`, actif si
+Dans la version disquette, il n'y a pas d'effet numérique (ceux de la version CD-ROM sont au § 2.4). Deux sortes de voix passent par `Speech_PlayClip_5AAD7` (objet `word_7099F`, actif si
 `byte_7236D`) :
 
 - **Betty**, `..\..\data\cockpits\betty.pak`, entrée n (`Cockpit_LoadBettyPack`), **seulement en vue cockpit**.
@@ -74,9 +76,162 @@ Il n'y a pas d'effet numérique. Deux sortes de voix passent par `Speech_PlayCli
 | 0 | bit 6 de l'octet +117 de la dynamique JDYN de l'avion (rôle de ce bit non établi) |
 | 0 | carburant inférieur au huitième de la capacité |
 | 1 | un missile vise le joueur (missile dont la cible, champ +85, est le joueur) |
-| 2 | valeur rendue par `Physics_ApplyGroundHeightConstraint` supérieure à 4, après 2 images (condition non élucidée) |
+| 2 | sortie de piqué : il faudrait plus de 4 g pour redresser avant le sol (`Physics_ApplyGroundHeightConstraint`, formule ci-dessous), après 2 images de mission |
+
+Les conditions sont testées dans l'ordre du tableau, du missile au carburant : la première vraie parle, et les suivantes ne sont
+pas testées dans l'image. Le bit 6 de l'octet +117 est posé avec la portance mise à zéro au départ en décrochage
+(`DATA_MODEL.md`, `+0x4B`) ; son lien avec cette alarme n'est établi que par ce test.
+
+Facteur de charge de la sortie de piqué (`Physics_AllocGroundConstraintVector`) :
+```
+vitesse verticale ≥ 0 (montée) : 0
+h = altitude − sol ; h ≤ 0 : 2000
+θ = angle de piqué de la vitesse
+n = v² · sin θ · tan(θ / 2) / (g · h) + cos θ        g = 9,8 m/s²
+```
 
 - **Radio** : `Audio_LoadSpeechClip` lit `INTEL\SPEECH\<nom>.PAK` pour les messages radio, avec le texte.
+
+### 2.4 Version CD-ROM : les effets numériques de `DSOUNDFX.PAK`
+
+Relevé dans le `STRIKE.EXE` de la version CD-ROM (745 920 octets), désassemblé par `tools/exe_disasm.py`. Les adresses
+sont des décalages dans l'image chargée de cet exécutable, propres à lui ; aucune de ses fonctions n'a encore de nom (noms
+proposés entre parenthèses). Le chemin `..\..\DATA\SOUND\DSOUNDFX.PAK` est poussé en 58776, 589BC, 58A6A et 5906C ; il
+n'existe pas dans la version disquette (`source/strike.asm`).
+
+**Principe.** Un objet son numérique tient une table de 32 entrées de 4 octets (le **rang** = le numéro de l'entrée de
+`DSOUNDFX.PAK`), le rang en cours (+142, −1 si rien) et **un seul canal** : un seul son numérique à la fois. L'effet
+numérique d'un événement porte **le même numéro que l'effet synthétisé** (§ 2.2) ; les façades essaient le numérique
+d'abord, la synthèse s'il n'a rien joué. Les rangs sont exactement l'énumération `SoundEffectIds` de libRealSpace.
+
+#### La table
+
+Écrite par le constructeur (fonction pas encore nommée, adresse 58656 ; nom proposé `DigitalSFX_Construct_58656`). Une
+entrée : octet 0 = effet servi (255 = aucun, valeur par défaut posée par le constructeur d'entrée en 591A8) ; mot 1 =
+émetteur du son en cours ; octet 3 = bits (bit 0 = boucle, bit 1 = à jouer, bit 2 = lointain). **Lointain** : l'entrée ne
+sert qu'au-delà de 1000 m, les autres en deçà. Une entrée sans effet ne sort jamais par tirage : seul un appel par le rang
+la joue.
+
+| Rang | Identifiant libRealSpace | Effet servi | Lointain | Boucle |
+|---|---|---|---|---|
+| 0 | `MK82_DROP` | 8 (bombe) | oui | non |
+| 1 | `MK20_DROP` | 8 (bombe) | non | non |
+| 2 | `EXPLOSION_1` | 3 (explosion) | oui | non |
+| 3 | `EXPLOSION_2` | 3 (explosion) | non | non |
+| 4 | `EXPLOSION_3` | 3 (explosion) | non | non |
+| 5 | `EXPLOSION_4` | aucun ; aucun appel par le rang trouvé | — | non |
+| 6 | `AIM9_SHOOT` | aucun (joué par le rang) | bit posé, sans usage | non |
+| 7 | `AIM120_SHOOT` | aucun (joué par le rang) | — | non |
+| 8 | `POD_SHOOT` | aucun (joué par le rang) | bit posé, sans usage | non |
+| 9 | `MAVERICK_SHOOT` | aucun (joué par le rang) | — | non |
+| 10 | `GUN_IMPACT_1` | 10 (impact ailleurs) | non | non |
+| 11 | `GUN_IMPACT_2` | 10 (impact ailleurs) | non | non |
+| 12 | `GUN_IMPACT_3` | 10 (impact ailleurs) | non | non |
+| 13 | `GUN_IMPACT_4` | 9 (impact sur le joueur) | non | non |
+| 14 | `GUN_IMPACT_5` | 9 (impact sur le joueur) | non | non |
+| 15 | `GUN_IMPACT_6` | 9 (impact sur le joueur) | non | non |
+| 16 | `PLANE_PASS_BY_1` | 11 (passage d'avion) | oui | non |
+| 17 | `PLANE_PASS_BY_2` | 11 (passage d'avion) | oui | non |
+| 18 | `PLANE_PASS_BY_3` | 11 (passage d'avion) | non | non |
+| 19 | `GEARS_UP` | 4 (train qui rentre) | non | non |
+| 20 | `GEARS_DOWN` | 5 (train qui sort) | non | non |
+| 21 | `TOUCH_DOWN` | 12 (toucher des roues) | non | non |
+| 22 | (pas d'identifiant) | aucun ; état « moteur coupé » du moteur, jamais joué | — | non |
+| 23 | `ENGINE_MIL` | 13 (moteur), MIL | non | oui |
+| 24 | `ENGINE_AFB` | 13 (moteur), postcombustion | non | oui |
+| 25 | `ENGINE_START_MIL` | 13 (moteur), démarrage vers MIL | non | non |
+| 26 | `ENGINE_START_AFB` | 13 (moteur), démarrage vers postcombustion | non | non |
+| 27 | `ENGINE_SHUT_DOWN` | 13 (moteur), arrêt depuis MIL | non | non |
+| 28 | `ENGINE_MIL_SHUT_DOWN` | 13 (moteur), **passage de MIL à la postcombustion** (le nom de libRealSpace ne correspond pas) | non | non |
+| 29 | `ENGINE_AFB_SHUT_DOWN` | 13 (moteur), arrêt depuis la postcombustion | non | non |
+| 30 | `ENGINE_AFB_TO_MIL` | 13 (moteur), passage de la postcombustion à MIL | non | non |
+| 31 | `GUN_HIT` | aucun (joué par le rang) | — | non |
+
+Les effets 0, 1, 2 (canon), 6 et 7 (tonalités du missile) n'ont aucune entrée : ils restent synthétisés.
+
+#### Jouer un effet
+
+Fonction pas encore nommée, adresse 58789 (nom proposé `DigitalSFX_PlayEffect_58789`), arguments effet, distance,
+émetteur :
+```
+lointain = distance > 1000
+dernier rang examiné = rang en cours si un son joue, sinon 31
+premier rang r qui sert l'effet avec le même bit « lointain »
+n = nombre de rangs voisins à partir de r qui servent l'effet avec le même bit
+rang choisi = r + rand() · n / 32768
+jouer le rang choisi
+```
+
+Jouer un rang (fonction pas encore nommée, adresse 58865 ; nom proposé `DigitalSFX_PlayRank_58865`) :
+```
+si le pilote numérique est occupé (appel en 580F3 avec 2 ; une voix, d'après l'usage, non établi) : refusé
+si un son joue et qu'il sert le même effet : accepté, sans relance
+si un son joue et que son rang est inférieur ou égal au nouveau : refusé
+sinon : le nouveau rang remplace le son en cours (lancé au tick suivant, 5892F)
+```
+Le rang est donc la priorité : un petit rang passe avant les autres.
+
+#### Les façades et le repli sur la synthèse
+
+| Façade | Adresse | Nom proposé | Comportement |
+|---|---|---|---|
+| jouer | 57D4D | `SoundFX_Play_57D4D` | si la synthèse joue déjà l'effet, rien en numérique ; sinon le numérique ; s'il n'a rien joué : la synthèse, et arrêt du numérique de l'effet |
+| jouer ou ajuster un son tenu | 57DE6 | `SoundFX_PlayOrUpdate_57DE6` | même choix ; si le numérique joue, la synthèse de l'effet est arrêtée |
+| arrêter | 57ED3 | `SoundFX_Stop_57ED3` | arrête l'effet des deux côtés |
+| jouer un rang | 58300 | `SoundFX_PlayRank_58300` | joue le rang ; s'il ne joue pas : la synthèse de l'effet donné par la table ci-dessous |
+
+Repli de la façade « jouer un rang » (table en 583B5) :
+
+| Rang | Effet synthétisé |
+|---|---|
+| 6 | 1, ou 0 si le dernier argument est non nul |
+| 7 | 1, ou 0 si le dernier argument est non nul |
+| 8 | 1, ou 0 si le dernier argument est non nul |
+| 9 | 1, ou 0 si le dernier argument est non nul |
+| 31 | 10 |
+
+#### Les déclencheurs propres au numérique
+
+| Événement | Où | Son |
+|---|---|---|
+| départ d'un missile, tireur = joueur en vue cockpit | lancement d'une arme, vers 39CBF | rang 7 si le bit 0 ou 1 du champ +75 du modèle de l'arme est mis (rôle non établi), sinon rang 9 ; distance 0 |
+| départ d'un missile, autre cas | même endroit | rang 6 au lieu de 7, rang 8 au lieu de 9 ; distance à la caméra |
+| départ d'une roquette | vers 399A1 | rang 8, distance à la caméra |
+| impact sur le joueur en vue cockpit | impact d'une arme, vers 4965A | effet 9 : rangs 13 à 15 |
+| impact sur un objet de type 6, 19, 20 ou 21 (méthode +52 de l'objet ; 23 sans objet) | même endroit | effet 10 : rangs 10 à 12 |
+| impact sur un autre objet | même endroit | rang 31 |
+| passage d'avion à moins de 200 m, croisement de plus de 80° | fonction pas encore nommée en 58139 (nom proposé `SoundFX_CheckFlyBy_58139`), appelée par le tick en 583C9 | effet 11 à 750 m : rang 18 |
+| passage d'avion, croisement de 30° à 80° | même endroit | effet 11 à 1500 m : rang 16 ou 17 |
+
+Les autres effets (bombe 8, explosion 3, train 4 et 5, toucher des roues 12) passent par la façade « jouer » avec le
+numéro d'effet du § 2.2.
+
+#### Le moteur
+
+Fonction pas encore nommée, adresse 58BB4 (nom proposé `DigitalSFX_EngineTick_58BB4`), appelée à chaque image par le tick
+(583C9) si le moteur est actif (octet DGROUP 5120). Avion suivi par la caméra ; cran lu dans l'octet +49 de l'objet pointé
+par le champ +85 de l'avion (lien non établi) : 0 = coupé, 1 à 5 = MIL, 6 et plus = postcombustion.
+
+| Son en cours | Cran 0 | Cran 1 à 5 | Cran 6 et plus |
+|---|---|---|---|
+| rien | 22 (silence) | 25 si le cran précédent était 0, sinon 23 | 26 si le cran précédent était 0, sinon 24 |
+| 22 | 22 (silence) | 25 si le cran précédent était 0, sinon 23 | 26 si le cran précédent était 0, sinon 24 |
+| 23 | 27 | 23 | 28 |
+| 24 | 29 | 30 | 24 |
+| 25 | 27 | continue | 28 |
+| 26 | 29 | 30 | continue |
+| 27 | continue | continue | continue |
+| 28 | 29 | 30 | continue |
+| 29 | continue | continue | continue |
+| 30 | 27 | continue | 28 |
+
+- Les transitions 25, 26, 28 et 30 sont arrêtées après 2,5 s (compteur d'images × durée d'une image comparé à 2,5) ;
+  l'image suivante repart de la ligne « rien » et choisit la boucle 23 ou 24.
+- Quand le son change, l'ancien son moteur (rang 22 et plus) est arrêté ; un son d'un autre effet (rang inférieur à 22)
+  n'est pas interrompu, et le moteur, de rang plus grand, est refusé tant qu'il joue.
+- Rang 22 : rien n'est joué.
+- Si le numérique joue, l'effet 13 synthétisé est arrêté ; l'effet 13 synthétisé (moteur, § 2.2) ne joue que si le
+  numérique ne joue pas et que la musique est coupée.
 
 ---
 
@@ -271,5 +426,9 @@ un numéro calculé, comme celui de `sub_403A8`, peut avoir échappé à la rech
 - **Pacific Strike** : le numérique d'abord, la synthèse si l'effet n'a pas d'échantillon (§ 3.3) ; un seul canal
   numérique, priorité au plus petit rang ; variantes tirées au hasard, proche ou lointaine selon 1000 m ; moteur par
   cran (§ 3.4).
+- **Strike Commander, version CD-ROM** : les rangs de `DSOUNDFX.PAK` sont l'énumération `SoundEffectIds` (§ 2.4) ; un
+  seul canal numérique, priorité au plus petit rang ; variantes tirées au hasard, proche ou lointaine selon 1000 m ;
+  moteur par cran (rangs 22 à 30). Le joueur touché est l'effet 9 (rangs 13 à 15), pas `GUN_IMPACT_1` ; le rang 28
+  (`ENGINE_MIL_SHUT_DOWN`) est le passage de MIL à la postcombustion.
 - **Moteur synthétisé** : dans les deux jeux, seulement musique coupée.
 - Rien n'est écrit dans libRealSpace : ce document est un relevé.

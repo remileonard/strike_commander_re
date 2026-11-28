@@ -781,7 +781,7 @@ format IFF/ResourceRecord déjà documenté (seg193-194) :
   faible (`SetReference`, `sub_3A44E`), ajout à liste membre — c'est très
   probablement **l'implémentation d'overlay réelle** vers laquelle
   pointaient les stubs fixes du seg109/seg430-431.
-- **`PlayerComponent_ComputeImpactResponse_A089D`** (202L, seg435) combine
+- **`Weapon_OnTerrainContact_A089D`** (202L, seg435) combine
   géométrie de formation, direction de missile et transformation
   matricielle — probable calcul de réponse d'un composant à un impact.
 
@@ -997,7 +997,7 @@ identifiés, avec quelques ajouts :
   `MissionRecord_*`, `MissionText_*` — dont `MissionText_DrawTypewriterSynced_975CC`
   qui confirme un système d'affichage de sous-titres synchronisé
   audio/vidéo (`AV_SyncComputeOffset`, `Text_TypewriterDrawChar`).
-- **Terrain** : `Terrain_ComputeVisibilityAndAltitude_98CF0`,
+- **Terrain** : `Terrain_AddCraterDecal_98CF0`,
   chargement de cartes d'élévation, gestion de tuiles.
 - **Débris/particules** : système complet de simulation physique de
   débris (`Debris_ComputeTorque`, `Object_SpawnDestructionEffects_3863A`,

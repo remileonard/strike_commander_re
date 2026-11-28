@@ -1026,7 +1026,7 @@ Math_HeadingAngle_553CF	endp
 ; sub_58063/sub_580A7). Référencée par sub_781D0.
 ; ==============================================================================================
 Missile_ComputeDirectionVector2D_5554E	proc far		; CODE XREF: CameraScript_ExecuteCOMP_781D0+713P
-					; PlayerComponent_ComputeImpactResponse_A089D+133P
+					; Weapon_OnTerrainContact_A089D+133P
 
 var_12		= dword	ptr -12h
 var_E		= dword	ptr -0Eh
