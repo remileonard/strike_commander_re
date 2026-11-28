@@ -7,8 +7,10 @@ nommée sub_C9750, nom proposé MainMenu_Run_C9750) — analysis/pacific/PACIFIC
 Fond OPTSHPS.PAK entrée 85, panneau entrée 86 en (60, 30), palette OPTPALS.PAK entrée 17, police
 FONTS\\MMSML.SHP (image n = caractère ASCII n). --tout affiche aussi Continue Game et Load Game
 (présents seulement s'il existe une sauvegarde).
-Approximations (non lues dans le code) : avance d'un caractère = largeur de son image + 1, espace = 4,
-les pixels des caractères sont repeints en couleur 45 (couleur passée au moteur de texte).
+Les caractères sont dessinés avec leurs propres couleurs. Largeur d'un caractère : bord droit de son image + 1
+(GlyphObject_MeasureChar_692A4) ; espace = largeur du caractère « - » (code 45, rangée dans la police par le menu).
+Approximations (non lues dans le code) : 1 pixel entre deux caractères ; le haut des caractères est posé sur le y
+donné (les images de MMSML.SHP vont de -6 à 0 en y : elles sont décalées de 6 vers le bas).
 """
 import argparse
 import os
@@ -39,22 +41,17 @@ def glyph_width(font, c):
     spans = sc_data.image_spans(font, c)
     if not spans:
         return 0
-    return max(x + len(p) for x, y, p in spans) - min(x for x, y, p in spans)
+    return max(x + len(p) for x, y, p in spans)
 
 
-def draw_text(screen, font, text, x, y, color):
+def draw_text(screen, font, text, x, y):
+    space = glyph_width(font, ord('-'))
     for ch in text:
         c = ord(ch)
         if ch == ' ':
-            x += 4
+            x += space
             continue
-        for sx, sy, pix in sc_data.image_spans(font, c):
-            for i, v in enumerate(pix):
-                if v:
-                    px = x + sx + i
-                    py = y + sy
-                    if 0 <= px < W and 0 <= py < H:
-                        screen[py * W + px] = color
+        draw_image(screen, W, H, font, c, x, y + 6)
         x += glyph_width(font, c) + 1
 
 
@@ -76,7 +73,7 @@ def main():
         screen[(PANEL_Y + 20) * W + PANEL_X + x] = 15
     for text, x, y, always in LABELS:
         if always or a.tout:
-            draw_text(screen, font, text, PANEL_X + x, PANEL_Y + y, 45)
+            draw_text(screen, font, text, PANEL_X + x, PANEL_Y + y)
     first, count, rgb = sc_data.palette_block(pak_entry(pals, 17))
     pal = [0] * 768
     for i in range(count * 3):

@@ -15,9 +15,9 @@ Fichiers de libRealSpace complets, déjà modifiés, sous leur chemin d'origine 
 | `src/realspace/RSMidgame.cpp` | `InitFromBEGN`, `parseBEGN` (textes `FORM BEGN`) |
 | `src/pacific_strike/PSAnimationPlayer.h` | nouveau : `SCAnimationPlayer` avec les polices et textes de Pacific Strike |
 | `src/pacific_strike/PSAnimationPlayer.cpp` | nouveau |
-| `src/pacific_strike/PSGameFlow.h` | déclaration `playIntro` |
-| `src/pacific_strike/PSGameFlow.cpp` | `playIntro` ; `opPlayEnding` joue les fins 1 à 5 |
-| `src/executables/ps/main.cpp` | appel de `playIntro` au lancement |
+| `src/pacific_strike/PSGameFlow.h` | déclaration `playIntro` (depuis le portage des menus : retirée, voir § 5) |
+| `src/pacific_strike/PSGameFlow.cpp` | `opPlayEnding` joue les fins 1 à 5 ; `playIntro` passé au menu (§ 5) |
+| `src/executables/ps/main.cpp` | lancement de l'introduction ; depuis le portage des menus, lancement de `PSMainMenu` (§ 5) |
 | `CMakeLists.txt` | copie des 7 fichiers `PS_*.IFF` dans `assets` |
 | `resources/PS_INTRO_1.IFF`, `PS_INTRO_2.IFF`, `PS_ENDING_1.IFF` à `PS_ENDING_5.IFF` | les cinématiques |
 
@@ -228,6 +228,11 @@ bool PSAnimationPlayer::loadFile(const std::string &filename) {
 ```
 
 ## 5. `PSGameFlow::playIntro` et `PSGameFlow::opPlayEnding`
+
+> **Mise à jour (portage des menus, `IMPL_PS_MENUS.md` § 4.5) :** dans le jeu, l'introduction est jouée par le menu
+> principal. `playIntro` est passée telle quelle dans `PSMainMenu::playIntro` (avec sa propre file d'activités) et
+> retirée de `PSGameFlow` ; `main.cpp` lance `PSMainMenu`. Les fichiers de `tools/ps_midgame_ref/` sont dans cet état ;
+> le code ci-dessous est celui de la première livraison.
 
 L'introduction est mise dans la file `pending_activities` : `PS_INTRO_1.IFF`, conversation 182 (`playConv`, donc
 `PSConvPlayer`), `PS_INTRO_2.IFF`, conversation 183. `main.cpp` l'appelle juste après `gameflow->init()` ; le

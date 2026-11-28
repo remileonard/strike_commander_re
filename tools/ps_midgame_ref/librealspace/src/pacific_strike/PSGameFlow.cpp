@@ -41,30 +41,6 @@ void PSGameFlow::playConv(uint8_t convId) {
     this->pending_activities.push(conv);
 }
 
-// Intro_Play_D6C6E : titres, panorama et scènes 2 à 5 (PS_INTRO_1.IFF), conversation 182, dernière scène
-// (PS_INTRO_2.IFF), conversation 183 (strike_commander_re/analysis/pacific/PACIFIC_CINEMATIQUES.md § 11 et § 13).
-// Les conversations passent par le lecteur de conversations.
-void PSGameFlow::playIntro() {
-    const char *parts[2] = {
-        "./assets/PS_INTRO_1.IFF",
-        "./assets/PS_INTRO_2.IFF"
-    };
-    const uint8_t conversations[2] = {
-        182,
-        183
-    };
-    for (int i = 0; i < 2; i++) {
-        PSAnimationPlayer *intro = new PSAnimationPlayer();
-        intro->init();
-        if (intro->loadFile(parts[i])) {
-            this->pending_activities.push(intro);
-        } else {
-            delete intro;
-        }
-        this->playConv(conversations[i]);
-    }
-}
-
 // Copie de SCGameFlow::flyMission avec PSStrike.
 void PSGameFlow::flyMission(uint8_t missionid) {
     PSStrike *fly = new PSStrike();

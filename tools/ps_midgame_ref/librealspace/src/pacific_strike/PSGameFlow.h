@@ -44,8 +44,6 @@ public:
     void createScen() override;
     void playConv(uint8_t convId) override;
     void flyMission(uint8_t missionid) override;
-    // Introduction : PS_INTRO_1.IFF, conversation 182, PS_INTRO_2.IFF, conversation 183 (Intro_Play_D6C6E).
-    void playIntro();
 
 protected:
     // [partie+1382], posé par SET_BYTE_1382 ; rôle non établi.

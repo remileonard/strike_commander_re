@@ -2,7 +2,9 @@
 
 Ce document décrit le menu principal de Pacific Strike tel que `PACIFIC.EXE` le dessine et le traite :
 fichiers chargés, disposition, boutons et touches, conditions d'affichage, retour à l'introduction quand
-personne ne choisit rien, et ce que fait chaque choix. Il termine par ce qui manque dans libRealSpace.
+personne ne choisit rien, et ce que fait chaque choix. Les écrans ouverts par le menu suivent : plaque d'identité
+d'une nouvelle partie (§ 6), Instant Action (§ 7), visionneuse d'objets et générique (§ 8). Le portage dans
+libRealSpace est dans `IMPL_PS_MENUS.md`.
 
 Toutes les adresses sont celles de `PACIFIC.EXE` (`--exe pacific`). Les fonctions citées n'ont pas
 encore de nom dans `analysis/pacific/known_functions.json` : le § 7 donne les noms proposés, **non
@@ -12,7 +14,7 @@ suivi une fois de son adresse.
 ![Menu principal, avec les six boutons](images/ps_menu_complet.png)
 
 *Image de référence produite par `tools/ps_menu_render.py --tout` avec les données du jeu (fond,
-panneau, palette et police lus dans les fichiers ; voir les approximations au § 8).*
+panneau, palette et police lus dans les fichiers ; voir les approximations au § 11).*
 
 ## 1. Place du menu dans le déroulement
 
@@ -62,7 +64,10 @@ panneau, palette et police lus dans les fichiers ; voir les approximations au §
 | Police | `FONTS\MMSML.SHP` (chaîne « mmsml ») | image n = caractère n | — |
 
 - **Fenêtre du menu :** rectangle (60, 30)-(259, 169) de l'écran. Le texte est écrit dans une surface (0, 0)-(199, 139) propre au panneau, donc en coordonnées relatives au coin du panneau.
-- **Couleur du texte :** 45.
+- **Texte :** les caractères sont dessinés avec leurs propres couleurs (pixels de `MMSML.SHP`). La valeur 45 passée
+  à la police n'est pas une couleur : c'est le caractère « - », dont la largeur devient celle de l'espace
+  (méthode 6 de la table de méthodes de la police, `GlyphObject_MeasureChar_692A4` : bord droit de l'image + 1 ;
+  rangée en `[police+20]`).
 - **Ligne de séparation :** de (10, 20) à (189, 20), couleur 15.
 - **Titre :** « Pacific Strike » en (55, 10).
 
@@ -95,10 +100,12 @@ Textes, dans l'ordre où ils sont écrits (coordonnées dans le panneau) :
 
 Déroulement de l'écran :
 
-1. **Fond seul.** Le fond est dessiné. Si `word_79D77` vaut 0, le menu attend jusqu'à 1 000 unités d'horloge tant que `sub_5EE45` est vrai, ou jusqu'à l'appui sur une touche. L'unité de cette horloge n'a pas été établie ici.
+1. **Fond seul.** Le fond est dessiné. Si `word_79D77` vaut 0, le menu attend jusqu'à 1 000 tops d'horloge (17 s)
+   tant que `sub_5EE45` est vrai, ou jusqu'à l'appui sur une touche. L'horloge est `dword_7B29D`, celle des
+   cinématiques : 60 tops par seconde (`PACIFIC_CINEMATIQUES.md` § 1). Le rôle de `sub_5EE45` n'a pas été lu.
 2. **Panneau et musique.** Le panneau s'affiche et la musique 6 est demandée (`Music_SetPendingTune_5ED30`).
 3. **Boucle d'événements.** Elle passe par `sub_74CE9`, avec un choix initial de 6, qui veut dire « rien ».
-4. **Personne ne choisit.** Après 2 000 unités d'horloge sans choix, le menu :
+4. **Personne ne choisit.** Après 2 000 tops sans choix (33 s), le menu :
    - met `var_55` à 1 ;
    - remet `byte_7D13E` et `byte_7A178` à 0 ;
    - rend 6.
@@ -142,21 +149,142 @@ Déroulement de l'écran :
 4. la musique 5 est demandée ;
 5. le générique `Credits_Run` (`sub_C4440`, chaîne « credits ») est lancé, par le relais `sub_755FA`.
 
-Écrans appelés, d'après les chaînes qu'ils utilisent. Leur corps n'a **pas** été lu en détail.
+Le sélecteur `SaveLoad_ChooseFile` est celui de l'instruction `LOAD_GAME` du déroulement (`README.md`) ; il n'a pas
+été relu ici, pas plus que le format des sauvegardes.
 
-| Écran | Chaînes et appels relevés |
+## 6. Nouvelle partie : la plaque d'identité
+
+`NewGame_EnterPilotName` (`sub_CCC2F`, ovr366, 1 090 lignes) fait remplir une plaque d'identité militaire. Lu le
+2026-11-28 pour le portage, sauf la fonction appelée à la fin (`sub_CC810`, pas encore nommée, pas lue).
+
+![Plaque d'identité dans libRealSpace](images/ps_lrs_plaque.png)
+
+*Écran de `PSRegister` dans libRealSpace, capturé par `ps_menu_test` après la saisie de SMITH, JOHN et ACE.*
+
+| Élément | Valeur |
 |---|---|
-| `NewGame_EnterPilotName` (1 090 lignes) | police « tagfont », gabarit `%X%Y%S_` (texte suivi d'un curseur `_`), `%X%YLIEUTENANT_JG` (grade), mise en majuscules (`CRT_Strupr_2EE0`) |
-| `InstantAction_Setup` (565 lignes) | « Choose Plane », « Play », « Exit », images « inst-mg », « inst-m1 », « inst-m2 » (et leurs variantes en « j ») |
-| `ObjectViewer_Run` | musique (`Music_Stop_5ED8F`, `Music_SetPendingTune_5ED30`), appels de méthodes d'objets |
-| `SaveLoad_ChooseFile` | appelle `Screen_GrayBackdrop` ; c'est le sélecteur déjà cité pour l'instruction `LOAD_GAME` du déroulement (`README.md`) |
-| `Credits_Run` | chaîne « credits » |
+| image | `GAMEFLOW\OPTSHPS.PAK` entrée 47, écran entier |
+| palette | `GAMEFLOW\OPTPALS.PAK` entrée 7 |
+| police | `FONTS\TAGFONT.SHP` (chaîne « tagfont ») |
+| zone de texte | (65, 50)-(123, 91) |
 
-`NewGame_EnterPilotName` semble donc être la saisie du nom du pilote sur une plaque d'identité, avec le grade de lieutenant (junior grade). C'est une interprétation tirée de ses chaînes seulement, pas de son code.
+Les quatre champs de la plaque (`Widget_ComputeAndStoreBounds_D0EE2`, 4 mots rangés tels quels : 67, y haut, 63,
+y bas) :
 
-## 6. États de la partie écrits par le menu
+| Champ | Étiquette sur la plaque | x | y haut | y bas | Rangé en (dseg) |
+|---|---|---|---|---|---|
+| 0 | LAST | 67 | 55 | 60 | 3988 |
+| 1 | FIRST | 67 | 64 | 69 | 4008 |
+| 2 | CALLSIGN | 67 | 74 | 79 | 4028 |
+| 3 | RANK | 67 | 84 | 89 | — |
 
-L'octet d'état est `[partie+1254]`. Les valeurs ci-dessous sont celles du tableau des instructions de déroulement de `README.md`, complété par le § 1.
+Saisie, touche par touche (codes clavier du jeu) :
+
+| Touche | Moment | Effet |
+|---|---|---|
+| lettre | appui | mise en majuscule ; acceptée seulement de A à Z, si le champ a moins de 19 lettres et si le texte allongé fait au plus 50 pixels de large |
+| Retour arrière (14) | appui | champ non vide : dernière lettre retirée ; champ vide : retour au champ précédent, dont le texte redevient modifiable |
+| Tab (15) | relâchement | champ non vide : champ suivant ; sur l'indicatif, reste sur l'indicatif |
+| Entrée (28) | relâchement | champ non vide : champ suivant ; sur l'indicatif, fin de la saisie |
+
+- **Affichage :** les champs déjà remplis, puis le champ en cours suivi d'un curseur « _ » (gabarit `%X%Y%S_`).
+- **Fin :** espaces de fin retirés, noms mis en majuscules (`CRT_Strupr_2EE0`), grade « LIEUTENANT_JG » écrit dans le
+  4ᵉ champ, noms copiés en dseg 3988, 4008 et 4028, puis `sub_CC810`.
+
+## 7. Instant Action
+
+Trois écrans, lus le 2026-11-28 (positions, valeurs et touches) ; les écrans que la mission traverse ensuite ne le
+sont pas (fin du § 7).
+
+### 7.1 Les trois panneaux
+
+`InstantAction_Setup` (`sub_E10EB`, ovr394) : image `OPTSHPS.PAK` entrée 137 (écran entier), palette `OPTPALS.PAK`
+entrée 19, police `MMSML.SHP`.
+
+![Instant Action](images/ps_lrs_ia_panneaux.png)
+
+| Bouton | x | y | Largeur | Hauteur | Valeur | Touche | Suite |
+|---|---|---|---|---|---|---|---|
+| LAND ATTACK | 10 | 7 | 93 | 181 | 4 | L | choix des cibles, missions `INST-M2` |
+| SHIP ATTACK | 114 | 7 | 90 | 181 | 5 | S | choix des cibles, missions `INST-M1` |
+| GAUNTLET | 215 | 7 | 92 | 181 | 0 | G | choix de l'avion |
+| (sortie) | 0 | 195 | 319 | 199 | 3 | Échap | retour au menu, valeur fausse |
+
+Le 4ᵉ bouton est rangé avec ces deux derniers nombres comme les autres boutons (largeur, hauteur) ; ils débordent de
+l'écran.
+
+### 7.2 Le choix des cibles
+
+`InstantAction_ChooseTargets` (`sub_DFF70`, ovr394, fonction pas encore nommée) : fenêtre en (88, 35), image
+`OPTSHPS.PAK` entrée 139, image 0 ; les images 1 et 2 (36 × 23) sont attachées aux deux boutons du haut et dessinées
+en (163, 69) et (113, 69).
+
+![Choix des cibles](images/ps_lrs_ia_cibles.png)
+
+| Bouton | x | y | Largeur | Hauteur | Valeur | Touche | Image attachée |
+|---|---|---|---|---|---|---|---|
+| USA TARGETS | 71 | 34 | 50 | 25 | 1 | U | 1 en (163, 69) |
+| JAPANESE TARGETS | 32 | 34 | 50 | 25 | 2 | J | 2 en (113, 69) |
+| (sortie) | 42 | 76 | 100 | 20 | 3 | Échap | — (retour au menu principal) |
+
+(x et y comptés depuis le coin de la fenêtre.) Mission préparée selon la valeur rendue (`InstantAction_Setup`) :
+
+| Panneau | Cibles | Fichier | 3ᵉ argument de `sub_DB462` |
+|---|---|---|---|
+| LAND ATTACK | USA (1) | `inst-m2j` | 1 |
+| LAND ATTACK | japonaises (2) | `inst-m2` | 1 |
+| SHIP ATTACK | USA (1) | `inst-m1j` | 2 |
+| SHIP ATTACK | japonaises (2) | `inst-m1` | 2 |
+
+Les fichiers en « j » sont donc ceux où les cibles sont américaines. La mission passe ensuite par `sub_DB462`
+(ovr389, 1 604 lignes, fonction pas encore nommée) : écran de préparation de mission (`MEDIT.PAK`, police
+`SM-FONT`, chaînes `MSED` de `STRING.IFF`), le même que l'instruction `MEDIT_SCREEN` du déroulement ; il finit par
+`sub_DC99A` (1 516 lignes, pas encore nommée). Aucune des deux n'a été lue.
+
+### 7.3 Le choix de l'avion (Gauntlet)
+
+`InstantAction_ChoosePlane` (`sub_E079D`, ovr394, fonction pas encore nommée) : fenêtre (60, 30), panneau
+`OPTSHPS.PAK` entrée 86 comme le menu, palette `OPTPALS.PAK` entrée 17, police `MMSML.SHP`, flèches de
+`GAMEFLOW\SAVELOAD.PAK` (entrée 1 en haut, entrée 0 en bas). Le fond du menu (entrée 85) n'est pas redessiné par
+cette fonction : dans le jeu, c'est l'écran laissé par la fenêtre du menu (déduction, pas vérifiée).
+
+![Choix de l'avion](images/ps_lrs_ia_avion.png)
+
+Textes (coordonnées dans la fenêtre) : « Choose Plane » en (55, 10), ligne (10, 20)-(189, 20) couleur 15, nom de
+l'avion en (51, 64) (gabarit `%X%Y%J%S`, 3ᵉ valeur 2), « Play » en (16, 118) (même gabarit, 3ᵉ valeur 4), « Exit » en
+(155, 118). Le sens de la 3ᵉ valeur n'a pas été lu.
+
+| Bouton | x | y | Largeur | Hauteur | Valeur | Touche | Effet |
+|---|---|---|---|---|---|---|---|
+| flèche du haut (`SAVELOAD.PAK` 1) | 90 | 42 | 15 | 10 | 10 | — | avion précédent ; désactivée au rang 0 |
+| flèche du bas (`SAVELOAD.PAK` 0) | 90 | 88 | 15 | 10 | 9 | — | avion suivant ; désactivée au rang 23 |
+| (Entrée) | 46 | 59 | 10 | 10 | 99 | Entrée | vol |
+| Exit | 150 | 113 | 100 | 20 | 8 | Échap | retour au menu principal, valeur fausse |
+| Play | 16 | 118 | 80 | 20 | 99 | P | vol |
+
+- **Liste des avions :** chunks `PLAN` (10 noms de 20 octets) puis `JPLN` (15 noms) de `STRING.IFF`, lus l'un à la
+  suite de l'autre (`Strings_Get_CA536`) ; le rang va de 0 à 23, si bien que le dernier nom de `JPLN`
+  (« A6M-5 - Kamikaze ») n'est jamais proposé. L'écran part du rang 0.
+- **Vol :** `InstantAction_LaunchGauntlet` (`sub_DFE10`, fonction pas encore nommée) : rangs 0 à 9 (avions
+  américains) → mission `inst-mg`, réécrite par `Gameflow_WriteInstantMission_CAEBB` avec l'avion choisi ; rangs 10
+  et plus (japonais) → `inst-mgj`, par `sub_DAFB0` et `sub_DC99A`. Dans les deux cas un compteur par avion est
+  augmenté, plafonné à 4 ; son rôle n'a pas été établi.
+
+## 8. Visionneuse d'objets et générique
+
+- **Visionneuse** (`ObjectViewer_Run`, `sub_CFD84`, et sa construction `sub_CE943`, ovr370, pas encore nommée) :
+  musique 7, fichiers `GAMEFLOW\OBJWORLD.IFF`, `GAMEFLOW\OBJVIEW.IFF` et `GAMEFLOW\OBJVIEW.PAK` (entrées 9 = police,
+  0 = panneau du bas, 4 = boutons). Les boutons occupent les mêmes positions que dans la visionneuse de Strike
+  Commander (`SCObjectViewer` : sortie en (272, 170), rotations en (178, 167) et (236, 167)). Le corps n'a pas été
+  lu au-delà des fichiers et des boutons.
+- **Générique** (`Credits_Run`, `sub_C4440`, ovr352) : lit `MIDGAMES\CREDITS.IFF` (chunks `INFO`, palettes, polices,
+  lignes) avec les mêmes valeurs par défaut que le générique d'OPTEST (`SCCredit`, `RSCredits` : 10 images/s,
+  hauteurs 8, écarts 10, 10, 15 et 10, x 150 et 170). La fonction ne cite aucune chaîne de score.
+
+## 9. États de la partie écrits par le menu
+
+L'octet d'état est `[partie+1254]`. Les valeurs ci-dessous sont celles du tableau des instructions de déroulement de
+`README.md`, complété par le § 1.
 
 | Valeur | Sens | Écrite par le menu pour |
 |---|---|---|
@@ -164,7 +292,7 @@ L'octet d'état est `[partie+1254]`. Les valeurs ci-dessous sont celles du table
 | 3 | charger une partie | Load Game |
 | 5 | reprendre la partie (devient 3 dans la boucle principale) | Continue Game |
 
-## 7. Noms proposés (non appliqués)
+## 10. Noms proposés (non appliqués)
 
 | Adresse | Segment | Nom proposé | Base du nom |
 |---|---|---|---|
@@ -172,44 +300,37 @@ L'octet d'état est `[partie+1254]`. Les valeurs ci-dessous sont celles du table
 | `sub_6140D` | seg143 | `MainMenu_DispatchChoice_6140D` | lu |
 | `sub_C9750` | ovr362 | `MainMenu_Run_C9750` | lu |
 | `sub_C84D5` | ovr360 | `NewGame_ResetFlags_C84D5` | appels seulement |
-| `sub_CCC2F` | ovr366 | `NewGame_EnterPilotName_CCC2F` | chaînes seulement |
-| `sub_E10EB` | ovr394 | `InstantAction_Setup_E10EB` | chaînes seulement |
-| `sub_CFD84` | ovr370 | `ObjectViewer_Run_CFD84` | rôle dans le menu, corps non lu |
+| `sub_CCC2F` | ovr366 | `NewGame_EnterPilotName_CCC2F` | lu (§ 6) |
+| `sub_E10EB` | ovr394 | `InstantAction_Setup_E10EB` | lu (§ 7.1) |
+| `sub_DFF70` | ovr394 | `InstantAction_ChooseTargets_DFF70` | lu (§ 7.2) |
+| `sub_E079D` | ovr394 | `InstantAction_ChoosePlane_E079D` | lu (§ 7.3) |
+| `sub_DFE10` | ovr394 | `InstantAction_LaunchGauntlet_DFE10` | lu (§ 7.3) |
+| `sub_DB462` | ovr389 | `MissionEdit_Run_DB462` | fichiers et appels seulement (`MEDIT.PAK`) |
+| `sub_CFD84` | ovr370 | `ObjectViewer_Run_CFD84` | fichiers et boutons seulement |
+| `sub_CE943` | ovr370 | `ObjectViewer_Construct_CE943` | fichiers et boutons seulement |
 | `sub_DEEAD` | ovr391 | `SaveLoad_ChooseFile_DEEAD` | rôle dans le menu et dans `LOAD_GAME` |
-| `sub_C4440` | ovr352 | `Credits_Run_C4440` | chaîne « credits » |
+| `sub_C4440` | ovr352 | `Credits_Run_C4440` | fichiers et chunks |
 | `sub_60DA5` | seg143 | `Screen_GrayBackdrop_60DA5` | appels seulement : copie d'écran de 64 000 octets et `Palette_BuildGrayscale_60CD9` |
 
 Les relais d'overlay `sub_758B5`, `sub_75E44` et `sub_755FA` prendraient le nom de leur cible, comme les autres relais.
 
-## 8. Image de référence : `tools/ps_menu_render.py`
+## 11. Image de référence : `tools/ps_menu_render.py`
 
 ```bash
 python3 tools/ps_menu_render.py --donnees <dossier DATA extrait de PACIFIC.DAT> analysis/pacific/images/ps_menu.png
 python3 tools/ps_menu_render.py --donnees <DATA> --tout analysis/pacific/images/ps_menu_complet.png
 ```
 
-- **Ce qui est lu dans le code :**
-  - les fichiers et les entrées ;
-  - la position du panneau ;
-  - la ligne de séparation ;
-  - les positions des textes et la couleur 45.
-- **Ce qui est approché, faute d'avoir lu le moteur de texte :**
-  - l'avance d'un caractère (largeur de son image + 1) ;
-  - la largeur de l'espace (4) ;
-  - le fait que les pixels des caractères soient repeints en couleur 45 ;
-  - le placement vertical des caractères (le titre paraît coupé en haut).
-
-  L'image est faite pour reconnaître l'écran, pas pour être comparée pixel par pixel.
+- **Ce qui est lu dans le code :** les fichiers et les entrées, la position du panneau, la ligne de séparation, les
+  positions des textes, la largeur des caractères et celle de l'espace (§ 3).
+- **Ce qui est approché, faute d'avoir lu le moteur de texte jusqu'au bout :** 1 pixel entre deux caractères, et le
+  haut des caractères posé sur le y donné.
 
 ![Menu sans sauvegarde](images/ps_menu.png)
 
-## 9. libRealSpace
+## 12. libRealSpace
 
-- **Point de départ actuel :** `src/executables/ps/main.cpp` ne porte pas encore de menu principal (commentaire « Pas encore de menu principal porté : la campagne démarre directement sur le gameflow »). L'introduction y est jouée par `PSGameFlow::playIntro` (`IMPL_PS_MIDGAMES.md`).
-- **Classe de base existante :** Strike Commander a déjà `SCMainMenu`, dont plusieurs méthodes sont virtuelles (`OnStartNewGame`, `OnTrainingMission`, `LoadGame`). Comme `PSAnimationPlayer` dérive de `SCAnimationPlayer`, un menu de Pacific Strike pourrait dériver de `SCMainMenu`. Il ne changerait que :
-  - les fichiers (`OPTSHPS.PAK` 85 et 86, `OPTPALS.PAK` 17, police `MMSML.SHP`) ;
-  - les six boutons du § 4 et leurs touches ;
-  - le retour à l'introduction après le délai.
-
-  Rien n'a été écrit : c'est une proposition à valider.
-- **Écrans pas encore lus en détail :** avant de porter Start New Game et Instant Action, il faut lire `NewGame_EnterPilotName` et `InstantAction_Setup`.
+Le menu et ses écrans sont portés : `IMPL_PS_MENUS.md` (fichiers modifiés dans `tools/ps_midgame_ref/`, essai
+`ps_menu_test`). Restent à lire avant de les porter : le chargement des sauvegardes (Continue Game, Load Game),
+l'écran de préparation de mission `MissionEdit_Run_DB462` et la réécriture de la mission avec l'avion choisi
+(`Gameflow_WriteInstantMission_CAEBB`, `sub_DC99A`).

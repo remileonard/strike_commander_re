@@ -7,6 +7,7 @@
 
 #include "../../strike_commander/precomp.h"
 #include "../../pacific_strike/PSGameFlow.h"
+#include "../../pacific_strike/PSMainMenu.h"
 #include "../../pacific_strike/PSState.h"
 #include "../../pacific_strike/PSConvAssetManager.h"
 #include "../../pacific_strike/PSSound.h"
@@ -88,12 +89,11 @@ int main(int argc, char* argv[]) {
     game->init();
     SCState::getInstance().Reset();
     PSState::getInstance().Reset();
-    // Pas encore de menu principal porté : la campagne démarre directement sur le gameflow.
-    PSGameFlow *gameflow = new PSGameFlow();
-    gameflow->init();
-    game->addActivity(gameflow);
-    // Introduction (Intro_Play_D6C6E), jouée une fois au lancement, avant le déroulement.
-    gameflow->playIntro();
+    // Menu principal (MainMenu_Run_C9750) : il joue l'introduction (Intro_Play_D6C6E) avant de s'afficher, puis lance
+    // la campagne, Instant Action, la visionneuse d'objets ou le générique.
+    PSMainMenu *mainMenu = new PSMainMenu();
+    mainMenu->init();
+    game->addActivity(mainMenu);
     game->run();
 
     return EXIT_SUCCESS;
