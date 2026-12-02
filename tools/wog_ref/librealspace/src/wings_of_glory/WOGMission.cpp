@@ -1,0 +1,374 @@
+//
+//  WOGMission.cpp
+//  libRealSpace
+//
+//  Mission de Wings of Glory (strike_commander_re/analysis/wings/README.md § 8, IMPL_WOG_VOL.md).
+//
+#include "WOGMission.h"
+#include "WOGArea.h"
+#include "WOGMissionParser.h"
+#include "../strike_commander/SCAIBrain.h"
+
+const char *WOGMission::PLAYER_PLANE_MARK = "PLCH";
+const char *WOGMission::DEFAULT_PLAYER_PLANE = "CAMEL";
+
+WOGMission::WOGMission() {
+}
+
+// Comme PSMission : SCMission() (base virtuelle) a déjà été construite par la classe la plus dérivée.
+WOGMission::WOGMission(std::string missionName, std::unordered_map<std::string, RSEntity *> *objCache) {
+    this->mission_name = missionName;
+    this->obj_cache = objCache;
+    this->loadMission();
+    subscription_id = this->messageBus.subscribeEvent(std::bind(&WOGMission::onEvent, this, std::placeholders::_1));
+}
+
+// Mission_ReadPartRecord (14888h) de GLORY.EXE : le nom « plch » désigne l'avion du joueur. Lancée par OP2MISN.IFF,
+// la mission le remplace selon les bits 760 à 766 du déroulement (pup, camel, spadxiii, se5a, fokkdr1, planex) ;
+// lancée sans, toujours camel. Le déroulement n'est pas encore porté : camel.
+std::string WOGMission::playerPlaneName(const std::string &name) {
+    if (name == PLAYER_PLANE_MARK) {
+        return DEFAULT_PLAYER_PLANE;
+    }
+    return name;
+}
+
+void WOGMission::startMusic() {
+    printf("WOGMission: musique du vol pas encore portee\n");
+}
+
+void WOGMission::onMusicUpdate() {
+}
+
+// Modèle de vol : celui de GLORY.EXE n'est pas lu. Le chunk JDYN de Wings of Glory (98 octets pour CAMEL.IFF) n'a
+// pas la disposition de celui de Strike Commander (73 octets), et THRS (4 octets) est trop court pour la lecture de
+// RSEntity : SCJetpPlane recevrait une poussée nulle et des gains sans rapport avec l'avion. En attendant, les avions
+// volent avec SCSimplePlane et les valeurs provisoires ci-dessous, choisies pour un biplan de la Grande Guerre ; elles
+// ne viennent pas des fichiers du jeu. Masse et surface alaire : celles que RSEntity lit dans l'objet.
+static const float PROVISIONAL_MAX_G = 6.0f;
+static const float PROVISIONAL_MIN_G = -3.0f;
+static const float PROVISIONAL_PITCH_RATE_DPS = 30.0f;
+static const float PROVISIONAL_ROLL_RATE_DPS = 100.0f;
+static const float PROVISIONAL_FUEL_KG = 100.0f;
+static const float PROVISIONAL_THRUST_N = 2500.0f;
+static const int PROVISIONAL_LIFT_SPEED_MS = 25;
+
+SCPlane *WOGMission::createPlane(MISN_PART *part) {
+    RSEntity *entity = part->entity;
+    BoudingBox *box = entity->GetBoudingBpx();
+    float halfSpan = (box->max.z - box->min.z) / 2.0f;
+    printf("WOGMission: avion %s, masse %d kg, surface alaire %.1f m2, modele de vol provisoire\n", part->member_name.c_str(), entity->weight_in_kg, entity->wing_area);
+    return new SCSimplePlane(PROVISIONAL_MAX_G, PROVISIONAL_MIN_G, 40.0f, 40.0f, PROVISIONAL_PITCH_RATE_DPS, PROVISIONAL_ROLL_RATE_DPS, entity->wing_area, (float)entity->weight_in_kg, PROVISIONAL_FUEL_KG, PROVISIONAL_THRUST_N, halfSpan, 0.83f, PROVISIONAL_LIFT_SPEED_MS, this->area, part->position.x, part->position.y, part->position.z);
+}
+
+// Copie de SCMission::createAiPlane, avec le modèle de vol provisoire (createPlane).
+void WOGMission::createAiPlane(SCMissionActors *actor) {
+    MISN_PART *part = actor->object;
+    actor->pilot = new SCPilot();
+    actor->pilot->actor = actor;
+    actor->plane = this->createPlane(part);
+    actor->plane->yaw = (360 - part->azymuth) * 10.0f;
+    for (auto &sys : actor->object->entity->sysm) {
+        for (auto &subsys : sys.second) {
+            actor->plane->system_health[sys.first][subsys.first] = subsys.second;
+        }
+    }
+    part->weapon_load.shrink_to_fit();
+    if (part->weapon_load.size() > 0) {
+        std::string weapon_path_name = Assets.object_root_path + part->weapon_load + ".IFF";
+        std::transform(weapon_path_name.begin(), weapon_path_name.end(), weapon_path_name.begin(), ::toupper);
+        TreEntry *weapon_entry = Assets.GetEntryByName(weapon_path_name.c_str());
+        part->entity->weaps.clear();
+        part->entity->weaps.shrink_to_fit();
+        part->entity->parseREAL_OBJT_JETP(weapon_entry->data, weapon_entry->size);
+    }
+    actor->plane->object = part;
+    actor->plane->InitLoadout();
+    actor->plane->pilot = actor;
+    
+    if (abs(this->area->getY(part->position.x, part->position.z) - part->position.y) <= 10) {
+        part->position.y = this->area->getY(part->position.x, part->position.z);
+    }
+    actor->plane->on_ground = part->speed == 0;
+    if (part->position.y < this->area->getY(part->position.x, part->position.z)) {
+        actor->plane->on_ground = true;
+    }
+    if (actor->plane->on_ground) {
+        if (actor->plane->GetWheel() == 0) {
+            actor->plane->SetWheel();
+        }
+    }
+    if (!actor->plane->on_ground) {
+        actor->plane->SetThrottle(100);
+        actor->pilot->target_climb = (int)(part->position.y);
+        actor->plane->vz = -20;
+        float spawn_yaw = tenthOfDegreeToRad(actor->plane->yaw);
+        float spawn_speed = (float)part->speed;
+        actor->plane->velocity = Vector3D(-sinf(spawn_yaw) * spawn_speed, 0.0f, -cosf(spawn_yaw) * spawn_speed);
+        actor->pilot->target_azimut = actor->plane->azimuthf / 10.0f;
+        actor->pilot->target_speed = -20;
+    } else {
+        actor->plane->SetThrottle(0);
+        actor->pilot->target_climb = 0;
+        actor->plane->vz = 0;
+        actor->pilot->target_azimut = actor->plane->azimuthf / 10.0f;
+        actor->pilot->target_speed = 0;
+    }
+    actor->pilot->plane = actor->plane;
+}
+
+// Copie de SCMission::loadMission, avec ce qui change pour Wings of Glory : lecture du fichier de mission
+// (WOGMissionParser), terrain (WOGArea, TERRAIN\<nom>.PAK), avion du joueur (playerPlaneName), objet sans fichier
+// (entité vide, comme PSMission) ; la mission d'entraînement de Strike Commander (SCTrainingMenu) n'y est pas.
+void WOGMission::loadMission() {
+    this->difficulty = Config::getInstance().getInt("Gameplay", "difficulty", 0);
+    std::string miss_file_name = Assets.mission_root_path + this->mission_name; 
+    std::transform(miss_file_name.begin(), miss_file_name.end(), miss_file_name.begin(), ::toupper);
+    TreEntry *mission_tre = Assets.GetEntryByName(miss_file_name.c_str());
+    if (mission_tre == nullptr) {
+        printf("WOGMission: mission %s absente\n", miss_file_name.c_str());
+        return;
+    }
+    // zones de forme P en plus (WOGMissionParser)
+    this->mission = new WOGMissionParser();
+    this->mission->InitFromRAM(mission_tre->data, mission_tre->size);
+
+    TreEntry *intel_tre = Assets.GetEntryByName(Assets.intel_root_path + "INTEL.IFF");
+    if (intel_tre != nullptr) {
+        this->intel.InitFromRAM(intel_tre->data, intel_tre->size);
+    }
+
+
+    std::string area_filename = Assets.mission_root_path+this->mission->mission_data.world_filename + ".IFF";
+    std::transform(area_filename.begin(), area_filename.end(), area_filename.begin(), ::toupper);   
+    this->world = new RSWorld();
+    TreEntry *treEntry = NULL;
+    treEntry = Assets.GetEntryByName(area_filename.c_str());
+    if (treEntry != NULL) {
+        this->world->InitFromRAM(treEntry->data, treEntry->size);
+    }
+    if (this->world->has_light) {
+        Renderer.setObjectLight(this->world->light_ambient_weight, this->world->light_weight,
+                                this->world->light_direction[0], this->world->light_direction[1],
+                                this->world->light_direction[2]);
+    }
+    // chunk TERA du monde (World_ReadTera, D420h) : « map » = ..\..\DATA\TERRAIN\MAP.PAK, lu dans les archives
+    std::string area_fn = "..\\..\\DATA\\TERRAIN\\" + this->world->tera + ".PAK";
+    std::transform(area_fn.begin(), area_fn.end(), area_fn.begin(), ::toupper);
+    WOGArea *wogArea = new WOGArea();
+    wogArea->InitFromWOGFileName(area_fn);
+    this->area = wogArea;
+    this->area->craters_enabled = Config::getInstance().getBool("Game", "craters", true);
+
+    Renderer.InvalidateAABBCache();           // ou InvalidateAABBCache(oldArea);
+    Renderer.PrecomputeAABBs(this->area, 0, 1);  // optionnel: pré-calc LOD 0-1
+
+    for (auto &area_entity: this->area->objects) {
+        area_entity.entity = LoadEntity(area_entity.name);
+    }
+    for (auto scene : this->mission->mission_data.scenes) {
+        this->scenes.push_back(new SCMissionScene(this, scene));
+    }
+    int cpt_actor=0;
+    for (auto part : mission->mission_data.parts) {
+        int search_id = 0;
+        // plch : l'avion du joueur (Mission_ReadPartRecord, 149E4h)
+        part->member_name = playerPlaneName(part->member_name);
+        if (part->entity == nullptr) {
+            part->entity = LoadEntity(part->member_name);
+        }
+        if (part->entity == nullptr) {
+            // comme PSMission : l'objet existe pour les scripts et les scènes, sans modèle ni avion
+            part->entity = this->createEntity();
+            part->entity->name = part->member_name;
+            part->entity->entity_type = EntityType::ornt;
+            part->entity->health = 50;
+            printf("WOGMission: objet %d %s sans fichier objet, entite vide\n", part->id, part->member_name.c_str());
+        }
+        for (auto cast : mission->mission_data.casting) {
+            if (part->id == search_id) {
+                SCMissionActors *actor = new SCMissionActors();
+                if (cast->actor == "PLAYER") {
+                    actor = new SCMissionActorsPlayer();
+                    if (part->area_id != 255 && part->placement == 0) {
+                        Vector3D correction = this->mission->mission_data.areas[part->area_id]->position;
+                        part->position.x += correction.x;
+                        part->position.y += correction.y;
+                        part->position.z += correction.z;
+                    }
+                } else if (cast->actor == "STRIBASE") {
+                    actor = new SCMissionActorsStrikeBase();
+                } else if (part->entity != nullptr && part->entity->entity_type == EntityType::swpn) {
+                    actor = new SCMissionActorsSwpn();
+                }
+                if (cast->actor == "TEAM0") {
+                    cast->actor = GameState.wingman;
+                }
+                actor->team_id = part->team;
+                actor->actor_name = cast->actor;
+                actor->actor_id = part->id;
+                actor->object = part;
+                actor->creation_part = *part;
+                actor->health = part->entity->health;
+                actor->profile = this->LoadProfile(cast->actor);
+                actor->mission = this;
+                if (actor->object->on_is_activated != 255) {
+                    for (auto op: *this->mission->mission_data.prog[actor->object->on_is_activated]) {
+                        actor->on_is_activated.push_back(op);
+                    }
+                }
+                if (actor->object->on_is_destroyed != 255) {
+                    for (auto op: *this->mission->mission_data.prog[actor->object->on_is_destroyed]) {
+                        actor->on_is_destroyed.push_back(op);
+                    }
+                }
+                if (actor->object->on_missions_init != 255) {
+                    for (auto op: *this->mission->mission_data.prog[actor->object->on_missions_init]) {
+                        actor->on_mission_start.push_back(op);
+                    }
+                }
+                if (actor->object->on_mission_update != 255) {
+                    for (auto op: *this->mission->mission_data.prog[actor->object->on_mission_update]) {
+                        actor->on_update.push_back(op);
+                    }
+                }
+                
+                if (actor->profile != nullptr && actor->profile->ai.isAI) {
+                    actor->brain = new SCAIBrain(actor);
+                    if (actor->profile->ai.goal.size() > 0) {
+                        this->createAiPlane(actor);
+                    }
+                    this->actors.push_back(actor);
+                } else if (actor->profile != nullptr && cast->actor == "PLAYER") {
+                    // modèle de vol provisoire (createPlane)
+                    actor->plane = this->createPlane(part);
+                    for (auto &sys: actor->object->entity->sysm) {
+                        for (auto &subsys: sys.second) {
+                            actor->plane->system_health[sys.first][subsys.first] = subsys.second;
+                        }
+                    }
+                    actor->plane->yaw = (360 - part->azymuth) * 10.0f;
+                    actor->plane->simple_simulation = false;
+                    part->weapon_load.shrink_to_fit();
+                    if (part->weapon_load.size() > 0) {
+                        std::string weapon_path_name = Assets.object_root_path + part->weapon_load + ".IFF";
+                        std::transform(weapon_path_name.begin(), weapon_path_name.end(), weapon_path_name.begin(), ::toupper);
+                        TreEntry *weapon_entry = Assets.GetEntryByName(weapon_path_name.c_str());
+                        part->entity->weaps.clear();
+                        part->entity->weaps.shrink_to_fit();
+                        part->entity->parseREAL_OBJT_JETP(weapon_entry->data, weapon_entry->size);
+                        printf("MISSION: emport impose du joueur %s\n", part->weapon_load.c_str());
+                    }
+                    actor->plane->object = part;
+                    actor->plane->InitLoadout();
+                    actor->plane->pilot = actor;
+                    this->actors.push_back(actor);
+                    this->player = actor;
+                    actor->on_nav_map = true;
+                } else {
+                    this->actors.push_back(actor);
+                }
+                cpt_actor++;
+                break;
+            }
+            search_id++;
+        }
+    }
+    for (auto area_actor: this->area->objects) {
+        SCMissionActors *actor = new SCMissionActors();
+        if (area_actor.entity != nullptr && area_actor.entity->entity_type == EntityType::swpn) {
+            actor = new SCMissionActorsSwpn();
+        }
+        MISN_PART *part = new MISN_PART();
+        part->id = cpt_actor++;
+        part->member_name = area_actor.name;
+        part->member_name_destroyed = area_actor.destroyedName;
+        part->entity = area_actor.entity;
+        part->position = area_actor.position;
+        actor->actor_name = area_actor.name;
+        actor->health = area_actor.entity->health;
+        actor->plane = nullptr;
+        actor->pilot = nullptr;
+        actor->actor_id = part->id;
+        actor->object = part;
+        actor->profile = nullptr;
+        actor->is_active = true;
+        actor->is_hidden = false;
+        actor->team_id = 255; // by default set it to enemy
+        if (area_actor.entity == nullptr) {
+            continue;
+        }
+        actor->mission = this;
+        if (actor->object->entity->entity_type == EntityType::rnwy) {
+            for (auto runway: this->area->objectOverlay) {
+                Vector3D pos = actor->object->position;
+                
+                // Vérifier si la position de l'objet est à l'intérieur de la piste
+                if (pos.x >= runway.lx && pos.x <= runway.hx && 
+                    pos.z >= runway.ly && pos.z <= runway.hy) {
+                    
+                    // Calculer les dimensions de la piste
+                    float width = std::abs(runway.lx - runway.hx); 
+                    float length = std::abs(runway.ly - runway.hy);
+                    
+                    // Calculer l'orientation (angle) de la piste
+                    float angle = std::atan2(runway.ly - runway.hy, 
+                                            runway.lx - runway.hx);
+                    
+                    // Recalculer la bounding box
+                    actor->object->entity->bb.min.x = -width / 2.0f;
+                    actor->object->entity->bb.max.x = width / 2.0f;
+                    actor->object->entity->bb.min.y = -5;
+                    actor->object->entity->bb.max.y = 5;
+                    actor->object->entity->bb.min.z = -length / 2.0f;
+                    actor->object->entity->bb.max.z = length / 2.0f;
+                    
+                    // Appliquer l'orientation à l'objet
+                    actor->object->azymuth = angle * 180.0f / M_PI;
+                    
+                    break;
+                }
+            }
+        }
+        this->actors.push_back(actor);
+    }
+    for (auto member: this->mission->mission_data.team) {
+        MISN_PART *part = this->mission->mission_data.parts[member];
+        int id = part->id;
+        for (auto actor: this->actors) {
+            if (actor->actor_id == id) {
+                this->friendlies.push_back(actor);
+            }
+            if (actor->object == part) {
+                this->team.push_back(actor);
+            }
+        }
+    }
+    for (auto enemis : this->actors) {
+        if (std::find(this->friendlies.begin(), this->friendlies.end(), enemis) == this->friendlies.end()) {
+            this->enemies.push_back(enemis);
+        }
+    }
+    this->applyDifficulty();
+    if (this->player->on_is_activated.size() > 0) {
+        SCProg *p = this->createProg(this->player, this->player->on_is_activated, this->player->object->on_is_activated);
+        p->execute();
+    }
+    if (this->player->on_mission_start.size() > 0 && this->player->prog_executed == false) {
+        SCProg *p = this->createProg(this->player, this->player->on_mission_start, this->player->object->on_missions_init);
+        p->execute();
+        this->player->prog_executed = true;
+    }
+    for (auto spot: this->mission->mission_data.spots) {
+        spot->origin = {spot->position.x, spot->position.y, spot->position.z};
+        if (spot->area_id >= 0 && (size_t) spot->area_id < this->mission->mission_data.areas.size()) {
+            AREA *ar = this->mission->mission_data.areas[spot->area_id];
+            spot->position += ar->position;
+        }
+    }
+
+    if (this->player != nullptr && this->player->plane != nullptr) {
+        this->camera_director->init(this->world, this->player);
+    }
+    this->startScenes();
+}

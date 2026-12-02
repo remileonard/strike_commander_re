@@ -1,0 +1,149 @@
+#pragma once
+#include "precomp.h"
+
+struct SCAiPlane {
+    SCPlane *plane{nullptr};
+    SCPilot *pilot{nullptr};
+    MISN_PART *object{nullptr};
+    RSProf *ai{nullptr};
+    std::string name;
+};
+
+struct SCMissionWaypoint {
+    SPOT *spot{nullptr};
+    std::string *message{nullptr};
+    std::string *objective{nullptr};
+};
+
+struct RadioMessages {
+    std::string message;
+    MemSound *sound{nullptr};
+};
+
+
+class SCProg;
+class SCCameraDirector;
+
+class SCMission {
+    
+protected:
+    MessageBus::SubscriptionId subscription_id{-1};
+    std::string mission_name;
+    std::unordered_map<std::string, RSEntity *> *obj_cache{nullptr};
+    
+    RSProf * LoadProfile(std::string name);
+    uint32_t last_time{0};
+    uint32_t last_tick{0};
+    uint32_t tick_counter{0};
+    
+    float ai_refresh_accumulator{0.0f};
+    static constexpr float AI_REFRESH_INTERVAL = 1.0f / 25.0f;
+    float music_accumulator{0.0f};
+    static constexpr float MUSIC_UPDATE_INTERVAL = 16.0f / 25.0f;
+    bool music_combat_happened{false};
+    uint8_t music_enemy_flags{0};
+    int music_resume_tune{-1};
+    bool music_end_played{false};
+    bool music_eject_requested{false};
+    bool music_shot_down_requested{false};
+    bool music_landing_requested{false};
+    virtual void onMusicUpdate();
+    virtual void onActorDestroyed(SCMissionActors *actor);
+    void musicPollEvents();
+    void musicRequest(int tune, const char *reason);
+    virtual uint8_t musicScanEnemies(SCMissionActors *excluded);
+    virtual bool musicFallback();
+    virtual bool musicIsPunctuation(int tune);
+    float playerDamage();
+    bool enemyOnPlayerSix();
+    
+    SCState &GameState = SCState::getInstance();
+    AssetManager &Assets = AssetManager::getInstance();
+    SCRenderer &Renderer = SCRenderer::getInstance();
+    RSMixer &Mixer = RSMixer::getInstance();
+    MessageBus &messageBus = MessageBus::getInstance();
+    void onEvent(const EventMessage &event);
+public:
+    // virtuelle : WOGMission (Wings of Glory) n'a pas la musique de combat de Strike Commander
+    virtual void startMusic();
+    std::vector<SCMissionScene *> scenes;
+    SCMissionScene *global_scene{nullptr};
+    SCMissionScene *current_scene{nullptr};
+    std::vector<SCMissionActors *> actors;
+    std::vector<SCMissionActors *> enemies;
+    std::vector<SCMissionActors *> friendlies;
+    std::vector<SCMissionWaypoint *> waypoints;
+    std::vector<SCExplosion *> explosions;
+    std::unordered_map<uint16_t, int16_t> gameflow_registers;
+    std::unordered_map<uint8_t, std::vector<uint8_t>> progs_traces;
+    bool success{false};
+    bool failure{false};
+    bool mission_ended{false};
+    uint8_t exit_code{ 0 };
+    std::vector<SCMissionActors *> team;
+    std::unordered_map<uint8_t, int16_t> stock_left;
+    bool stock_taken{false};
+    uint8_t current_area_id{0};
+    SCMissionActors *player{nullptr};
+    RSArea *area{nullptr};
+    RSMission *mission{nullptr};
+    RSIntel intel;
+    SCMissionActors *player_tail_seen{nullptr};
+    SCMissionActors *player_tail_threat{nullptr};  
+    bool aa_missile_launched{false};               
+    bool aa_missile_launched_last{false};          
+    float ai_clock_stagger{0.0f};                  
+    void onWeaponSpawned(SCSimulatedObject *weapon);
+    void playOrUpdateEffect(SoundEffectIds id, const void *emitter, Vector3D position, bool loop = false, float gain = 1.0f);
+    bool isEffectPlaying(SoundEffectIds id, const void *emitter);
+    int vocKey(SoundEffectIds id);
+    bool digitalChosen(SoundEffectIds id);
+    // Gain des moteurs ([Sound] engine_volume, 0 à 128) ; avion dont on entend le moteur quand un seul est suivi (le plus proche
+    // de la caméra) : sans placement dans l'espace (SDL_mixer) ou avec [Sound] engine_nearest_only.
+    float engine_gain{1.0f};
+    bool engine_nearest_only{false};
+    SCPlane *engine_plane{nullptr};
+    void updateEnginePlane();
+    void loadEngineSettings();
+    void playEffect(SoundEffectIds id, Vector3D position);
+    void playEffect(SoundEffectIds id);
+    void stopEffect(SoundEffectIds id, const void *emitter);
+    void traceEffect(const char *kind, SoundEffectIds id, float distance, const char *played);
+    bool digital_fx{false};
+    // Vue du cockpit (avant, droite, gauche, arrière), tenue à jour par SCStrike : sons du joueur joués sans distance.
+    bool cockpit_view{false};
+    void onWeaponRemoved(SCSimulatedObject *weapon);
+    RSWorld *world{nullptr};
+    SCCameraDirector *camera_director{nullptr};
+    RSSound &sound = RSSound::getInstance();
+    bool in_combat{false};
+    std::vector<RadioMessages*> radio_messages;
+    bool mission_over{false};
+    bool mission_won{false};
+    SCMission();
+    SCMission(std::string mission_name, std::unordered_map<std::string, RSEntity *> *objCache);
+    virtual ~SCMission();
+    virtual void loadMission();
+    void cleanup();
+    virtual void update();
+    virtual SCProg *createProg(SCMissionActors *actor, std::vector<PROG> prog, uint8_t prog_id);
+    void executeProg(std::vector<PROG> *prog);
+    uint8_t getAreaID(Vector3D position);
+    virtual RSEntity *createEntity();
+    SCMissionScene *findSceneAt(Vector3D position);
+    void startScenes();
+    void placeRelativeToPlayer(SCMissionActors *actor);
+    void respawnActor(SCMissionActors *actor);
+    virtual void createAiPlane(SCMissionActors *actor);
+    virtual void finishScenes();
+    RSEntity * LoadEntity(std::string name);
+    void applyDifficulty();
+    void setExitCode(uint8_t code, const char *reason);
+    void takeTeamWeaponsFromStock(bool take_from_stock);
+    MissionReport buildReport(const std::string &report_name);
+    uint32_t tps{0};
+    float scene_wait_timer{0.0f};
+    int32_t difficulty{0};
+};
+
+
