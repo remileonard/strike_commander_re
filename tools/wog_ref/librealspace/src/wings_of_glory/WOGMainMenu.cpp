@@ -120,6 +120,10 @@ void WOGMainMenu::focus(void) {
         return;
     }
     this->focused = true;
+    if (this->start_gameflow) {
+        this->startGameFlow();
+        return;
+    }
     bool resume = this->has_resume_file;
     bool saves = this->has_save_files;
     this->checkSaveFiles();
@@ -184,15 +188,23 @@ void WOGMainMenu::choose(Choice choice) {
     }
 }
 
-// Choix 0 : sub_66770 (remise à zéro de la partie, WOGState::Reset), puis, si [partie+251] ≠ 1, sub_685E0 (écran qui
-// charge WWISHPS.PAK, WWIPALS.PAK et la police FORMFONT.SHP ; pas encore lu ni porté), puis le déroulement de la
-// campagne (Gameflow_MainLoop_B155) : WOGGameFlow, par SCGameFlow::create.
+// Choix 0 : sub_66770 (remise à zéro de la partie, WOGState::Reset), puis, si [partie+251] ≠ 1, sub_685E0 (formulaire
+// d'engagement, WOGRegister ; ce qui pose [partie+251] n'est pas établi : le formulaire est toujours montré), puis le
+// déroulement de la campagne (Gameflow_MainLoop_B155). Le déroulement est lancé quand le formulaire se ferme et que le
+// menu reprend la main (focus), pour que son premier script ne s'exécute qu'après le formulaire.
 void WOGMainMenu::OnStartNewGame() {
     Mixer.stopMusic();
     this->music_playing = false;
     GameState.Reset();
     WOGState::getInstance().Reset();
-    printf("WOG MENU: New Game ; ecran sub_685E0 pas encore porte\n");
+    SCRegister *enlistment = SCRegister::create();
+    enlistment->init();
+    this->start_gameflow = true;
+    Game->addActivity(enlistment);
+}
+
+void WOGMainMenu::startGameFlow(void) {
+    this->start_gameflow = false;
     SCGameFlow *gameflow = SCGameFlow::create();
     gameflow->init();
     Game->addActivity(gameflow);

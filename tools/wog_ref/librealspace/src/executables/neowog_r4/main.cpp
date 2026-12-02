@@ -24,6 +24,7 @@
 #include "../../wings_of_glory/WOGConvPlayer.h"
 #include "../../wings_of_glory/WOGGameFlow.h"
 #include "../../wings_of_glory/WOGMainMenu.h"
+#include "../../wings_of_glory/WOGRegister.h"
 #include "../../engine/gametimer.h"
 
 // Archives de Wings of Glory, dans l'ordre de recherche. Les lignes « = » de WG.CFG (WINGS_OF.EXE) : WOGDATA1 à
@@ -111,6 +112,7 @@ int main(int argc, char *argv[]) {
     SCRenderer::setInstance(std::make_unique<R4Renderer>());
     SCMainMenu::registerType<WOGMainMenu>();
     SCGameFlow::registerType<WOGGameFlow>();
+    SCRegister::registerType<WOGRegister>();
     SCConvPlayer::registerType<WOGConvPlayer>();
     SCStrike::registerType<R4WOGStrike>();
     RSScreen::setInstance(std::make_unique<R4Screen>());

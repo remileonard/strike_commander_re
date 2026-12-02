@@ -1,5 +1,6 @@
-// Essai du déroulement de Wings of Glory sous Xvfb : les 7 archives montées par WOGAssetManager, New Game comme le menu
-// (WOGState::Reset, SCGameFlow::create → WOGGameFlow), puis le déroulement joué image par image ; à chaque changement
+// Essai du déroulement de Wings of Glory sous Xvfb : les 7 archives montées par WOGAssetManager, le menu principal
+// (WOGMainMenu), un clic sur New Game, le formulaire d'engagement (WOGRegister, nom et prénom tapés), puis le
+// déroulement (WOGGameFlow) joué image par image jusqu'au vol ; à chaque changement
 // d'activité, son type est écrit et l'écran enregistré (PPM, palette de l'écran). Un clic gauche est simulé quand rien
 // ne change pendant un moment : dans une conversation, pour passer au plan suivant ; dans un écran du déroulement, sur
 // la zone dont le libellé est le suivant du chemin de la mission 0 jusqu'au vol (bureau du commandant, salle commune,
@@ -13,6 +14,7 @@
 #include "../wings_of_glory/WOGConvPlayer.h"
 #include "../wings_of_glory/WOGGameFlow.h"
 #include "../wings_of_glory/WOGMainMenu.h"
+#include "../wings_of_glory/WOGRegister.h"
 #include "../wings_of_glory/WOGState.h"
 #include "../wings_of_glory/WOGStrike.h"
 #include <set>
@@ -137,6 +139,30 @@ static void click(int x, int y) {
     SDL_PushEvent(&event);
 }
 
+static void typeText(const char *text) {
+    SDL_Event event;
+    SDL_zero(event);
+    event.type = SDL_TEXTINPUT;
+    strncpy(event.text.text, text, sizeof(event.text.text) - 1);
+    SDL_PushEvent(&event);
+}
+
+static void pressKey(SDL_Keycode key) {
+    SDL_Event event;
+    SDL_zero(event);
+    event.type = SDL_KEYDOWN;
+    event.key.state = SDL_PRESSED;
+    event.key.keysym.sym = key;
+    event.key.keysym.scancode = SDL_GetScancodeFromKey(key);
+    SDL_PushEvent(&event);
+    SDL_zero(event);
+    event.type = SDL_KEYUP;
+    event.key.state = SDL_RELEASED;
+    event.key.keysym.sym = key;
+    event.key.keysym.scancode = SDL_GetScancodeFromKey(key);
+    SDL_PushEvent(&event);
+}
+
 static void release(int x, int y) {
     SDL_Event event;
     SDL_zero(event);
@@ -166,6 +192,7 @@ int main(int argc, char **argv) {
     GameEngine::setInstance(std::make_unique<TestEngine>());
     SCMainMenu::registerType<WOGMainMenu>();
     SCGameFlow::registerType<TestGameFlow>();
+    SCRegister::registerType<WOGRegister>();
     SCConvPlayer::registerType<WOGConvPlayer>();
     SCStrike::registerType<WOGStrike>();
     RSScreen::instance().init(640, 400, false);
@@ -205,13 +232,9 @@ int main(int argc, char **argv) {
     engine->init();
     engine->direct_mouse_control = true;
 
-    // New Game, comme WOGMainMenu::OnStartNewGame
-    SCState::getInstance().Reset();
-    WOGState::getInstance().Reset();
-    SCGameFlow *gameflow = SCGameFlow::create();
-    printf("TEST: SCGameFlow::create rend %s\n", dynamic_cast<WOGGameFlow *>(gameflow) != nullptr ? "un WOGGameFlow" : "autre chose");
-    gameflow->init();
-    engine->addActivity(gameflow);
+    SCMainMenu *menu = SCMainMenu::create();
+    menu->init();
+    engine->addActivity(menu);
 
     IActivity *previous = nullptr;
     size_t previousDepth = 0;
@@ -244,6 +267,30 @@ int main(int argc, char **argv) {
         still++;
         if (still == 8) {
             savePpm("wog_flow_" + std::to_string(shot++));
+        }
+        // menu : clic sur New Game (bouton de 115 × 13 en (103, 98)) ; formulaire : nom, Entrée, prénom, Entrée
+        if (dynamic_cast<WOGMainMenu *>(current) != nullptr && still == 30) {
+            click(103 + 57, 98 + 6);
+        }
+        if (dynamic_cast<WOGMainMenu *>(current) != nullptr && still == 32) {
+            release(103 + 57, 98 + 6);
+        }
+        if (dynamic_cast<WOGRegister *>(current) != nullptr) {
+            if (still == 20) {
+                typeText("Leonard");
+            }
+            if (still == 30) {
+                savePpm("wog_flow_" + std::to_string(shot++) + "_formulaire");
+                pressKey(SDLK_RETURN);
+            }
+            if (still == 40) {
+                typeText("Remi");
+            }
+            if (still == 50) {
+                savePpm("wog_flow_" + std::to_string(shot++) + "_formulaire");
+                pressKey(SDLK_RETURN);
+            }
+            continue;
         }
         TestGameFlow *flow = dynamic_cast<TestGameFlow *>(current);
         if (still % 120 == 60) {

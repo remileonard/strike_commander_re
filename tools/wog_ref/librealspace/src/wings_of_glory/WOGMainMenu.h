@@ -53,6 +53,8 @@ private:
     std::vector<MenuButton> menu_buttons;
     bool has_resume_file{ false };
     bool has_save_files{ false };
+    // New Game : le formulaire d'engagement est fermé, le déroulement reste à lancer
+    bool start_gameflow{ false };
     uint64_t idle_start{ 0 };
     // Animation d'appui en cours : bouton, image, top de la dernière image.
     int animating{ -1 };
@@ -65,5 +67,6 @@ private:
     void addButton(PakArchive &menus, int entry, int y, Choice choice, bool shown);
     int buttonUnderMouse(void);
     void choose(Choice choice);
+    void startGameFlow(void);
     void drawMenu(void);
 };
