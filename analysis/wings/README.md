@@ -369,7 +369,11 @@ En-tête de 24 octets, lu en `[objet+114h]` et vérifié à l'offset 914DCh (`cm
 (0FFFFFFFFh = case vide). Rangés en **arbre binaire dans un tableau** (recherche à l'offset 91B9Eh) : on part de la
 case 1 ; hachage égal → trouvé ; hachage cherché plus petit (comparaison sans signe) → case 2i ; plus grand → case
 2i + 1 ; on s'arrête à la fin de l'index. Si la position trouvée est avant la table des fichiers, elle désigne une
-liste de noms en clair (collisions) : octet longueur, nom, u32 position ; aucune dans les deux archives fournies.
+liste de noms en clair (collisions) : octet longueur, nom, u32 position de l'enregistrement du fichier.
+**Correction (2026-12-02) :** `FLIGHTCD.TRE` en a 5, de 2 noms chacune (missions `MISN-18` à `MISN-21`, `MISN-28` à
+`MISN-31`, `MISN-38` et `MISN-40`), entre la fin de l'index (2064) et la table des fichiers (2424) ; ce sont les
+10 fichiers que `xtre_extract.py` range dans `SANS_HACHAGE/`. Le nombre de noms d'une liste n'est pas écrit ; lecture
+dans libRealSpace : `IMPL_WOG_CHARGEMENT.md` § 4.
 
 **Table des fichiers** : enregistrements de 8 octets (offset 918E6h) :
 

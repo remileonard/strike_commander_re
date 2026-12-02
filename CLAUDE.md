@@ -110,6 +110,12 @@ avec son propre numéro. Jamais de lignes regroupées (« 40 à 47 », « 11, 12
 d'objets dans une cellule : si une scène cite plusieurs objets, un second tableau donne une ligne par
 couple (scène, objet). *(Demande de Rémi du 2026-11-13 sur PACIFIC_MISSION_PRLH-M1.html.)*
 
+**10 bis. (consigne de Rémi du 2026-12-02, prioritaire sur la règle 10) Ne modifier le code existant de libRealSpace
+que pour corriger une erreur ou rendre une fonction virtuelle ; tout le reste va dans de nouvelles classes** (dérivées
+des classes existantes, ou nouveaux fichiers : `XTreArchive` à côté de `TreArchive`, `WOGAssetManager` dérivé
+d'`AssetManager`). Le livrable reste le même : fichiers complets sous leur chemin d'origine, compilés, et document qui
+donne le code entier.
+
 **10. Corriger libRealSpace dans ses propres classes, réflexe n° 1.**
 Une proposition pour libRealSpace se fait **d'abord sous forme de modifications des classes et fonctions
 qui existent déjà** (`RSMission::parseMISN_AREA`, `SCMission::getAreaID`, `SCSmokeSet`…), en gardant
@@ -305,6 +311,8 @@ strike_commander_re/
 │   ├── wings/                       analyse de WINGS_OF.EXE (Wings of Glory, --exe wings) : README.md, noms repris de
 │   │                                  PACIFIC, STRIKE et OPTEST (match_functions.py), annotated_segments/ ;
 │   │                                  WINGS_OF_GLORY.html = version illustrée (archives, déroulement, GLORY.EXE, terrain, missions)
+│   │                                  ; IMPL_WOG_CHARGEMENT.md : à porter, le chargement dans libRealSpace (branche r4nkine) :
+│   │                                  XTreArchive, WOGAssetManager, exécutable neowog_r4 — tools/wog_ref/
 │   ├── topt/                        analyse de TOPTTST1.EXE (Tactical Operations, --exe topt) : README.md,
 │   │                                  known_functions, cinématiques (midgames/, iff/), midgame_engine.json porté
 │   ├── optest/                      analyse d'OPTEST.EXE : mêmes fichiers que ci-dessous
@@ -417,6 +425,8 @@ strike_commander_re/
     │                                  PSAnimationPlayer, PSGameFlow), menus (PSMainMenu, PSRegister, PSInstantAction…), main.cpp ;
     │                                  build.sh (toute la bibliothèque), ps_midgame_test, ps_menu_test (Xvfb, xdotool)
     │                                  — pacific/IMPL_PS_MIDGAMES.md, pacific/IMPL_PS_MENUS.md
+    ├── wog_ref/                     Wings of Glory dans libRealSpace (branche r4nkine) : XTreArchive, WOGAssetManager, neowog_r4,
+    │                                  AssetManager.h (virtuelles) ; build.sh, wog_load_test (7 archives) — wings/IMPL_WOG_CHARGEMENT.md
     ├── ps_menu_render.py            menu principal de Pacific Strike : image de référence (PNG) — pacific/PACIFIC_MENU.md
     ├── ps_midgame_render.py         cinématiques hors vol de Pacific Strike : rendu de référence (GIF / PNG) du départ, de l'arrivée,
     │                                  des funérailles, du pont (aller et retour), de l'introduction et des cartes de MAPDATA.IFF — pacific/PACIFIC_CINEMATIQUES.md
