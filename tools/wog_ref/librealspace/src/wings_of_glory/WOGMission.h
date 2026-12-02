@@ -30,6 +30,6 @@ protected:
     void onMusicUpdate() override;
 
 public:
-    // PLCH → CAMEL ; tout autre nom est rendu tel quel
+    // PLCH → l'avion du joueur (bits 760 à 766 du déroulement, ou CAMEL) ; tout autre nom est rendu tel quel
     static std::string playerPlaneName(const std::string &name);
 };

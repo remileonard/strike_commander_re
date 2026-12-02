@@ -6,6 +6,7 @@
 //
 
 #include "WOGMainMenu.h"
+#include "WOGState.h"
 #include <filesystem>
 
 // Fenêtre du menu en (66, 35) : panneau de l'entrée 7 ; boutons à x = 37 dans la fenêtre, donc 103 à l'écran.
@@ -183,10 +184,18 @@ void WOGMainMenu::choose(Choice choice) {
     }
 }
 
-// Choix 0 : sub_66770 (nouvelle partie), puis sub_685E0 (écran WWISHPS, WWIPALS, police FORMFONT), puis le
-// déroulement. Pas encore porté.
+// Choix 0 : sub_66770 (remise à zéro de la partie, WOGState::Reset), puis, si [partie+251] ≠ 1, sub_685E0 (écran qui
+// charge WWISHPS.PAK, WWIPALS.PAK et la police FORMFONT.SHP ; pas encore lu ni porté), puis le déroulement de la
+// campagne (Gameflow_MainLoop_B155) : WOGGameFlow, par SCGameFlow::create.
 void WOGMainMenu::OnStartNewGame() {
-    printf("WOG MENU: New Game, pas encore porte\n");
+    Mixer.stopMusic();
+    this->music_playing = false;
+    GameState.Reset();
+    WOGState::getInstance().Reset();
+    printf("WOG MENU: New Game ; ecran sub_685E0 pas encore porte\n");
+    SCGameFlow *gameflow = SCGameFlow::create();
+    gameflow->init();
+    Game->addActivity(gameflow);
 }
 
 // Choix 1 : chargement de .\gensave.tmp (sub_BFE1), puis le déroulement. Pas encore porté.

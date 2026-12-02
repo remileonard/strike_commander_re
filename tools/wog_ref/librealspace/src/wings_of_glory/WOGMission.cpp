@@ -7,6 +7,7 @@
 #include "WOGMission.h"
 #include "WOGArea.h"
 #include "WOGMissionParser.h"
+#include "WOGState.h"
 #include "../strike_commander/SCAIBrain.h"
 
 const char *WOGMission::PLAYER_PLANE_MARK = "PLCH";
@@ -23,13 +24,40 @@ WOGMission::WOGMission(std::string missionName, std::unordered_map<std::string, 
     subscription_id = this->messageBus.subscribeEvent(std::bind(&WOGMission::onEvent, this, std::placeholders::_1));
 }
 
-// Mission_ReadPartRecord (14888h) de GLORY.EXE : le nom « plch » désigne l'avion du joueur. Lancée par OP2MISN.IFF,
-// la mission le remplace selon les bits 760 à 766 du déroulement (pup, camel, spadxiii, se5a, fokkdr1, planex) ;
-// lancée sans, toujours camel. Le déroulement n'est pas encore porté : camel.
+// Mission_ReadPartRecord (14888h) de GLORY.EXE : le nom « plch » désigne l'avion du joueur. Mission lancée par
+// OP2MISN.IFF (le déroulement) : le premier des bits 760, 761, 762, 763, 764, 766 qui vaut 1 donne pup, camel,
+// spadxiii, se5a, fokkdr1 ou planex (push 2F8h … push 2FEh / call 29BE0h) ; aucun : le nom reste plch. Mission lancée
+// sans OP2MISN.IFF : toujours camel (149E4h).
 std::string WOGMission::playerPlaneName(const std::string &name) {
-    if (name == PLAYER_PLANE_MARK) {
+    if (name != PLAYER_PLANE_MARK) {
+        return name;
+    }
+    WOGState &state = WOGState::getInstance();
+    if (!state.flight_from_gameflow) {
         return DEFAULT_PLAYER_PLANE;
     }
+    static const uint16_t PLANE_BITS[6] = {
+        760,
+        761,
+        762,
+        763,
+        764,
+        766
+    };
+    static const char *PLANE_NAMES[6] = {
+        "PUP",
+        "CAMEL",
+        "SPADXIII",
+        "SE5A",
+        "FOKKDR1",
+        "PLANEX"
+    };
+    for (int i = 0; i < 6; i++) {
+        if (state.getVariable(PLANE_BITS[i]) != 0) {
+            return PLANE_NAMES[i];
+        }
+    }
+    printf("WOGMission: aucun des bits 760 a 766 pose, l'avion du joueur reste %s\n", name.c_str());
     return name;
 }
 

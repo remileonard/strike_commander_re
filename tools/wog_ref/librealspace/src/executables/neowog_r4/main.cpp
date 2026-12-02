@@ -4,8 +4,9 @@
 //
 //  Wings of Glory on R4nkine: the main of neowog with the screen, the VGA, the loader, the renderer and the timer of
 //  r4game. Les archives du jeu sont montées par WOGAssetManager (archives TRE à noms en clair et archives XTRE à noms
-//  hachés), puis le menu principal s'ouvre (WOGMainMenu) ; strike_commander_re/analysis/wings/IMPL_WOG_CHARGEMENT.md et
-//  IMPL_WOG_MENU.md.
+//  hachés), puis le menu principal s'ouvre (WOGMainMenu) ; New Game mène au déroulement (WOGGameFlow), aux
+//  conversations (WOGConvPlayer) et au vol (R4WOGStrike) ; strike_commander_re/analysis/wings/IMPL_WOG_CHARGEMENT.md,
+//  IMPL_WOG_MENU.md et IMPL_WOG_DEROULEMENT.md.
 //
 
 #include "../../strike_commander/precomp.h"
@@ -14,10 +15,14 @@
 #include "../../r4game/R4Screen.h"
 #include "../../r4game/R4VGA.h"
 #include "../../r4game/R4Timer.h"
+#include "../../r4game/R4WOGStrike.h"
 #ifdef R4GAME_AUDIO
 #include "../../r4game/R4Mixer.h"
 #endif
 #include "../../wings_of_glory/WOGAssetManager.h"
+#include "../../wings_of_glory/WOGConvAssetManager.h"
+#include "../../wings_of_glory/WOGConvPlayer.h"
+#include "../../wings_of_glory/WOGGameFlow.h"
 #include "../../wings_of_glory/WOGMainMenu.h"
 #include "../../engine/gametimer.h"
 
@@ -76,6 +81,9 @@ static void loadWingsOfGlory(Loader *loader) {
     assets.conv_pal_filename = assets.gameflow_root_path + "CONVPALS.PAK";
     assets.convpak_filename = assets.gameflow_root_path + "CONV.PAK";
     assets.txm_filename = assets.texture_root_path + "TXMPACK.PAK";
+    // RSArea::InitFromRam lit un second jeu de textures (ACCPACK.PAK de Strike Commander, absent de Wings of Glory) :
+    // TXMPACK.PAK une seconde fois
+    assets.acc_filename = assets.txm_filename;
     int missing = 0;
     for (const char *check : WOG_CHECKS) {
         TreEntry *entry = assets.GetEntryByName(check);
@@ -91,6 +99,8 @@ static void loadWingsOfGlory(Loader *loader) {
     RSMixer::getInstance().init();
     loader->setProgress(90.0f);
     RSFontManager::getInstance().init();
+    ConvAssetManager::setInstance(std::make_unique<WOGConvAssetManager>());
+    ConvAssetManager::getInstance().init();
     loader->setProgress(100.0f);
 }
 
@@ -100,6 +110,9 @@ int main(int argc, char *argv[]) {
     GameTimer::getInstance().setTimer(std::make_unique<R4Timer>());
     SCRenderer::setInstance(std::make_unique<R4Renderer>());
     SCMainMenu::registerType<WOGMainMenu>();
+    SCGameFlow::registerType<WOGGameFlow>();
+    SCConvPlayer::registerType<WOGConvPlayer>();
+    SCStrike::registerType<R4WOGStrike>();
     RSScreen::setInstance(std::make_unique<R4Screen>());
     RSVGA::setInstance(std::make_unique<R4VGA>());
     Loader::setInstance(std::make_unique<R4Loader>());
