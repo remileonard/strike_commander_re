@@ -61,6 +61,32 @@ std::string WOGMission::playerPlaneName(const std::string &name) {
     return name;
 }
 
+// Le cockpit se déduit du nom de l'avion (les avions de Wings of Glory n'ont pas de chunk CKPT) : un fichier
+// OBJECTS\<nom>CKPT.IFF par avion que le joueur peut piloter.
+std::string WOGMission::cockpitName(const std::string &plane) {
+    static const char *PLANES[5] = {
+        "PUP",
+        "CAMEL",
+        "SE5A",
+        "SPADXIII",
+        "FOKKDR1"
+    };
+    static const char *COCKPITS[5] = {
+        "PUPCKPT",
+        "CAMLCKPT",
+        "SE5ACKPT",
+        "SPADCKPT",
+        "DR1CKPT"
+    };
+    for (int i = 0; i < 5; i++) {
+        if (plane == PLANES[i]) {
+            return COCKPITS[i];
+        }
+    }
+    printf("WOGMission: pas de cockpit pour l'avion %s\n", plane.c_str());
+    return "";
+}
+
 void WOGMission::startMusic() {
     printf("WOGMission: musique du vol pas encore portee\n");
 }
@@ -292,6 +318,8 @@ void WOGMission::loadMission() {
                     actor->plane->pilot = actor;
                     this->actors.push_back(actor);
                     this->player = actor;
+                    // cockpit de l'avion du joueur, que SCCockpit::init charge (OBJECTS\<cockpit_name>.IFF)
+                    part->entity->cockpit_name = cockpitName(part->member_name);
                     actor->on_nav_map = true;
                 } else {
                     this->actors.push_back(actor);

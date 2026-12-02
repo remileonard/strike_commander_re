@@ -32,4 +32,6 @@ protected:
 public:
     // PLCH → l'avion du joueur (bits 760 à 766 du déroulement, ou CAMEL) ; tout autre nom est rendu tel quel
     static std::string playerPlaneName(const std::string &name);
+    // le fichier du cockpit d'un avion du joueur (PUP → PUPCKPT…) ; vide pour un autre avion
+    static std::string cockpitName(const std::string &plane);
 };
