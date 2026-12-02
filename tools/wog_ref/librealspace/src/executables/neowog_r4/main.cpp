@@ -3,9 +3,9 @@
 //  libRealSpace
 //
 //  Wings of Glory on R4nkine: the main of neowog with the screen, the VGA, the loader, the renderer and the timer of
-//  r4game. Pour l'instant, le chargement seul : les archives du jeu sont montées par WOGAssetManager (archives TRE à
-//  noms en clair et archives XTRE à noms hachés) et les fichiers principaux sont vérifiés ; aucun écran du jeu n'est
-//  encore porté (strike_commander_re/analysis/wings/IMPL_WOG_CHARGEMENT.md).
+//  r4game. Les archives du jeu sont montées par WOGAssetManager (archives TRE à noms en clair et archives XTRE à noms
+//  hachés), puis le menu principal s'ouvre (WOGMainMenu) ; strike_commander_re/analysis/wings/IMPL_WOG_CHARGEMENT.md et
+//  IMPL_WOG_MENU.md.
 //
 
 #include "../../strike_commander/precomp.h"
@@ -18,6 +18,7 @@
 #include "../../r4game/R4Mixer.h"
 #endif
 #include "../../wings_of_glory/WOGAssetManager.h"
+#include "../../wings_of_glory/WOGMainMenu.h"
 #include "../../engine/gametimer.h"
 
 // Archives de Wings of Glory, dans l'ordre de recherche. Les lignes « = » de WG.CFG (WINGS_OF.EXE) : WOGDATA1 à
@@ -98,6 +99,7 @@ int main(int argc, char *argv[]) {
     config.load("./assets/config.ini");
     GameTimer::getInstance().setTimer(std::make_unique<R4Timer>());
     SCRenderer::setInstance(std::make_unique<R4Renderer>());
+    SCMainMenu::registerType<WOGMainMenu>();
     RSScreen::setInstance(std::make_unique<R4Screen>());
     RSVGA::setInstance(std::make_unique<R4VGA>());
     Loader::setInstance(std::make_unique<R4Loader>());
@@ -137,7 +139,11 @@ int main(int argc, char *argv[]) {
     GameEngine *game = &GameEngine::instance();
     game->init();
     SCState::getInstance().Reset();
-    // Aucun écran de Wings of Glory n'est encore porté : le chargement terminé, le programme s'arrête.
+    // Menu principal (MainMenu_Run_68D43). Dans le jeu, le logo ORIGIN.PAK et l'introduction (MIDGAM01.PAK) passent
+    // avant : pas encore portés.
+    SCMainMenu *mainMenu = SCMainMenu::create();
+    mainMenu->init();
+    game->addActivity(mainMenu);
     game->run();
 
     return EXIT_SUCCESS;
