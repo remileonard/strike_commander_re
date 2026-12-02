@@ -1,6 +1,8 @@
 // Essai du vol de Wings of Glory sur R4nkine sous Xvfb : initialisation de neowog_r4 (écran, VGA, chargement, rendu et
 // minuteur de r4game ; archives par WOGAssetManager), puis une mission lancée comme par le déroulement (bit 760 : le
-// Pup) avec R4WOGStrike ; la fenêtre est enregistrée (import d'ImageMagick) à quelques images.
+// Pup) avec R4WOGStrike ; la fenêtre est enregistrée (import d'ImageMagick) à quelques images. Avec « haut » en 5e
+// argument, la caméra est posée au-dessus du joueur (250 m d'altitude, 1 200 m vers le sud-ouest) et regarde au-delà de lui, vers le nord-est, pour voir
+// la carte et les objets de l'aérodrome.
 // Usage : xvfb-run -a -s "-screen 0 1024x768x24" wog_r4_flight_test <dossier des 7 archives> <dossier des images>
 //         [mission] [images]
 #include "../strike_commander/precomp.h"
@@ -34,6 +36,31 @@ public:
     }
 };
 
+// R4WOGStrike dont la caméra, une fois placée par le jeu, peut être posée au-dessus du joueur.
+class TestStrike : public R4WOGStrike {
+public:
+    bool overview{ false };
+
+protected:
+    void afterCameraPlaced() override {
+        if (this->overview && this->player_plane != nullptr) {
+            Point3D eye = {
+                this->player_plane->x - 1200.0f,
+                250.0f,
+                this->player_plane->z + 1200.0f
+            };
+            Point3D target = {
+                this->player_plane->x + 1500.0f,
+                0.0f,
+                this->player_plane->z - 1500.0f
+            };
+            this->camera->SetPosition(&eye);
+            this->camera->lookAt(&target);
+        }
+        R4WOGStrike::afterCameraPlaced();
+    }
+};
+
 static std::string outputFolder;
 
 static void saveWindow(const std::string &name) {
@@ -62,12 +89,13 @@ int main(int argc, char **argv) {
     outputFolder = argv[2];
     std::string mission = argc > 3 ? argv[3] : "MISN-1.IFF";
     int frames = argc > 4 ? atoi(argv[4]) : 300;
+    bool overview = argc > 5 && std::string(argv[5]) == "haut";
     if (chdir(argv[1]) != 0) {
         return 1;
     }
     GameTimer::getInstance().setTimer(std::make_unique<R4Timer>());
     SCRenderer::setInstance(std::make_unique<R4Renderer>());
-    SCStrike::registerType<R4WOGStrike>();
+    SCStrike::registerType<TestStrike>();
     RSScreen::setInstance(std::make_unique<R4Screen>());
     RSVGA::setInstance(std::make_unique<R4VGA>());
     Loader::setInstance(std::make_unique<R4Loader>());
@@ -107,12 +135,13 @@ int main(int argc, char **argv) {
     SCStrike *strike = SCStrike::create();
     printf("TEST: SCStrike::create rend %s\n", dynamic_cast<R4WOGStrike *>(strike) != nullptr ? "un R4WOGStrike" : "autre chose");
     strike->init();
+    dynamic_cast<TestStrike *>(strike)->overview = overview;
     strike->setMission(mission.c_str());
     engine->addActivity(strike);
     for (int i = 0; i < frames; i++) {
         engine->step();
         if (i == 10 || i == frames / 2 || i == frames - 1) {
-            saveWindow("wog_r4_" + std::to_string(i));
+            saveWindow("wog_r4_" + std::string(overview ? "haut_" : "") + std::to_string(i));
         }
     }
     printf("TEST: %d images\n", frames);

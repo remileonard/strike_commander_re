@@ -125,7 +125,9 @@ void WOGArea::ParseBlocks(size_t lod, PakEntry *entry, size_t blockDim) {
                 uint8_t texture = NO_TEXTURE;
                 this->gridCell(row, column, ground, texture);
                 vertex->height = 0;
-                vertex->flag = 0;
+                // niveau de lumière du sommet : la grille n'en a pas (classe et texture seules). 255 : r4bridge::terrainModel
+                // prend l'intensité flag / 255 et r4bridge::shade rend alors la couleur de palette exacte de chaque texel
+                vertex->flag = 255;
                 vertex->type = ground & 0x0F;
                 vertex->v.x = (column - GRID_SIDE / 2) * GRID_STEP;
                 vertex->v.y = 0.0f;

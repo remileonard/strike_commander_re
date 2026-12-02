@@ -108,6 +108,12 @@ static void loadWingsOfGlory(Loader *loader) {
 int main(int argc, char *argv[]) {
     Config &config = Config::getInstance();
     config.load("./assets/config.ini");
+    // Options de [R4nkine] qui lisent les données avec le sens de Strike Commander : forêts et bâtiments d'après ses numéros
+    // de texture (bois, villes), terrain éclairé d'après les gammes RANG par type de sol. Les textures de TXMPACK.PAK et les
+    // classes de sol de Wings of Glory n'ont pas ce sens : désactivées (R4Settings::load les lit ensuite).
+    config.setString("R4nkine", "forests", "off");
+    config.setBool("R4nkine", "buildings", false);
+    config.setBool("R4nkine", "sun_terrain", false);
     GameTimer::getInstance().setTimer(std::make_unique<R4Timer>());
     SCRenderer::setInstance(std::make_unique<R4Renderer>());
     SCMainMenu::registerType<WOGMainMenu>();
