@@ -73,7 +73,7 @@ void WOGEntity::parseREAL_OBJT_JETP_DYNM_JDYN(uint8_t *data, size_t size) {
     dyn->ground_attitude_speed_ms = bs.ReadFixedFloatLE();
     dyn->field29 = bs.ReadFixedFloatLE();
     dyn->never_exceed_speed_ms = bs.ReadFixedFloatLE();
-    dyn->guidance_turn_rate_dps = bs.ReadUShort();
+    dyn->ai_speed_ms = bs.ReadUShort();
     delete this->wog_jdyn;
     this->wog_jdyn = dyn;
 

@@ -315,6 +315,8 @@ strike_commander_re/
 │   │                                  XTreArchive, WOGAssetManager, exécutable neowog_r4 — tools/wog_ref/
 │   │                                  ; IMPL_WOG_PHYSIQUE.md : modèle de vol d'EGLORY.EXE (JDYN de 98 octets, THRS en chevaux,
 │   │                                  formules) porté dans WOGEntity et WOGPlane (dérivé de SCJetpPlane)
+│   │                                  ; WOG_IA.md : réglages de l'IA d'EGLORY.EXE (champ 31 de JDYN, INTEL.IFF, profils PROF :
+│   │                                  MVRS, GOAL, ATRB de 10 octets, classe d'habileté)
 │   ├── topt/                        analyse de TOPTTST1.EXE (Tactical Operations, --exe topt) : README.md,
 │   │                                  known_functions, cinématiques (midgames/, iff/), midgame_engine.json porté
 │   ├── optest/                      analyse d'OPTEST.EXE : mêmes fichiers que ci-dessous

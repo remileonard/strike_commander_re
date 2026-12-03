@@ -71,8 +71,9 @@ struct WOGJDYN {
     float field29{ 0.0f };
     // 30 : vitesse à ne jamais dépasser (m/s)
     float never_exceed_speed_ms{ 0.0f };
-    // 31 : vitesse de virage (°/s, + 5) d'une fonction de guidage pas encore lue (77F94 d'EGLORY.EXE)
-    uint16_t guidance_turn_rate_dps{ 0 };
+    // 31 : vitesse de l'IA (m/s) : la manœuvre QuickTurn vise cette vitesse + 5 (× 3 pour un pilote d'habileté > 16),
+    // le vol sur trajet (77F94) avance à cette vitesse + 5, et une manœuvre de reprise (85208) prend la main en dessous
+    uint16_t ai_speed_ms{ 0 };
 };
 
 class WOGEntity : public RSEntity {

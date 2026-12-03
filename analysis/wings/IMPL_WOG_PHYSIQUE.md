@@ -85,11 +85,12 @@ Les champs 1 à 4 sont décalés de 8 bits à la lecture (`shl 8`) ; les autres 
 | 28 | i32 | `ground_attitude_speed_ms` | vitesse sous laquelle l'assiette au sol s'applique (m/s) | ÷ 256 | 16 | 16 | 16 | 16 | 16 |
 | 29 | i32 | `field29` | rangé en mémoire par le chargeur ; rôle non établi | ÷ 256 | 5 | 5 | 5 | 5 | 5 |
 | 30 | i32 | `never_exceed_speed_ms` | vitesse à ne jamais dépasser (m/s) | ÷ 256 | 90 | 110 | 125 | 140 | 100 |
-| 31 | u16 | `guidance_turn_rate_dps` | vitesse de virage (°/s, + 5) d'une fonction de guidage pas encore lue (77F94, pas encore nommée) | tel quel | 28 | 30 | 36 | 37 | 33 |
+| 31 | u16 | `ai_speed_ms` | vitesse de l'IA (m/s) : voir `WOG_IA.md` § 2 | tel quel | 28 | 30 | 36 | 37 | 33 |
 
 `WOGEntity` remplit aussi la structure `JDYN` de Strike Commander, que `SCCockpit` et `SCAIBrain` lisent. Elle prend
 les champs qui ont le même rôle dans les deux jeux (carburant, roulis, décrochage, facteur de charge…). Pour l'IA, elle
-prend les valeurs par défaut de Strike : 500, 100, 231, 11005, 3 et 2. Les champs de l'IA de `GLORY.EXE` ne sont pas lus.
+prend les valeurs par défaut de Strike : 500, 100, 231, 11005, 3 et 2. L'IA de `GLORY.EXE` prend ses réglages
+ailleurs (`INTEL.IFF`, profils des pilotes) et ne lit que le champ 31 de `JDYN` : voir `WOG_IA.md`.
 
 ## 4. Formules
 
@@ -271,8 +272,9 @@ struct WOGJDYN {
     float field29{ 0.0f };
     // 30 : vitesse à ne jamais dépasser (m/s)
     float never_exceed_speed_ms{ 0.0f };
-    // 31 : vitesse de virage (°/s, + 5) d'une fonction de guidage pas encore lue (77F94 d'EGLORY.EXE)
-    uint16_t guidance_turn_rate_dps{ 0 };
+    // 31 : vitesse de l'IA (m/s) : la manœuvre QuickTurn vise cette vitesse + 5 (× 3 pour un pilote d'habileté > 16),
+    // le vol sur trajet (77F94) avance à cette vitesse + 5, et une manœuvre de reprise (85208) prend la main en dessous
+    uint16_t ai_speed_ms{ 0 };
 };
 
 class WOGEntity : public RSEntity {
@@ -370,7 +372,7 @@ void WOGEntity::parseREAL_OBJT_JETP_DYNM_JDYN(uint8_t *data, size_t size) {
     dyn->ground_attitude_speed_ms = bs.ReadFixedFloatLE();
     dyn->field29 = bs.ReadFixedFloatLE();
     dyn->never_exceed_speed_ms = bs.ReadFixedFloatLE();
-    dyn->guidance_turn_rate_dps = bs.ReadUShort();
+    dyn->ai_speed_ms = bs.ReadUShort();
     delete this->wog_jdyn;
     this->wog_jdyn = dyn;
 
