@@ -8,6 +8,8 @@
 #include "WOGArea.h"
 #include "WOGMissionParser.h"
 #include "WOGState.h"
+#include "WOGEntity.h"
+#include "WOGPlane.h"
 #include "../strike_commander/SCAIBrain.h"
 
 const char *WOGMission::PLAYER_PLANE_MARK = "PLCH";
@@ -94,28 +96,32 @@ void WOGMission::startMusic() {
 void WOGMission::onMusicUpdate() {
 }
 
-// Modèle de vol : celui de GLORY.EXE n'est pas lu. Le chunk JDYN de Wings of Glory (98 octets pour CAMEL.IFF) n'a
-// pas la disposition de celui de Strike Commander (73 octets), et THRS (4 octets) est trop court pour la lecture de
-// RSEntity : SCJetpPlane recevrait une poussée nulle et des gains sans rapport avec l'avion. En attendant, les avions
-// volent avec SCSimplePlane et les valeurs provisoires ci-dessous, choisies pour un biplan de la Grande Guerre ; elles
-// ne viennent pas des fichiers du jeu. Masse et surface alaire : celles que RSEntity lit dans l'objet.
-static const float PROVISIONAL_MAX_G = 6.0f;
-static const float PROVISIONAL_MIN_G = -3.0f;
-static const float PROVISIONAL_PITCH_RATE_DPS = 30.0f;
-static const float PROVISIONAL_ROLL_RATE_DPS = 100.0f;
-static const float PROVISIONAL_FUEL_KG = 100.0f;
-static const float PROVISIONAL_THRUST_N = 2500.0f;
-static const int PROVISIONAL_LIFT_SPEED_MS = 25;
+// Objets de Wings of Glory : JDYN de 98 octets et THRS en chevaux (WOGEntity).
+RSEntity *WOGMission::createEntity() {
+    return new WOGEntity();
+}
 
+// Avion d'un objet : modèle de vol d'EGLORY.EXE (WOGPlane). Les valeurs du constructeur de SCPlane sont remplacées
+// par celles du fichier au premier tic (WOGPlane::loadFromWOGEntity) ; masse et carburant servent d'ici là.
 SCPlane *WOGMission::createPlane(MISN_PART *part) {
     RSEntity *entity = part->entity;
     BoudingBox *box = entity->GetBoudingBpx();
     float halfSpan = (box->max.z - box->min.z) / 2.0f;
-    printf("WOGMission: avion %s, masse %d kg, surface alaire %.1f m2, modele de vol provisoire\n", part->member_name.c_str(), entity->weight_in_kg, entity->wing_area);
-    return new SCSimplePlane(PROVISIONAL_MAX_G, PROVISIONAL_MIN_G, 40.0f, 40.0f, PROVISIONAL_PITCH_RATE_DPS, PROVISIONAL_ROLL_RATE_DPS, entity->wing_area, (float)entity->weight_in_kg, PROVISIONAL_FUEL_KG, PROVISIONAL_THRUST_N, halfSpan, 0.83f, PROVISIONAL_LIFT_SPEED_MS, this->area, part->position.x, part->position.y, part->position.z);
+    float maxG = 0.0f;
+    float fuelKg = 0.0f;
+    float rollRate = 0.0f;
+    float pitchRate = 0.0f;
+    WOGEntity *wogEntity = dynamic_cast<WOGEntity *>(entity);
+    if (wogEntity != nullptr && wogEntity->wog_jdyn != nullptr) {
+        maxG = (float)wogEntity->wog_jdyn->max_g;
+        fuelKg = wogEntity->wog_jdyn->fuel_kg;
+        rollRate = wogEntity->wog_jdyn->max_roll_rate_dps;
+        pitchRate = (float)wogEntity->wog_jdyn->max_alpha_command_deg;
+    }
+    return new WOGPlane(maxG, -maxG / 2.0f, 40.0f, 60.0f, pitchRate, rollRate, entity->wing_area, (float)entity->weight_in_kg, fuelKg, 0.0f, halfSpan, 0.83f, 0, this->area, part->position.x, part->position.y, part->position.z);
 }
 
-// Copie de SCMission::createAiPlane, avec le modèle de vol provisoire (createPlane).
+// Copie de SCMission::createAiPlane, avec l'avion de Wings of Glory (createPlane).
 void WOGMission::createAiPlane(SCMissionActors *actor) {
     MISN_PART *part = actor->object;
     actor->pilot = new SCPilot();
@@ -139,7 +145,7 @@ void WOGMission::createAiPlane(SCMissionActors *actor) {
     actor->plane->object = part;
     actor->plane->InitLoadout();
     actor->plane->pilot = actor;
-    
+
     if (abs(this->area->getY(part->position.x, part->position.z) - part->position.y) <= 10) {
         part->position.y = this->area->getY(part->position.x, part->position.z);
     }
@@ -176,7 +182,7 @@ void WOGMission::createAiPlane(SCMissionActors *actor) {
 // (entité vide, comme PSMission) ; la mission d'entraînement de Strike Commander (SCTrainingMenu) n'y est pas.
 void WOGMission::loadMission() {
     this->difficulty = Config::getInstance().getInt("Gameplay", "difficulty", 0);
-    std::string miss_file_name = Assets.mission_root_path + this->mission_name; 
+    std::string miss_file_name = Assets.mission_root_path + this->mission_name;
     std::transform(miss_file_name.begin(), miss_file_name.end(), miss_file_name.begin(), ::toupper);
     TreEntry *mission_tre = Assets.GetEntryByName(miss_file_name.c_str());
     if (mission_tre == nullptr) {
@@ -192,9 +198,8 @@ void WOGMission::loadMission() {
         this->intel.InitFromRAM(intel_tre->data, intel_tre->size);
     }
 
-
-    std::string area_filename = Assets.mission_root_path+this->mission->mission_data.world_filename + ".IFF";
-    std::transform(area_filename.begin(), area_filename.end(), area_filename.begin(), ::toupper);   
+    std::string area_filename = Assets.mission_root_path + this->mission->mission_data.world_filename + ".IFF";
+    std::transform(area_filename.begin(), area_filename.end(), area_filename.begin(), ::toupper);
     this->world = new RSWorld();
     TreEntry *treEntry = NULL;
     treEntry = Assets.GetEntryByName(area_filename.c_str());
@@ -214,16 +219,16 @@ void WOGMission::loadMission() {
     this->area = wogArea;
     this->area->craters_enabled = Config::getInstance().getBool("Game", "craters", true);
 
-    Renderer.InvalidateAABBCache();           // ou InvalidateAABBCache(oldArea);
-    Renderer.PrecomputeAABBs(this->area, 0, 1);  // optionnel: pré-calc LOD 0-1
+    Renderer.InvalidateAABBCache();             // ou InvalidateAABBCache(oldArea);
+    Renderer.PrecomputeAABBs(this->area, 0, 1); // optionnel: pré-calc LOD 0-1
 
-    for (auto &area_entity: this->area->objects) {
+    for (auto &area_entity : this->area->objects) {
         area_entity.entity = LoadEntity(area_entity.name);
     }
     for (auto scene : this->mission->mission_data.scenes) {
         this->scenes.push_back(new SCMissionScene(this, scene));
     }
-    int cpt_actor=0;
+    int cpt_actor = 0;
     for (auto part : mission->mission_data.parts) {
         int search_id = 0;
         // plch : l'avion du joueur (Mission_ReadPartRecord, 149E4h)
@@ -267,26 +272,26 @@ void WOGMission::loadMission() {
                 actor->profile = this->LoadProfile(cast->actor);
                 actor->mission = this;
                 if (actor->object->on_is_activated != 255) {
-                    for (auto op: *this->mission->mission_data.prog[actor->object->on_is_activated]) {
+                    for (auto op : *this->mission->mission_data.prog[actor->object->on_is_activated]) {
                         actor->on_is_activated.push_back(op);
                     }
                 }
                 if (actor->object->on_is_destroyed != 255) {
-                    for (auto op: *this->mission->mission_data.prog[actor->object->on_is_destroyed]) {
+                    for (auto op : *this->mission->mission_data.prog[actor->object->on_is_destroyed]) {
                         actor->on_is_destroyed.push_back(op);
                     }
                 }
                 if (actor->object->on_missions_init != 255) {
-                    for (auto op: *this->mission->mission_data.prog[actor->object->on_missions_init]) {
+                    for (auto op : *this->mission->mission_data.prog[actor->object->on_missions_init]) {
                         actor->on_mission_start.push_back(op);
                     }
                 }
                 if (actor->object->on_mission_update != 255) {
-                    for (auto op: *this->mission->mission_data.prog[actor->object->on_mission_update]) {
+                    for (auto op : *this->mission->mission_data.prog[actor->object->on_mission_update]) {
                         actor->on_update.push_back(op);
                     }
                 }
-                
+
                 if (actor->profile != nullptr && actor->profile->ai.isAI) {
                     actor->brain = new SCAIBrain(actor);
                     if (actor->profile->ai.goal.size() > 0) {
@@ -294,10 +299,10 @@ void WOGMission::loadMission() {
                     }
                     this->actors.push_back(actor);
                 } else if (actor->profile != nullptr && cast->actor == "PLAYER") {
-                    // modèle de vol provisoire (createPlane)
+                    // avion de Wings of Glory (createPlane)
                     actor->plane = this->createPlane(part);
-                    for (auto &sys: actor->object->entity->sysm) {
-                        for (auto &subsys: sys.second) {
+                    for (auto &sys : actor->object->entity->sysm) {
+                        for (auto &subsys : sys.second) {
                             actor->plane->system_health[sys.first][subsys.first] = subsys.second;
                         }
                     }
@@ -330,7 +335,7 @@ void WOGMission::loadMission() {
             search_id++;
         }
     }
-    for (auto area_actor: this->area->objects) {
+    for (auto area_actor : this->area->objects) {
         SCMissionActors *actor = new SCMissionActors();
         if (area_actor.entity != nullptr && area_actor.entity->entity_type == EntityType::swpn) {
             actor = new SCMissionActorsSwpn();
@@ -356,21 +361,21 @@ void WOGMission::loadMission() {
         }
         actor->mission = this;
         if (actor->object->entity->entity_type == EntityType::rnwy) {
-            for (auto runway: this->area->objectOverlay) {
+            for (auto runway : this->area->objectOverlay) {
                 Vector3D pos = actor->object->position;
-                
+
                 // Vérifier si la position de l'objet est à l'intérieur de la piste
-                if (pos.x >= runway.lx && pos.x <= runway.hx && 
+                if (pos.x >= runway.lx && pos.x <= runway.hx &&
                     pos.z >= runway.ly && pos.z <= runway.hy) {
-                    
+
                     // Calculer les dimensions de la piste
-                    float width = std::abs(runway.lx - runway.hx); 
+                    float width = std::abs(runway.lx - runway.hx);
                     float length = std::abs(runway.ly - runway.hy);
-                    
+
                     // Calculer l'orientation (angle) de la piste
-                    float angle = std::atan2(runway.ly - runway.hy, 
-                                            runway.lx - runway.hx);
-                    
+                    float angle = std::atan2(runway.ly - runway.hy,
+                                             runway.lx - runway.hx);
+
                     // Recalculer la bounding box
                     actor->object->entity->bb.min.x = -width / 2.0f;
                     actor->object->entity->bb.max.x = width / 2.0f;
@@ -378,20 +383,20 @@ void WOGMission::loadMission() {
                     actor->object->entity->bb.max.y = 5;
                     actor->object->entity->bb.min.z = -length / 2.0f;
                     actor->object->entity->bb.max.z = length / 2.0f;
-                    
+
                     // Appliquer l'orientation à l'objet
                     actor->object->azymuth = angle * 180.0f / M_PI;
-                    
+
                     break;
                 }
             }
         }
         this->actors.push_back(actor);
     }
-    for (auto member: this->mission->mission_data.team) {
+    for (auto member : this->mission->mission_data.team) {
         MISN_PART *part = this->mission->mission_data.parts[member];
         int id = part->id;
-        for (auto actor: this->actors) {
+        for (auto actor : this->actors) {
             if (actor->actor_id == id) {
                 this->friendlies.push_back(actor);
             }
@@ -415,9 +420,13 @@ void WOGMission::loadMission() {
         p->execute();
         this->player->prog_executed = true;
     }
-    for (auto spot: this->mission->mission_data.spots) {
-        spot->origin = {spot->position.x, spot->position.y, spot->position.z};
-        if (spot->area_id >= 0 && (size_t) spot->area_id < this->mission->mission_data.areas.size()) {
+    for (auto spot : this->mission->mission_data.spots) {
+        spot->origin = {
+            spot->position.x,
+            spot->position.y,
+            spot->position.z
+        };
+        if (spot->area_id >= 0 && (size_t)spot->area_id < this->mission->mission_data.areas.size()) {
             AREA *ar = this->mission->mission_data.areas[spot->area_id];
             spot->position += ar->position;
         }

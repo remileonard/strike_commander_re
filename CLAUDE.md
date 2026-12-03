@@ -313,6 +313,8 @@ strike_commander_re/
 │   │                                  WINGS_OF_GLORY.html = version illustrée (archives, déroulement, GLORY.EXE, terrain, missions)
 │   │                                  ; IMPL_WOG_CHARGEMENT.md : à porter, le chargement dans libRealSpace (branche r4nkine) :
 │   │                                  XTreArchive, WOGAssetManager, exécutable neowog_r4 — tools/wog_ref/
+│   │                                  ; IMPL_WOG_PHYSIQUE.md : modèle de vol d'EGLORY.EXE (JDYN de 98 octets, THRS en chevaux,
+│   │                                  formules) porté dans WOGEntity et WOGPlane (dérivé de SCJetpPlane)
 │   ├── topt/                        analyse de TOPTTST1.EXE (Tactical Operations, --exe topt) : README.md,
 │   │                                  known_functions, cinématiques (midgames/, iff/), midgame_engine.json porté
 │   ├── optest/                      analyse d'OPTEST.EXE : mêmes fichiers que ci-dessous

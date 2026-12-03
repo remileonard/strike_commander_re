@@ -20,7 +20,9 @@ public:
     WOGMission(std::string missionName, std::unordered_map<std::string, RSEntity *> *objCache);
     void loadMission() override;
     void createAiPlane(SCMissionActors *actor) override;
-    // l'avion d'un objet : SCSimplePlane et le modèle de vol provisoire (le modèle de GLORY.EXE n'est pas lu)
+    // objets de Wings of Glory (WOGEntity)
+    RSEntity *createEntity() override;
+    // l'avion d'un objet : WOGPlane, le modèle de vol d'EGLORY.EXE
     SCPlane *createPlane(MISN_PART *part);
     // la musique du vol de GLORY.EXE n'est pas lue : pas de musique (SCMission prend la banque 2 de RSMixer, la
     // musique de combat de Strike Commander, absente des fichiers de Wings of Glory)
