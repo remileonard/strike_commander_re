@@ -30,6 +30,8 @@ public:
     void startMusic() override;
     // profils de pilotes de Wings of Glory (WOGProf : ATRB de 10 octets, classe d'habileté)
     RSProf *LoadProfile(std::string name) override;
+    // chunk TYPE de la mission : chargement des avions (WOGEntity::selectLoadout)
+    uint8_t loadout_type{ 0 };
     // INTEL\INTEL.IFF de Wings of Glory
     WOGIntel wog_intel;
     // tables d'INTEL.IFF d'une mission de Wings of Glory ; nul pour une autre mission

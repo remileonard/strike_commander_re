@@ -319,6 +319,8 @@ strike_commander_re/
 │   │                                  MVRS, GOAL, ATRB de 10 octets, classe d'habileté)
 │   │                                  ; IMPL_WOG_IA.md : IA portée (WOGIntel, WOGProf, WOGBrain, WOGPilot ; vitesses, plancher,
 │   │                                  manches et inclinaison par classe d'habileté)
+│   │                                  ; IMPL_WOG_ARMES.md : armes d'EGLORY.EXE (chunk TYPE → WPNS / WPNG / WPNB, postes sur HPTS,
+│   │                                  tir, plafonds de projectiles, enrayage) porté dans WOGEntity et WOGPlane
 │   ├── topt/                        analyse de TOPTTST1.EXE (Tactical Operations, --exe topt) : README.md,
 │   │                                  known_functions, cinématiques (midgames/, iff/), midgame_engine.json porté
 │   ├── optest/                      analyse d'OPTEST.EXE : mêmes fichiers que ci-dessous

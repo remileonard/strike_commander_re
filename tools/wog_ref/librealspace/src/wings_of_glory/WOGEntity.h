@@ -85,9 +85,21 @@ public:
     // chunk THRS : puissance du moteur (chevaux)
     float horsepower{ 0.0f };
 
+    // chargements de FORM WEAP (WeaponSystem_LoadStations_41DF0 d'EGLORY.EXE) : WPNS (mitrailleuses seules), WPNG
+    // (bombes, attaque au sol), WPNB (fusées Prieur, ballons) ; même format que WPNS de Strike Commander
+    std::vector<WEAPS *> weaps_standard;
+    std::vector<WEAPS *> weaps_ground;
+    std::vector<WEAPS *> weaps_balloon;
+
     ~WOGEntity();
+    // TYPE de la mission : 0 → WPNS, 1 → WPNG (bombes), 2 → WPNB (fusées) ; WPNS si la liste demandée manque. Remplace weaps, lu par
+    // InitLoadout.
+    void selectLoadout(uint8_t missionType);
 
 protected:
+    void parseREAL_OBJT_JETP_WEAP(uint8_t *data, size_t size) override;
+    void parseWPNG(uint8_t *data, size_t size);
+    void parseWPNB(uint8_t *data, size_t size);
     void parseREAL_OBJT_JETP_DYNM_THRS(uint8_t *data, size_t size) override;
     void parseREAL_OBJT_JETP_DYNM_JDYN(uint8_t *data, size_t size) override;
 };

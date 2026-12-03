@@ -118,3 +118,35 @@ void WOGMissionParser::parseMISN_AREA(uint8_t *data, size_t size) {
         offset += length;
     }
 }
+
+namespace {
+// lecteur du chunk TYPE ; une seule mission est lue à la fois
+uint8_t loadout_type_read = 0;
+const uint8_t LOADOUT_TYPE_MAX = 2;
+
+void readTYPE(uint8_t *data, size_t size) {
+    if (data != nullptr && size >= 1) {
+        loadout_type_read = data[0];
+    }
+}
+
+void readMISN(uint8_t *data, size_t size) {
+    IFFSaxLexer lexer;
+    std::unordered_map<std::string, std::function<void(uint8_t * data, size_t size)>> handlers;
+    handlers["TYPE"] = std::bind(&readTYPE, std::placeholders::_1, std::placeholders::_2);
+    lexer.InitFromRAM(data, size, handlers);
+}
+} // namespace
+
+uint8_t WOGMissionParser::readLoadoutType(uint8_t *data, size_t size) {
+    loadout_type_read = 0;
+    IFFSaxLexer lexer;
+    std::unordered_map<std::string, std::function<void(uint8_t * data, size_t size)>> handlers;
+    handlers["MISN"] = std::bind(&readMISN, std::placeholders::_1, std::placeholders::_2);
+    lexer.InitFromRAM(data, size, handlers);
+    // chargeur de mission : cmp al, 2 / jbe → sinon 0
+    if (loadout_type_read > LOADOUT_TYPE_MAX) {
+        return 0;
+    }
+    return loadout_type_read;
+}

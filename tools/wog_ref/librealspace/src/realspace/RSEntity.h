@@ -359,7 +359,7 @@ public:
     BoudingBox *GetBoudingBpx(void);
     EntityType entity_type;
     void parseREAL_OBJT_JETP(uint8_t *data, size_t size);
-    void parseREAL_OBJT_JETP_WEAP(uint8_t *data, size_t size);
+    virtual void parseREAL_OBJT_JETP_WEAP(uint8_t *data, size_t size);
     BoudingBox bb;
 protected:
     void CalcBoundingBox(void);

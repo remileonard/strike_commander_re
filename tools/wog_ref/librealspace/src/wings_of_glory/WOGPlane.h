@@ -32,8 +32,16 @@ public:
     // drapeau 765 du jeu : carburant illimité
     bool option_unlimited_fuel{ false };
 
+    // octet BCC66h : enrayage des mitrailleuses (avion du joueur) ; les munitions illimitées (octet BCC63h) sont
+    // SCPlane::infinite_ammo
+    bool option_gun_jam{ true };
+
     WOGPlane(float LmaxDEF, float LminDEF, float Fmax, float Smax, float ELEVF_CSTE, float ROLLFF_CSTE, float s, float W, float fuel_weight, float Mthrust, float b, float ie_pi_AR, int MIN_LIFT_SPEED, RSArea *area, float x, float y, float z);
     void Simulate() override;
+    // WeaponSystem_LoadStations_41DF0 et la pose des postes (421BC, 41B2C) d'EGLORY.EXE
+    void InitLoadout() override;
+    void Shoot(int weapon_hard_point_id, SCMissionActors *target, SCMission *mission) override;
+    void ShootDirect(int weapon_hard_point_id, SCMissionActors *target, SCMission *mission) override;
 
 protected:
     // Aero_AoAWithIncidence_75E38 : calage fixe ajouté à l'incidence (add 240h)
@@ -78,6 +86,22 @@ protected:
     bool landableGround();
     void burnFuelAndOil(float dt);
     void limitAIStick();
+
+    // mitrailleuses : 0 = canons synchronisés (masque 2048), 1 = Lewis (masque 8192)
+    static const int GUN_KINDS = 2;
+    // WeaponSystem_Tick_43058 : chaleur ([système+90h], [système+94h]), enrayage ([système+98h], [système+99h])
+    float gun_heat[GUN_KINDS];
+    bool gun_jammed[GUN_KINDS];
+    // détente tenue pendant ce tic (sinon les mitrailleuses refroidissent)
+    bool gun_trigger_held{ false };
+
+    int loadStation(size_t hardpoint, RSEntity::WEAPS *weapon);
+    void fireWOG(int weapon_hard_point_id, SCMissionActors *target, SCMission *mission);
+    void launchWOG(int hardpoint, SCMissionActors *target, SCMission *mission);
+    int fullestStation(uint8_t weaponId);
+    int countProjectiles(SCMission *mission, int launchClass, int shooterFilter);
+    void testGunJam(int kind);
+    void coolGuns(float dt);
     float signedTenths(float tenths);
 
     void computeLift() override;

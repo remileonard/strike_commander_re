@@ -15,6 +15,9 @@ const int16_t STRIKE_AI_SPEED_CRUISE = 231;
 const float STRIKE_AI_ENGAGE_RANGE = 11005.0f;
 const uint8_t STRIKE_AI_UNKNOWN_8A = 3;
 const uint8_t STRIKE_AI_DECISION_WEIGHT = 2;
+// TYPE de la mission (octet AEBA0h d'EGLORY.EXE, chunk TYPE lu par le chargeur de mission)
+const uint8_t LOADOUT_GROUND = 1;
+const uint8_t LOADOUT_BALLOON = 2;
 // champ 16 : FixMul(valeur, 280h) à la lecture
 const float INCIDENCE_DRAG_SCALE = 2.5f;
 } // namespace
@@ -98,4 +101,51 @@ void WOGEntity::parseREAL_OBJT_JETP_DYNM_JDYN(uint8_t *data, size_t size) {
     strike->ai_unknown_8a = STRIKE_AI_UNKNOWN_8A;
     strike->ai_decision_weight = STRIKE_AI_DECISION_WEIGHT;
     this->jdyn = strike;
+}
+
+// copie de RSEntity::parseREAL_OBJT_JETP_WEAP, avec WPNG et WPNB
+void WOGEntity::parseREAL_OBJT_JETP_WEAP(uint8_t *data, size_t size) {
+    IFFSaxLexer lexer;
+    std::unordered_map<std::string, std::function<void(uint8_t * data, size_t size)>> handlers;
+    handlers["INFO"] = std::bind(&WOGEntity::parseREAL_OBJT_JETP_WEAP_INFO, this, std::placeholders::_1, std::placeholders::_2);
+    handlers["DCOY"] = std::bind(&WOGEntity::parseREAL_OBJT_JETP_WEAP_DCOY, this, std::placeholders::_1, std::placeholders::_2);
+    handlers["WPNS"] = std::bind(&WOGEntity::parseREAL_OBJT_JETP_WEAP_WPNS, this, std::placeholders::_1, std::placeholders::_2);
+    handlers["WPNG"] = std::bind(&WOGEntity::parseWPNG, this, std::placeholders::_1, std::placeholders::_2);
+    handlers["WPNB"] = std::bind(&WOGEntity::parseWPNB, this, std::placeholders::_1, std::placeholders::_2);
+    handlers["HPTS"] = std::bind(&WOGEntity::parseREAL_OBJT_JETP_WEAP_HPTS, this, std::placeholders::_1, std::placeholders::_2);
+    handlers["DAMG"] = std::bind(&WOGEntity::parseREAL_OBJT_JETP_WEAP_DAMG, this, std::placeholders::_1, std::placeholders::_2);
+    lexer.InitFromRAM(data, size, handlers);
+    this->weaps_standard = this->weaps;
+}
+
+// WPNG (bombes) : même lecture que WPNS (RSEntity::parseREAL_OBJT_JETP_WEAP_WPNS), rangée à part
+void WOGEntity::parseWPNG(uint8_t *data, size_t size) {
+    std::vector<WEAPS *> saved = this->weaps;
+    this->weaps.clear();
+    this->parseREAL_OBJT_JETP_WEAP_WPNS(data, size);
+    this->weaps_ground = this->weaps;
+    this->weaps = saved;
+}
+
+// WPNB (fusées) : même lecture que WPNS, rangée à part
+void WOGEntity::parseWPNB(uint8_t *data, size_t size) {
+    std::vector<WEAPS *> saved = this->weaps;
+    this->weaps.clear();
+    this->parseREAL_OBJT_JETP_WEAP_WPNS(data, size);
+    this->weaps_balloon = this->weaps;
+    this->weaps = saved;
+}
+
+void WOGEntity::selectLoadout(uint8_t missionType) {
+    if (missionType == LOADOUT_GROUND && !this->weaps_ground.empty()) {
+        this->weaps = this->weaps_ground;
+        return;
+    }
+    if (missionType == LOADOUT_BALLOON && !this->weaps_balloon.empty()) {
+        this->weaps = this->weaps_balloon;
+        return;
+    }
+    if (!this->weaps_standard.empty()) {
+        this->weaps = this->weaps_standard;
+    }
 }

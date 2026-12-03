@@ -67,6 +67,40 @@ const float SPIN_COUPLING_SCALE = 256.0f;
 const float STALL_DIHEDRAL_SCALE = 65536.0f;
 // Aero_PitchCommand_7672C : effet gyroscopique = 2 × champ 24 × cos²(inclinaison) × cos(assiette) (lea [ecx+eax*2])
 const float GYROSCOPIC_FACTOR = 2.0f;
+// armes de Wings of Glory : numéro d'arme du chunk WDAT (masque du code = 1 << (numéro − 1))
+const uint8_t WEAPON_SYNCHRONIZED_GUN = 12;
+const uint8_t WEAPON_LEWIS_GUN = 14;
+const uint8_t WEAPON_ROCKET = 13;
+const uint8_t WEAPON_BOMB = 6;
+// classe de lancement du chunk WDAT ([arme+74h] dans WeaponSystem_LaunchFromStation_429C0)
+const uint8_t LAUNCH_ROCKET = 8;
+const uint8_t LAUNCH_BOMB = 9;
+const uint8_t LAUNCH_GUN = 13;
+// type du point d'emport (octet 1 de HPTS) et capacité (fonction 41B2C : mov esi, 6 / mov esi, 1)
+const int HARDPOINT_GUN = 0;
+const int HARDPOINT_BOMB = 2;
+const int HARDPOINT_ROCKET = 4;
+const int BOMB_CAPACITY = 1;
+const int ROCKET_CAPACITY = 6;
+// plafonds de projectiles en vol (cmp [BCDF0h], 0BEh / 0AAh) et tirages (rand ÷ 500, rand ÷ 1000)
+const int MAX_PROJECTILES_GUN = 190;
+const int MAX_PROJECTILES_ROCKET = 170;
+const int AI_GUN_RANDOM_DIVISOR = 500;
+const int ROCKET_RANDOM_DIVISOR = 1000;
+const int RANDOM_RANGE = 32768;
+// enrayage (WeaponSystem_Tick_43058, constructeur 41C58) : chaleur de 1 à 95, + 84/256 par coup, − 12/256 par tic
+// sans tir ; enrayage si un nombre au hasard de 0 à 99 est inférieur à la chaleur
+const float GUN_HEAT_MIN = 1.0f;
+const float GUN_HEAT_MAX = 95.0f;
+const float GUN_HEAT_PER_SHOT = 84.0f / 256.0f;
+const float GUN_COOL_PER_TICK = 12.0f / 256.0f;
+const int JAM_PERCENT = 100;
+// vitesse de la balle sans TRCR (valeur de SCPlane::launchDirect pour le canon de Strike Commander)
+const float DEFAULT_BULLET_SPEED = 1000.0f;
+// filtre de countProjectiles
+const int SHOOTER_ANY = 0;
+const int SHOOTER_PLAYER = 1;
+const int SHOOTER_OTHERS = 2;
 // pleine butée des manches de l'IA ([commandes+3Ch], [commandes+40h])
 const float AI_STICK_FULL_SCALE = 16.0f;
 // PhysicsTicks_789EC, au sol : lacet = palonnier × vitesse / 4 (sar 2) ; assiette ramenée vers le champ 27 d'au plus
@@ -102,6 +136,10 @@ const size_t STRUCTURE_COMPONENT_COUNT = 6;
 
 WOGPlane::WOGPlane(float LmaxDEF, float LminDEF, float Fmax, float Smax, float ELEVF_CSTE, float ROLLFF_CSTE, float s, float W, float fuel_weight, float Mthrust, float b, float ie_pi_AR, int MIN_LIFT_SPEED, RSArea *area, float x, float y, float z)
     : SCJetpPlane(LmaxDEF, LminDEF, Fmax, Smax, ELEVF_CSTE, ROLLFF_CSTE, s, W, fuel_weight, Mthrust, b, ie_pi_AR, MIN_LIFT_SPEED, area, x, y, z) {
+    for (int i = 0; i < GUN_KINDS; i++) {
+        this->gun_heat[i] = GUN_HEAT_MIN;
+        this->gun_jammed[i] = false;
+    }
 }
 
 // Valeurs de DYNM, ATMO, STBL (lues par RSEntity) et de JDYN, THRS (lues par WOGEntity).
@@ -785,5 +823,292 @@ void WOGPlane::Simulate() {
             dt = 1.0f / ORIGINAL_FPS;
         }
         this->burnFuelAndOil(dt);
+        this->coolGuns(dt);
+    }
+}
+
+// Chargement : l'entrée i de la liste (WPNS, WPNG ou WPNB, choisie par WOGMission) va sur le point d'emport i
+// (fonction 42314 : un poste par point d'emport, dans l'ordre).
+void WOGPlane::InitLoadout() {
+    std::vector<HPTS *> &hardpoints = this->object->entity->hpts;
+    std::vector<RSEntity::WEAPS *> &weapons = this->object->entity->weaps;
+    this->weaps_load.resize(hardpoints.size());
+    for (size_t i = 0; i < this->weaps_load.size(); i++) {
+        this->weaps_load[i] = nullptr;
+    }
+    size_t count = (std::min)(weapons.size(), hardpoints.size());
+    for (size_t i = 0; i < count; i++) {
+        this->loadStation(i, weapons[i]);
+    }
+    for (size_t i = 0; i < this->weaps_load.size(); i++) {
+        if (this->weaps_load[i] != nullptr) {
+            printf("WOGPlane: %s point %zu (type %d) : %d %s\n", this->object->member_name.c_str(), i, this->weaps_load[i]->hpts_type, this->weaps_load[i]->nb_weap, this->weaps_load[i]->name.c_str());
+        }
+    }
+}
+
+// fonction 41B2C : capacité selon le type du point d'emport ; une arme que le point n'accepte pas n'est pas chargée
+int WOGPlane::loadStation(size_t hardpoint, RSEntity::WEAPS *weapon) {
+    if (weapon == nullptr || weapon->objct == nullptr || weapon->objct->wdat == nullptr || weapon->nb_weap <= 0) {
+        return 0;
+    }
+    uint8_t weaponId = weapon->objct->wdat->weapon_id;
+    int type = this->object->entity->hpts[hardpoint]->id;
+    int capacity = 0;
+    if (type == HARDPOINT_GUN && (weaponId == WEAPON_SYNCHRONIZED_GUN || weaponId == WEAPON_LEWIS_GUN)) {
+        capacity = weapon->nb_weap;
+    } else if (type == HARDPOINT_BOMB && weaponId == WEAPON_BOMB) {
+        capacity = BOMB_CAPACITY;
+    } else if (type == HARDPOINT_ROCKET && weaponId == WEAPON_ROCKET) {
+        capacity = ROCKET_CAPACITY;
+    }
+    int loaded = (std::min)(weapon->nb_weap, capacity);
+    if (loaded <= 0) {
+        return 0;
+    }
+    SCWeaponLoadoutHardPoint *station = new SCWeaponLoadoutHardPoint();
+    station->objct = weapon->objct;
+    station->nb_weap = loaded;
+    station->hpts_type = type;
+    station->name = weapon->name;
+    station->position = Vector3D((float)this->object->entity->hpts[hardpoint]->x, (float)this->object->entity->hpts[hardpoint]->y, (float)this->object->entity->hpts[hardpoint]->z);
+    station->hud_pos.x = 0;
+    station->hud_pos.y = 0;
+    this->weaps_load[hardpoint] = station;
+    return loaded;
+}
+
+void WOGPlane::Shoot(int weapon_hard_point_id, SCMissionActors *target, SCMission *mission) {
+    this->fireWOG(weapon_hard_point_id, target, mission);
+}
+
+void WOGPlane::ShootDirect(int weapon_hard_point_id, SCMissionActors *target, SCMission *mission) {
+    this->fireWOG(weapon_hard_point_id, target, mission);
+}
+
+// poste le plus chargé portant cette arme ; −1 sinon
+int WOGPlane::fullestStation(uint8_t weaponId) {
+    int fullest = -1;
+    int count = 0;
+    for (int i = 0; i < (int)this->weaps_load.size(); i++) {
+        SCWeaponLoadoutHardPoint *station = this->weaps_load[i];
+        if (station != nullptr && station->objct->wdat->weapon_id == weaponId && station->nb_weap > count) {
+            fullest = i;
+            count = station->nb_weap;
+        }
+    }
+    return fullest;
+}
+
+// projectiles en vol dans la mission (classe de lancement, −1 : toutes), tirés par le joueur, par les autres, ou tous
+int WOGPlane::countProjectiles(SCMission *mission, int launchClass, int shooterFilter) {
+    int count = 0;
+    if (mission == nullptr) {
+        return 0;
+    }
+    for (auto actor : mission->actors) {
+        if (actor == nullptr || actor->plane == nullptr) {
+            continue;
+        }
+        bool player = actor->actor_name == "PLAYER";
+        if (shooterFilter == SHOOTER_PLAYER && !player) {
+            continue;
+        }
+        if (shooterFilter == SHOOTER_OTHERS && player) {
+            continue;
+        }
+        for (auto projectile : actor->plane->weaps_object) {
+            if (projectile == nullptr || !projectile->alive) {
+                continue;
+            }
+            if (launchClass >= 0 && (projectile->obj == nullptr || projectile->obj->wdat == nullptr || projectile->obj->wdat->launch_class != launchClass)) {
+                continue;
+            }
+            count++;
+        }
+    }
+    return count;
+}
+
+// WeaponSystem_LaunchFromStation_429C0 : mitrailleuses (classe 13), fusées (8), bombes (9 : branche 4145C)
+void WOGPlane::fireWOG(int weapon_hard_point_id, SCMissionActors *target, SCMission *mission) {
+    if (weapon_hard_point_id < 0 || (size_t)weapon_hard_point_id >= this->weaps_load.size()) {
+        return;
+    }
+    SCWeaponLoadoutHardPoint *selected = this->weaps_load[weapon_hard_point_id];
+    if (selected == nullptr || selected->objct == nullptr || selected->objct->wdat == nullptr) {
+        return;
+    }
+    RSEntity *launcher = selected->objct;
+    uint8_t weaponId = launcher->wdat->weapon_id;
+    uint8_t launchClass = launcher->wdat->launch_class;
+    int slot = this->weaponTimerSlot(launcher);
+    bool player = this->isPlayer();
+    if (launchClass == LAUNCH_GUN) {
+        int kind = weaponId == WEAPON_LEWIS_GUN ? 1 : 0;
+        this->gun_firing = true;
+        // détente tenue sur une mitrailleuse enrayée : elle refroidit (WeaponSystem_Tick_43058)
+        if (this->gun_jammed[kind]) {
+            return;
+        }
+        this->gun_trigger_held = true;
+        if (slot < 0 || this->weapon_timers[slot] > 0.0f) {
+            return;
+        }
+        if (countProjectiles(mission, -1, SHOOTER_ANY) >= MAX_PROJECTILES_GUN) {
+            return;
+        }
+        // IA : balles en vol des autres avions < nombre au hasard ÷ 500 (le joueur passe toujours)
+        if (!player && countProjectiles(mission, LAUNCH_GUN, SHOOTER_OTHERS) >= (std::rand() % RANDOM_RANGE) / AI_GUN_RANDOM_DIVISOR) {
+            return;
+        }
+        bool fired = false;
+        for (int i = 0; i < (int)this->weaps_load.size(); i++) {
+            SCWeaponLoadoutHardPoint *station = this->weaps_load[i];
+            if (station == nullptr || station->objct->wdat->weapon_id != weaponId || station->hpts_type != HARDPOINT_GUN || station->nb_weap <= 0) {
+                continue;
+            }
+            this->launchWOG(i, target, mission);
+            fired = true;
+        }
+        if (!fired) {
+            return;
+        }
+        if (player && this->option_gun_jam) {
+            this->testGunJam(kind);
+        }
+    } else if (launchClass == LAUNCH_ROCKET) {
+        if (slot < 0 || this->weapon_timers[slot] > 0.0f) {
+            return;
+        }
+        if (countProjectiles(mission, -1, SHOOTER_ANY) >= MAX_PROJECTILES_ROCKET) {
+            return;
+        }
+        // fusées en vol du même camp (joueur : AEB00h, autres : AEAFCh) < nombre au hasard ÷ 1000
+        int shooters = player ? SHOOTER_PLAYER : SHOOTER_OTHERS;
+        if (countProjectiles(mission, LAUNCH_ROCKET, shooters) >= (std::rand() % RANDOM_RANGE) / ROCKET_RANDOM_DIVISOR) {
+            return;
+        }
+        int fullest = this->fullestStation(weaponId);
+        if (fullest < 0) {
+            return;
+        }
+        this->launchWOG(fullest, nullptr, mission);
+    } else if (launchClass == LAUNCH_BOMB) {
+        if (slot < 0 || this->weapon_timers[slot] > 0.0f) {
+            return;
+        }
+        int fullest = this->fullestStation(weaponId);
+        if (fullest < 0) {
+            return;
+        }
+        this->launchWOG(fullest, target, mission);
+    } else {
+        return;
+    }
+    this->weapon_timers[slot] += (std::max)(launcher->wdat->fire_interval, ORIGINAL_FRAME_SECONDS);
+}
+
+// Un projectile depuis le point d'emport : position du point tournée par l'orientation de l'avion (comme
+// PSPlane::launchFromHardpoint) ; balle : vitesse de l'avion + nez × vitesse initiale du TRCR ; bombe et fusée : comme
+// la MK-82 et le panier LAU-3 de SCPlane::launchDirect.
+void WOGPlane::launchWOG(int hardpoint, SCMissionActors *target, SCMission *mission) {
+    SCWeaponLoadoutHardPoint *station = this->weaps_load[hardpoint];
+    RSEntity *weaponObject = station->objct;
+    SCSimulatedObject *projectile = nullptr;
+    Vector3D velocity;
+    uint8_t launchClass = weaponObject->wdat->launch_class;
+    if (launchClass == LAUNCH_GUN) {
+        projectile = new GunSimulatedObject();
+        float speed = DEFAULT_BULLET_SPEED;
+        if (weaponObject->tracer_info != nullptr && weaponObject->tracer_info->muzzle_speed > 0.0f) {
+            speed = weaponObject->tracer_info->muzzle_speed;
+        }
+        velocity = this->getWeaponIntialVector(speed);
+        if (mission != nullptr) {
+            mission->playOrUpdateEffect(SoundEffectIds::GUN_FIRE, this, this->position);
+        }
+    } else if (launchClass == LAUNCH_BOMB) {
+        projectile = new GunSimulatedObject();
+        velocity = this->getWeaponIntialVector(1.0f);
+        if (mission != nullptr) {
+            mission->playEffect(SoundEffectIds::MK82_DROP, this->position);
+        }
+    } else {
+        projectile = new SCSimulatedObject();
+        velocity = this->getWeaponIntialVector(1.0f);
+        float ticks = this->tps > 0 ? (float)this->tps : ORIGINAL_FPS;
+        velocity.Scale(1.0f / ticks);
+        projectile->guidance = false;
+        projectile->no_gravity = false;
+        if (mission != nullptr) {
+            mission->playEffect(SoundEffectIds::POD_SHOOT, this->position);
+        }
+    }
+    projectile->mission = mission;
+    projectile->shooter = this->pilot;
+    projectile->target = target;
+    if (!this->infinite_ammo) {
+        station->nb_weap--;
+    }
+    projectile->obj = weaponObject;
+    Vector3D local(station->position.z / 256.0f, station->position.y / 256.0f, station->position.x / 256.0f);
+    Matrix orientation;
+    orientation.Identity();
+    orientation.rotateM(tenthOfDegreeToRad(this->yaw + 900.0f), 0, 1, 0);
+    orientation.rotateM(tenthOfDegreeToRad(this->pitch), 0, 0, 1);
+    orientation.rotateM(tenthOfDegreeToRad(-this->roll), 1, 0, 0);
+    projectile->x = this->x + local.x * orientation.v[0][0] + local.y * orientation.v[1][0] + local.z * orientation.v[2][0];
+    projectile->y = this->y + local.x * orientation.v[0][1] + local.y * orientation.v[1][1] + local.z * orientation.v[2][1];
+    projectile->z = this->z + local.x * orientation.v[0][2] + local.y * orientation.v[1][2] + local.z * orientation.v[2][2];
+    projectile->azimuthf = this->yaw;
+    projectile->elevationf = this->pitch;
+    projectile->vx = velocity.x;
+    projectile->vy = velocity.y;
+    projectile->vz = velocity.z;
+    projectile->weight = weaponObject->weight_in_kg;
+    this->weaps_object.push_back(projectile);
+    if (mission != nullptr) {
+        mission->onWeaponSpawned(projectile);
+    }
+}
+
+// WeaponSystem_Tick_43058 : tirage, puis chaleur + 84/256 (au plus 95)
+void WOGPlane::testGunJam(int kind) {
+    if (std::rand() % JAM_PERCENT < (int)this->gun_heat[kind]) {
+        this->gun_jammed[kind] = true;
+        if (kind == 1) {
+            printf("WOGPlane: LEWIS GUN JAMMED\n");
+        } else {
+            printf("WOGPlane: GUNS JAMMED\n");
+        }
+    }
+    this->gun_heat[kind] += GUN_HEAT_PER_SHOT;
+    if (this->gun_heat[kind] > GUN_HEAT_MAX) {
+        this->gun_heat[kind] = GUN_HEAT_MAX;
+    }
+}
+
+// sans détente : les deux chaleurs baissent de 12/256 par tic du jeu (ramené à dt à 25 tics par seconde, la fréquence
+// de SCJetpPlane) ; revenue à 1, la mitrailleuse se débloque
+void WOGPlane::coolGuns(float dt) {
+    if (this->gun_trigger_held) {
+        this->gun_trigger_held = false;
+        return;
+    }
+    for (int kind = 0; kind < GUN_KINDS; kind++) {
+        this->gun_heat[kind] -= GUN_COOL_PER_TICK * dt * ORIGINAL_FPS;
+        if (this->gun_heat[kind] > GUN_HEAT_MIN) {
+            continue;
+        }
+        this->gun_heat[kind] = GUN_HEAT_MIN;
+        if (this->gun_jammed[kind]) {
+            this->gun_jammed[kind] = false;
+            if (kind == 1) {
+                printf("WOGPlane: LEWIS GUN JAM CLEARED\n");
+            } else {
+                printf("WOGPlane: GUN JAM CLEARED\n");
+            }
+        }
     }
 }

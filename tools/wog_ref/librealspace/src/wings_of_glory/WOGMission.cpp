@@ -118,6 +118,10 @@ SCPlane *WOGMission::createPlane(MISN_PART *part) {
     float rollRate = 0.0f;
     float pitchRate = 0.0f;
     WOGEntity *wogEntity = dynamic_cast<WOGEntity *>(entity);
+    // chargement de la mission (WPNS, WPNG ou WPNB), lu par WOGPlane::InitLoadout
+    if (wogEntity != nullptr) {
+        wogEntity->selectLoadout(this->loadout_type);
+    }
     if (wogEntity != nullptr && wogEntity->wog_jdyn != nullptr) {
         maxG = (float)wogEntity->wog_jdyn->max_g;
         fuelKg = wogEntity->wog_jdyn->fuel_kg;
@@ -239,6 +243,7 @@ void WOGMission::loadMission() {
     // zones de forme P en plus (WOGMissionParser)
     this->mission = new WOGMissionParser();
     this->mission->InitFromRAM(mission_tre->data, mission_tre->size);
+    this->loadout_type = WOGMissionParser::readLoadoutType(mission_tre->data, mission_tre->size);
 
     // INTEL.IFF de Wings of Glory (WOGIntel) : les distances et la formation vont dans le RSIntel de SCAIBrain
     TreEntry *intel_tre = Assets.GetEntryByName(Assets.intel_root_path + "INTEL.IFF");

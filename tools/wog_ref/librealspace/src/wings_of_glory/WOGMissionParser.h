@@ -16,8 +16,14 @@ struct WOGPolygonArea : public AREA {
 };
 
 // Même lecture que RSMission (PART de 62 octets, SCNE, CAST, PROG, LOAD…), sauf les zones : forme P en plus de S, C
-// et B. Les chunks HOME et TYPE, nouveaux, ne sont pas lus (rôle non établi au-delà du rangement en mémoire).
+// et B. Le chunk HOME, nouveau, n'est pas lu (rôle non établi). Le chunk TYPE (un octet) choisit le chargement des
+// avions : readLoadoutType.
 class WOGMissionParser : public RSMission {
+public:
+    // octet du chunk TYPE de FORM MISN (chargeur de mission d'EGLORY.EXE, mov byte ptr [0AEBA0h], al) ; 0 sans chunk ou
+    // au-delà de 2
+    static uint8_t readLoadoutType(uint8_t *data, size_t size);
+
 protected:
     void parseMISN_AREA(uint8_t *data, size_t size) override;
 };
