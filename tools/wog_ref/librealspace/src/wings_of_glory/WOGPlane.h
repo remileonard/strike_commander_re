@@ -77,6 +77,7 @@ protected:
     bool groundContactAllowed();
     bool landableGround();
     void burnFuelAndOil(float dt);
+    void limitAIStick();
     float signedTenths(float tenths);
 
     void computeLift() override;

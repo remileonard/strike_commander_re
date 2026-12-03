@@ -6,6 +6,7 @@
 //
 #pragma once
 #include "../strike_commander/precomp.h"
+#include "WOGIntel.h"
 
 // SCMission avec le fichier de mission (WOGMissionParser), le terrain (WOGArea) et l'avion du joueur de Wings of
 // Glory. SCMission est une base virtuelle, comme pour PSMission : R4WOGMission la partage avec R4Mission.
@@ -27,8 +28,18 @@ public:
     // la musique du vol de GLORY.EXE n'est pas lue : pas de musique (SCMission prend la banque 2 de RSMixer, la
     // musique de combat de Strike Commander, absente des fichiers de Wings of Glory)
     void startMusic() override;
+    // profils de pilotes de Wings of Glory (WOGProf : ATRB de 10 octets, classe d'habileté)
+    RSProf *LoadProfile(std::string name) override;
+    // INTEL\INTEL.IFF de Wings of Glory
+    WOGIntel wog_intel;
+    // tables d'INTEL.IFF d'une mission de Wings of Glory ; nul pour une autre mission
+    static WOGIntel *intelOf(SCMission *mission);
 
 protected:
+    // vitesses de l'IA de chaque avion, dans la structure JDYN lue par SCAIBrain et SCPilot : poursuite (INTEL.IFF,
+    // selon la classe d'habileté), minimale = champ 31 de JDYN, croisière = champ 31 + 5 (QuickTurn, vol sur trajet)
+    void applyIntel();
+
     void onMusicUpdate() override;
 
 public:

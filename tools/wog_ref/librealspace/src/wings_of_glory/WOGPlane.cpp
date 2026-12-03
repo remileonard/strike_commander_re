@@ -8,6 +8,9 @@
 //
 #include "WOGPlane.h"
 #include "WOGArea.h"
+#include "WOGIntel.h"
+#include "WOGMission.h"
+#include "WOGProf.h"
 #include "../engine/gametimer.h"
 #include <algorithm>
 #include <cmath>
@@ -64,6 +67,8 @@ const float SPIN_COUPLING_SCALE = 256.0f;
 const float STALL_DIHEDRAL_SCALE = 65536.0f;
 // Aero_PitchCommand_7672C : effet gyroscopique = 2 × champ 24 × cos²(inclinaison) × cos(assiette) (lea [ecx+eax*2])
 const float GYROSCOPIC_FACTOR = 2.0f;
+// pleine butée des manches de l'IA ([commandes+3Ch], [commandes+40h])
+const float AI_STICK_FULL_SCALE = 16.0f;
 // PhysicsTicks_789EC, au sol : lacet = palonnier × vitesse / 4 (sar 2) ; assiette ramenée vers le champ 27 d'au plus
 // 1° par tic (100h)
 const float GROUND_YAW_DIVISOR = 4.0f;
@@ -464,6 +469,7 @@ void WOGPlane::processInput() {
         this->elevator = (std::clamp)(-this->stick_norm_y, -1.0f, 1.0f);
         this->rollers = (std::clamp)(-this->stick_norm_x, -1.0f, 1.0f);
     }
+    this->limitAIStick();
     float pedal = (std::clamp)(this->rudder / 10.0f, -1.0f, 1.0f);
     float V = sqrtf(this->vx * this->vx + this->vy * this->vy + this->vz * this->vz);
     bool player = this->isPlayer();
@@ -568,6 +574,23 @@ void WOGPlane::processInput() {
 
     this->elevation_speedf = this->pitch_speed;
     this->azimuth_speedf = this->yaw_speed;
+}
+
+// commandes de l'IA (7DA54, 7DB44 d'EGLORY.EXE) : manche en profondeur et manche latéral bornés au débattement de la
+// classe d'habileté du pilote (INTEL.IFF, octets 34 à 39, sur 16)
+void WOGPlane::limitAIStick() {
+    if (this->pilot == nullptr || this->isPlayer()) {
+        return;
+    }
+    WOGIntel *intel = WOGMission::intelOf(this->pilot->mission);
+    if (intel == nullptr) {
+        return;
+    }
+    int skill = WOGProf::skillClassOf(this->pilot->profile);
+    float pitchLimit = intel->pitch_stick[skill] / AI_STICK_FULL_SCALE;
+    float rollLimit = intel->roll_stick[skill] / AI_STICK_FULL_SCALE;
+    this->elevator = (std::clamp)(this->elevator, -pitchLimit, pitchLimit);
+    this->rollers = (std::clamp)(this->rollers, -rollLimit, rollLimit);
 }
 
 // PhysicsTicks_789EC : casse au-delà de la vitesse à ne pas dépasser ou du facteur de charge (joueur, option) ; sinon

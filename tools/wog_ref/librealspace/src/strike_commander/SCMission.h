@@ -31,7 +31,7 @@ protected:
     std::string mission_name;
     std::unordered_map<std::string, RSEntity *> *obj_cache{nullptr};
     
-    RSProf * LoadProfile(std::string name);
+    virtual RSProf * LoadProfile(std::string name);
     uint32_t last_time{0};
     uint32_t last_tick{0};
     uint32_t tick_counter{0};

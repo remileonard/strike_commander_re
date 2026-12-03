@@ -11,6 +11,9 @@
 #include "WOGEntity.h"
 #include "WOGPlane.h"
 #include "../strike_commander/SCAIBrain.h"
+#include "WOGBrain.h"
+#include "WOGPilot.h"
+#include "WOGProf.h"
 
 const char *WOGMission::PLAYER_PLANE_MARK = "PLCH";
 const char *WOGMission::DEFAULT_PLAYER_PLANE = "CAMEL";
@@ -96,6 +99,9 @@ void WOGMission::startMusic() {
 void WOGMission::onMusicUpdate() {
 }
 
+// QuickTurn (83A80) et vol sur trajet (77F94) d'EGLORY.EXE : champ 31 de JDYN + 5 m/s (add eax, 5 / add ecx, 500h)
+static const int AI_CRUISE_MARGIN_MS = 5;
+
 // Objets de Wings of Glory : JDYN de 98 octets et THRS en chevaux (WOGEntity).
 RSEntity *WOGMission::createEntity() {
     return new WOGEntity();
@@ -121,10 +127,51 @@ SCPlane *WOGMission::createPlane(MISN_PART *part) {
     return new WOGPlane(maxG, -maxG / 2.0f, 40.0f, 60.0f, pitchRate, rollRate, entity->wing_area, (float)entity->weight_in_kg, fuelKg, 0.0f, halfSpan, 0.83f, 0, this->area, part->position.x, part->position.y, part->position.z);
 }
 
+// Copie de SCMission::LoadProfile, avec un WOGProf.
+RSProf *WOGMission::LoadProfile(std::string name) {
+    WOGProf *profile = new WOGProf();
+    std::string filename = Assets.intel_root_path + name + ".IFF";
+    TreEntry *profile_tre = Assets.GetEntryByName(filename);
+    if (profile_tre == nullptr) {
+        printf("Unable to load profile %s\n", name.c_str());
+        delete profile;
+        return nullptr;
+    }
+    profile->InitFromRAM(profile_tre->data, profile_tre->size);
+    return profile;
+}
+
+WOGIntel *WOGMission::intelOf(SCMission *mission) {
+    WOGMission *wogMission = dynamic_cast<WOGMission *>(mission);
+    if (wogMission == nullptr) {
+        return nullptr;
+    }
+    return &wogMission->wog_intel;
+}
+
+// Après applyDifficulty, qui change FL et donc la classe d'habileté. Chaque objet de mission a sa propre WOGEntity
+// (LoadEntity), les valeurs sont donc propres à l'avion et à son pilote.
+void WOGMission::applyIntel() {
+    for (auto actor : this->actors) {
+        if (actor->plane == nullptr || actor->profile == nullptr || actor->object == nullptr) {
+            continue;
+        }
+        WOGEntity *entity = dynamic_cast<WOGEntity *>(actor->object->entity);
+        if (entity == nullptr || entity->wog_jdyn == nullptr || entity->jdyn == nullptr) {
+            continue;
+        }
+        int skill = WOGProf::skillClassOf(actor->profile);
+        entity->jdyn->ai_speed_max = (int16_t)this->wog_intel.pursuit_speed[skill];
+        entity->jdyn->ai_speed_min = (int16_t)entity->wog_jdyn->ai_speed_ms;
+        entity->jdyn->ai_speed_cruise = (int16_t)(entity->wog_jdyn->ai_speed_ms + AI_CRUISE_MARGIN_MS);
+        printf("WOGMission: IA %s, classe %d, vitesses %d / %d / %d m/s\n", actor->actor_name.c_str(), skill, entity->jdyn->ai_speed_min, entity->jdyn->ai_speed_cruise, entity->jdyn->ai_speed_max);
+    }
+}
+
 // Copie de SCMission::createAiPlane, avec l'avion de Wings of Glory (createPlane).
 void WOGMission::createAiPlane(SCMissionActors *actor) {
     MISN_PART *part = actor->object;
-    actor->pilot = new SCPilot();
+    actor->pilot = new WOGPilot();
     actor->pilot->actor = actor;
     actor->plane = this->createPlane(part);
     actor->plane->yaw = (360 - part->azymuth) * 10.0f;
@@ -193,10 +240,12 @@ void WOGMission::loadMission() {
     this->mission = new WOGMissionParser();
     this->mission->InitFromRAM(mission_tre->data, mission_tre->size);
 
+    // INTEL.IFF de Wings of Glory (WOGIntel) : les distances et la formation vont dans le RSIntel de SCAIBrain
     TreEntry *intel_tre = Assets.GetEntryByName(Assets.intel_root_path + "INTEL.IFF");
     if (intel_tre != nullptr) {
-        this->intel.InitFromRAM(intel_tre->data, intel_tre->size);
+        this->wog_intel.InitFromRAM(intel_tre->data, intel_tre->size);
     }
+    this->wog_intel.fillStrikeIntel(this->intel);
 
     std::string area_filename = Assets.mission_root_path + this->mission->mission_data.world_filename + ".IFF";
     std::transform(area_filename.begin(), area_filename.end(), area_filename.begin(), ::toupper);
@@ -293,7 +342,7 @@ void WOGMission::loadMission() {
                 }
 
                 if (actor->profile != nullptr && actor->profile->ai.isAI) {
-                    actor->brain = new SCAIBrain(actor);
+                    actor->brain = new WOGBrain(actor);
                     if (actor->profile->ai.goal.size() > 0) {
                         this->createAiPlane(actor);
                     }
@@ -411,6 +460,7 @@ void WOGMission::loadMission() {
         }
     }
     this->applyDifficulty();
+    this->applyIntel();
     if (this->player->on_is_activated.size() > 0) {
         SCProg *p = this->createProg(this->player, this->player->on_is_activated, this->player->object->on_is_activated);
         p->execute();

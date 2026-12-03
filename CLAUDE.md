@@ -317,6 +317,8 @@ strike_commander_re/
 │   │                                  formules) porté dans WOGEntity et WOGPlane (dérivé de SCJetpPlane)
 │   │                                  ; WOG_IA.md : réglages de l'IA d'EGLORY.EXE (champ 31 de JDYN, INTEL.IFF, profils PROF :
 │   │                                  MVRS, GOAL, ATRB de 10 octets, classe d'habileté)
+│   │                                  ; IMPL_WOG_IA.md : IA portée (WOGIntel, WOGProf, WOGBrain, WOGPilot ; vitesses, plancher,
+│   │                                  manches et inclinaison par classe d'habileté)
 │   ├── topt/                        analyse de TOPTTST1.EXE (Tactical Operations, --exe topt) : README.md,
 │   │                                  known_functions, cinématiques (midgames/, iff/), midgame_engine.json porté
 │   ├── optest/                      analyse d'OPTEST.EXE : mêmes fichiers que ci-dessous
