@@ -38,7 +38,7 @@ ici, en 0B00C4h là-bas). Leurs noms ne sont pas appliqués au listing.
 ## 1. Décompacter l'image
 
 L'image du programme est compactée par blocs (format « P3 » de Phar Lap, décrit dans `analysis/wings/README.md`
-§ 7.6). `p3.py` affiche l'en-tête et écrit l'image décompactée (768 442 octets) :
+§ 7.6). `p3.py` affiche l'en-tête et écrit l'image décompactée (768 202 octets) :
 
 ```bash
 python3 tools/eglory/p3.py <jeu>/EGLORY.EXE /tmp/eglory/image.bin
