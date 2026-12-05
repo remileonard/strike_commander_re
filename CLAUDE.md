@@ -321,6 +321,8 @@ strike_commander_re/
 │   │                                  manches et inclinaison par classe d'habileté)
 │   │                                  ; IMPL_WOG_ARMES.md : armes d'EGLORY.EXE (chunk TYPE → WPNS / WPNG / WPNB, postes sur HPTS,
 │   │                                  tir, plafonds de projectiles, enrayage) porté dans WOGEntity et WOGPlane
+│   │                                  ; eglory/ : fonctions d'EGLORY.EXE désassemblées (f_<adresse>.asm, jdyn, tick, dynm) et
+│   │                                  proposed_names.json (noms proposés relevés dans les documents) — tools/eglory/README.md
 │   ├── topt/                        analyse de TOPTTST1.EXE (Tactical Operations, --exe topt) : README.md,
 │   │                                  known_functions, cinématiques (midgames/, iff/), midgame_engine.json porté
 │   ├── optest/                      analyse d'OPTEST.EXE : mêmes fichiers que ci-dessous
@@ -435,6 +437,14 @@ strike_commander_re/
     │                                  — pacific/IMPL_PS_MIDGAMES.md, pacific/IMPL_PS_MENUS.md
     ├── wog_ref/                     Wings of Glory dans libRealSpace (branche r4nkine) : XTreArchive, WOGAssetManager, neowog_r4,
     │                                  AssetManager.h (virtuelles) ; build.sh, wog_load_test (7 archives) — wings/IMPL_WOG_CHARGEMENT.md
+    │                                  ; build_r4.sh (toute la bibliothèque + neowog_r4, incrémental, FORCE=1), build_r4nkine.sh
+    │                                  (moteur R4nkine, r4nkine/FindStb.cmake), r4test.sh (essai de vol sous Xvfb)
+    ├── eglory/                      EGLORY.EXE (vol de Wings of Glory, Phar Lap, sans IDA) : p3.py (décompacte l'image ;
+    │                                  adresse = offset + 1000h), egdis.py, egfunc.py, callers.py, egrefs.py, ctx.py, via68.py…
+    │                                  (capstone), wogjdyn.py (chunks JDYN des objets), names_from_docs.py — README.md
+    ├── doc_gen/                     gabarits des documents IMPL_*.md (code recopié des fichiers par gen.py) — README.md
+    ├── ifftree.py                   arbre d'un fichier IFF ; wog_efct_stats.py, wog_gameflow_mission.py : scripts EFCT / REQU
+    │                                  de GAMEFLOW.IFF de Wings of Glory
     ├── ps_menu_render.py            menu principal de Pacific Strike : image de référence (PNG) — pacific/PACIFIC_MENU.md
     ├── ps_midgame_render.py         cinématiques hors vol de Pacific Strike : rendu de référence (GIF / PNG) du départ, de l'arrivée,
     │                                  des funérailles, du pont (aller et retour), de l'introduction et des cartes de MAPDATA.IFF — pacific/PACIFIC_CINEMATIQUES.md

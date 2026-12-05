@@ -1,0 +1,291 @@
+{
+ "WeaponSystem_DropBomb_4145C": {
+  "address": "4145C",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_ARMES.md:12"
+  ]
+ },
+ "WeaponSystem_LoadHardpoint_41B2C": {
+  "address": "41B2C",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_ARMES.md:11"
+  ]
+ },
+ "WeaponSystem_Construct_41C58": {
+  "address": "41C58",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_ARMES.md:8"
+  ]
+ },
+ "WeaponSystem_LoadStations_41DF0": {
+  "address": "41DF0",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_ARMES.md:9",
+   "IMPL_WOG_ARMES.md:276",
+   "IMPL_WOG_ARMES.md:686"
+  ]
+ },
+ "WeaponSystem_PlaceStations_42314": {
+  "address": "42314",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_ARMES.md:10",
+   "IMPL_WOG_ARMES.md:27"
+  ]
+ },
+ "WeaponSystem_LaunchFromStation_429C0": {
+  "address": "429C0",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_ARMES.md:12",
+   "IMPL_WOG_ARMES.md:115",
+   "IMPL_WOG_ARMES.md:768",
+   "IMPL_WOG_ARMES.md:924"
+  ]
+ },
+ "WeaponSystem_Tick_43058": {
+  "address": "43058",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_ARMES.md:13",
+   "IMPL_WOG_ARMES.md:132",
+   "IMPL_WOG_ARMES.md:737",
+   "IMPL_WOG_ARMES.md:784",
+   "IMPL_WOG_ARMES.md:941",
+   "IMPL_WOG_ARMES.md:1067"
+  ]
+ },
+ "Aero_DynamicPressure_75930": {
+  "address": "75930",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:28",
+   "IMPL_WOG_PHYSIQUE.md:830"
+  ]
+ },
+ "Aero_AttitudeServo_75A38": {
+  "address": "75A38",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:31",
+   "IMPL_WOG_PHYSIQUE.md:548",
+   "IMPL_WOG_PHYSIQUE.md:938",
+   "IMPL_WOG_IA.md:1154"
+  ]
+ },
+ "Aero_PropellerThrust_75C2C": {
+  "address": "75C2C",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:26",
+   "IMPL_WOG_PHYSIQUE.md:100",
+   "IMPL_WOG_PHYSIQUE.md:325",
+   "IMPL_WOG_PHYSIQUE.md:515",
+   "IMPL_WOG_PHYSIQUE.md:776",
+   "IMPL_WOG_ARMES.md:327"
+  ]
+ },
+ "JDYN_TotalMass_75E00": {
+  "address": "75E00",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:38"
+  ]
+ },
+ "Aero_AoAWithIncidence_75E38": {
+  "address": "75E38",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:27",
+   "IMPL_WOG_PHYSIQUE.md:444",
+   "IMPL_WOG_ARMES.md:692",
+   "IMPL_WOG_IA.md:1099"
+  ]
+ },
+ "Aero_ComputeLiftAndSideForce_75E7C": {
+  "address": "75E7C",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:29",
+   "IMPL_WOG_PHYSIQUE.md:468",
+   "IMPL_WOG_PHYSIQUE.md:525",
+   "IMPL_WOG_PHYSIQUE.md:809",
+   "IMPL_WOG_ARMES.md:716",
+   "IMPL_WOG_IA.md:1123"
+  ]
+ },
+ "Aero_ComputeDrag_7621C": {
+  "address": "7621C",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:30",
+   "IMPL_WOG_PHYSIQUE.md:529",
+   "IMPL_WOG_PHYSIQUE.md:887"
+  ]
+ },
+ "Aero_SumForces_764C0": {
+  "address": "764C0",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:25"
+  ]
+ },
+ "Aero_PitchCommand_7672C": {
+  "address": "7672C",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:32",
+   "IMPL_WOG_PHYSIQUE.md:562",
+   "IMPL_WOG_PHYSIQUE.md:938",
+   "IMPL_WOG_IA.md:1154"
+  ]
+ },
+ "Aero_RollCommand_76898": {
+  "address": "76898",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:34",
+   "IMPL_WOG_PHYSIQUE.md:554",
+   "IMPL_WOG_PHYSIQUE.md:938",
+   "IMPL_WOG_IA.md:1154"
+  ]
+ },
+ "Aero_YawCommand_76B40": {
+  "address": "76B40",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:33",
+   "IMPL_WOG_PHYSIQUE.md:938",
+   "IMPL_WOG_IA.md:1154"
+  ]
+ },
+ "Aero_GroundContactTest_76CE4": {
+  "address": "76CE4",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:36",
+   "IMPL_WOG_PHYSIQUE.md:133",
+   "IMPL_WOG_PHYSIQUE.md:568",
+   "IMPL_WOG_PHYSIQUE.md:1120",
+   "IMPL_WOG_PHYSIQUE.md:1149"
+  ]
+ },
+ "JDYN_JumpToPoint_76F08": {
+  "address": "76F08",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:39"
+  ]
+ },
+ "JDYN_UpdateDamageGains_7714C": {
+  "address": "7714C",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:37",
+   "IMPL_WOG_PHYSIQUE.md:148",
+   "IMPL_WOG_PHYSIQUE.md:456",
+   "IMPL_WOG_PHYSIQUE.md:539",
+   "IMPL_WOG_PHYSIQUE.md:707",
+   "IMPL_WOG_ARMES.md:704",
+   "IMPL_WOG_IA.md:1111"
+  ]
+ },
+ "Aero_MaxRollRate_79B1C": {
+  "address": "79B1C",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:35",
+   "IMPL_WOG_PHYSIQUE.md:623"
+  ]
+ },
+ "JDYN_ReadChunkFields_7A24C": {
+  "address": "7A24C",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:23",
+   "IMPL_WOG_PHYSIQUE.md:213",
+   "IMPL_WOG_PHYSIQUE.md:335",
+   "IMPL_WOG_ARMES.md:200",
+   "IMPL_WOG_ARMES.md:337"
+  ]
+ },
+ "Dynamics_Load_7A47C": {
+  "address": "7A47C",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_PHYSIQUE.md:22"
+  ]
+ },
+ "AI_LoadProfile_7C734": {
+  "address": "7C734",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "WOG_IA.md:120"
+  ]
+ },
+ "AI_LoadIntelTables_7CC68": {
+  "address": "7CC68",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "WOG_IA.md:67",
+   "IMPL_WOG_IA.md:81",
+   "IMPL_WOG_IA.md:139",
+   "IMPL_WOG_IA.md:416"
+  ]
+ },
+ "PilotProfile_ReadATRB_85814": {
+  "address": "85814",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "WOG_IA.md:121",
+   "IMPL_WOG_IA.md:281"
+  ]
+ },
+ "Terrain_PakEntryForExtension_88850": {
+  "address": "88850",
+  "exe": "GLORY.EXE",
+  "cited_in": [
+   "README.md:520"
+  ]
+ },
+ "Terrain_LoadElevationGrid_88DF0": {
+  "address": "88DF0",
+  "exe": "GLORY.EXE",
+  "cited_in": [
+   "README.md:506",
+   "README.md:509"
+  ]
+ },
+ "Terrain_GroundTypeAt_8BF78": {
+  "address": "8BF78",
+  "exe": "GLORY.EXE",
+  "cited_in": [
+   "README.md:566"
+  ]
+ },
+ "Terrain_LoadObjectGrid_8CA84": {
+  "address": "8CA84",
+  "exe": "GLORY.EXE",
+  "cited_in": [
+   "README.md:506"
+  ]
+ },
+ "Terrain_Load_8D004": {
+  "address": "8D004",
+  "exe": "GLORY.EXE",
+  "cited_in": [
+   "README.md:500"
+  ]
+ },
+ "Resource_ReadByte_8EF60": {
+  "address": "8EF60",
+  "exe": "EGLORY.EXE",
+  "cited_in": [
+   "IMPL_WOG_IA.md:204"
+  ]
+ }
+}
