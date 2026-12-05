@@ -288,8 +288,10 @@ strike_commander_re/
 │   │                                  par tools/vroomm_listing.py — analysis/topt/README.md
 │   ├── pacific.asm                  PACIFIC.EXE (Pacific Strike, vol et hors-vol), listing reconstruit
 │   │                                  (--exe pacific) — analysis/pacific/README.md
-│   └── wings.asm                    WINGS_OF.EXE (Wings of Glory, vol et hors-vol), listing reconstruit
-│                                      (--exe wings) — analysis/wings/README.md
+│   ├── wings.asm                    WINGS_OF.EXE (Wings of Glory, vol et hors-vol), listing reconstruit
+│   │                                  (--exe wings) — analysis/wings/README.md
+│   └── eglory.asm                   EGLORY.EXE (vol de Wings of Glory, 32 bits Phar Lap), listing complet avec les noms
+│                                      proposés, adresse du code en tête de ligne — tools/eglory/eglory_listing.py, README.md
 ├── analysis/
 │   ├── pacific/                     analyse de PACIFIC.EXE (Pacific Strike, --exe pacific) : README.md = déroulement
 │   │                                  (GAMEFLOW.IFF, 42 commandes, variables et drapeaux, date) et conversations
@@ -441,7 +443,8 @@ strike_commander_re/
     │                                  (moteur R4nkine, r4nkine/FindStb.cmake), r4test.sh (essai de vol sous Xvfb)
     ├── eglory/                      EGLORY.EXE (vol de Wings of Glory, Phar Lap, sans IDA) : p3.py (décompacte l'image ;
     │                                  adresse = offset + 1000h), egdis.py, egfunc.py, callers.py, egrefs.py, ctx.py, via68.py…
-    │                                  (capstone), wogjdyn.py (chunks JDYN des objets), names_from_docs.py — README.md
+    │                                  (capstone), wogjdyn.py (chunks JDYN des objets), names_from_docs.py,
+    │                                  eglory_listing.py (→ source/eglory.asm, à lire en premier) — README.md
     ├── doc_gen/                     gabarits des documents IMPL_*.md (code recopié des fichiers par gen.py) — README.md
     ├── ifftree.py                   arbre d'un fichier IFF ; wog_efct_stats.py, wog_gameflow_mission.py : scripts EFCT / REQU
     │                                  de GAMEFLOW.IFF de Wings of Glory
