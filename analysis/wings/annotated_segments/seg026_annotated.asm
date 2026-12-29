@@ -256,7 +256,7 @@ loc_13B44:
 		push	ax
 		lea	ax, [bp+var_CA]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	0
 		push	6041h
@@ -445,7 +445,11 @@ sub_13CB3		endp
 
 ; Attributes: bp-based frame
 
-sub_13CEA		proc far
+; ==============================================================================================
+; far (morceau) : si la musique est active (byte_5AF76), attend que la séquence en cours soit
+; finie (sub_9CCF rend 2).
+; ==============================================================================================
+Music_WaitTuneEnd_13CEA		proc far
 
 arg_0		= word ptr  6
 
@@ -485,7 +489,7 @@ loc_13D21:
 loc_13D27:
 		pop	bp
 		retf
-sub_13CEA		endp
+Music_WaitTuneEnd_13CEA		endp
 
 ; ----------------------------------------------------------------------
 

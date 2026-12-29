@@ -6,7 +6,12 @@ ovr227		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_7D730		proc far
+; ==============================================================================================
+; far (trois noms de la partie), cinématique 3 (MIDGAM03.PAK) : morceau 13 ; conversation 82 ;
+; entrée 0 en fond, conversation 186 ; suites 2 à 11 avec les sons 0 et 1 de MIDNOISE.PAK#2 ;
+; conversation 187. analysis/wings/WOG_CINEMATIQUES.md § 3 ter.
+; ==============================================================================================
+Midgame03_Play_7D730		proc far
 
 var_386		= word ptr -386h
 var_310		= word ptr -310h
@@ -256,7 +261,7 @@ loc_7D8A5:
 		push	1
 		lea	ax, [bp+var_136]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_46]
 		push	ax
@@ -329,7 +334,7 @@ loc_7D9F5:
 		add	ax, di
 		push	ax
 		push	[bp+var_26]
-		call	sub_412F9
+		call	Sound_PrepareSlot_412F9
 		add	sp, 8
 		inc	si
 
@@ -361,7 +366,7 @@ loc_7DA11:
 		push	ax
 		call	Palette_Upload_46BA1
 		add	sp, 8
-		call	sub_1F377
+		call	Input_Drain_1F377
 		xor	eax, eax
 		mov	[bp+var_2E], eax
 		mov	[bp+var_32], eax
@@ -383,7 +388,7 @@ loc_7DA11:
 		push	0
 		lea	ax, [bp+var_136]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		xor	si, si
 		jmp	short loc_7DAD3
@@ -400,7 +405,7 @@ loc_7DAB1:
 		push	ax
 		lea	ax, [bp+var_136]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		inc	si
 
@@ -413,7 +418,7 @@ loc_7DAD3:
 		push	0Ch
 		lea	ax, [bp+var_2C4]
 		push	ax
-		call	sub_1EE2D
+		call	Scene_Create_1EE2D
 		add	sp, 8
 		lea	ax, [bp+var_24]
 		push	ax
@@ -465,7 +470,7 @@ loc_7DB77:
 loc_7DB7F:
 		push	di
 		push	[bp+var_26]
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	di
 
@@ -576,7 +581,7 @@ loc_7DC56:
 		push	ax
 		lea	ax, word ptr [bp+var_46]
 		push	ax
-		call	sub_46E45
+		call	Palette_FadeToColor_46E45
 		add	sp, 0Ah
 		push	0
 		push	word_5DD44
@@ -612,7 +617,7 @@ loc_7DCE3:
 		push	ax
 		lea	ax, word ptr [bp+var_4E+2]
 		push	ax
-		call	sub_46F0A
+		call	Palette_FadeFromColor_46F0A
 		add	sp, 0Ah
 		lea	ax, word ptr [bp+var_4E+2]
 		push	ax
@@ -701,12 +706,12 @@ loc_7DDD5:
 loc_7DE01:
 		lea	ax, [bp+var_2C4]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_7DE0C:
 		push	[bp+var_52]
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -714,7 +719,7 @@ loc_7DE0C:
 		push	[bp+var_52]
 		lea	ax, [bp+var_2C4]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		cmp	[bp+var_52], 0
 		jz	short loc_7DE42
@@ -793,7 +798,7 @@ loc_7DECA:
 		push	large 0FFh
 		push	large 0Bh
 		push	[bp+var_26]
-		call	sub_4163D
+		call	Sound_Play_4163D
 		add	sp, 0Ah
 
 loc_7DEFF:
@@ -843,19 +848,19 @@ loc_7DF4E:
 		push	large 0FFh
 		push	large 0Ch
 		push	[bp+var_26]
-		call	sub_4163D
+		call	Sound_Play_4163D
 		add	sp, 0Ah
 		mov	[bp+var_4F], 1
 
 loc_7DF83:
 		lea	ax, [bp+var_2C4]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_7DF8E:
 		push	[bp+var_52]
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -863,7 +868,7 @@ loc_7DF8E:
 		push	[bp+var_52]
 		lea	ax, [bp+var_2C4]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		cmp	[bp+var_52], 0
 		jz	short loc_7DFC4
@@ -938,7 +943,7 @@ loc_7E04C:
 		push	ax
 		lea	ax, word ptr [bp+var_46]
 		push	ax
-		call	sub_46E45
+		call	Palette_FadeToColor_46E45
 		add	sp, 0Ah
 		lea	ax, word ptr [bp+var_46]
 		push	ax
@@ -956,7 +961,7 @@ loc_7E077:
 loc_7E07F:
 		push	di
 		push	[bp+var_26]
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	di
 
@@ -1073,7 +1078,7 @@ loc_7E1B4:
 loc_7E1BC:
 		push	di
 		push	[bp+var_26]
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	di
 
@@ -1158,7 +1163,7 @@ loc_7E27E:
 loc_7E295:
 		push	di
 		push	[bp+var_26]
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	di
 
@@ -1262,5 +1267,5 @@ loc_7E34D:
 		pop	si
 		leave
 		retf
-sub_7D730		endp
+Midgame03_Play_7D730		endp
 ovr227		ends

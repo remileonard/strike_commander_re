@@ -69,7 +69,7 @@ arg_0		= word ptr  6
 		push	si
 		push	di
 		mov	si, [bp+arg_0]
-		call	sub_1F377
+		call	Input_Drain_1F377
 		mov	byte ptr [bp+var_5E], 0
 		mov	byte ptr [bp+var_72], 0
 		mov	[bp+var_86], 0
@@ -131,7 +131,7 @@ arg_0		= word ptr  6
 		push	46h
 		lea	ax, [bp+var_18E]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_20]
@@ -139,7 +139,7 @@ arg_0		= word ptr  6
 		push	0Ah
 		lea	ax, [bp+var_206]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, [bp+var_206]
@@ -746,7 +746,7 @@ loc_68C1B:
 		push	6040h
 		call	sub_13C38
 		add	sp, 4
-		call	sub_1F377
+		call	Input_Drain_1F377
 		lea	ax, [bp+var_114]
 		push	ax
 		call	TextFormat_ReleaseStyleList_47ACD
@@ -970,7 +970,7 @@ arg_2		= byte ptr  8
 		push	si
 		push	di
 		mov	si, [bp+arg_0]
-		call	sub_1F377
+		call	Input_Drain_1F377
 		mov	byte_603DE, 0
 		mov	[bp+var_1], 0
 		mov	[bp+var_2], 0
@@ -1167,7 +1167,7 @@ loc_68ECA:
 		push	7
 		lea	ax, [bp+var_270]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_20], 0
 		mov	[bp+var_1C], 2
@@ -1199,7 +1199,7 @@ loc_68ECA:
 		push	0
 		lea	ax, [bp+var_270]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_2A]
@@ -1207,7 +1207,7 @@ loc_68ECA:
 		push	1
 		lea	ax, [bp+var_270]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_34]
@@ -1215,7 +1215,7 @@ loc_68ECA:
 		push	2
 		lea	ax, [bp+var_270]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_3E]
@@ -1223,7 +1223,7 @@ loc_68ECA:
 		push	3
 		lea	ax, [bp+var_270]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_48]
@@ -1231,7 +1231,7 @@ loc_68ECA:
 		push	4
 		lea	ax, [bp+var_270]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_52]
@@ -1239,7 +1239,7 @@ loc_68ECA:
 		push	5
 		lea	ax, [bp+var_270]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_5C], 0
 		mov	byte ptr [bp+var_5A+2], 2
@@ -1251,7 +1251,7 @@ loc_68ECA:
 		push	2Fh
 		lea	ax, [bp+var_270]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_66], 0
 		mov	[bp+var_62], 2
@@ -1263,7 +1263,7 @@ loc_68ECA:
 		push	30h
 		lea	ax, [bp+var_270]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_69], 0
 		lea	ax, word ptr [bp+var_66]
@@ -1282,7 +1282,7 @@ loc_68ECA:
 		push	6
 		lea	ax, [bp+var_270]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_79], 0
 		lea	ax, word ptr [bp+var_76]
@@ -1957,7 +1957,7 @@ loc_699A7:
 		push	[bp+var_B6]
 		lea	ax, [bp+var_270]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		call	TextScrollDisplayB_ApplyHelperD_571DE
 		xor	eax, eax

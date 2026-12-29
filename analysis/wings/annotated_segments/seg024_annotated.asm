@@ -319,7 +319,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_18], 0
 		mov	[bp+var_14], 2
@@ -332,7 +332,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_1B], 0
 		lea	ax, word ptr [bp+var_E]
@@ -359,7 +359,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_38], 0
 		mov	[bp+var_34], 2
@@ -372,7 +372,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_42], 0
 		mov	[bp+var_3E], 2
@@ -401,7 +401,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_4C]
@@ -410,7 +410,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_56]
@@ -419,7 +419,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_60]
@@ -428,7 +428,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_6A]
@@ -437,7 +437,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_74], 0
 		mov	[bp+var_70], 2
@@ -1482,7 +1482,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_16]
@@ -1491,7 +1491,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	large 750140h
 		push	large 530000h
@@ -2716,7 +2716,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_16]
@@ -2725,7 +2725,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	large 120127h
 		push	large 0B4000Ch
@@ -3114,7 +3114,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_18]
@@ -3123,7 +3123,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_22]
@@ -3132,7 +3132,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	large 750140h
 		push	large 530000h
@@ -4225,7 +4225,7 @@ loc_111CB:
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_16]
@@ -4234,7 +4234,7 @@ loc_111CB:
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_20]
@@ -4243,7 +4243,7 @@ loc_111CB:
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_2A]
@@ -4252,7 +4252,7 @@ loc_111CB:
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_34]
@@ -4261,7 +4261,7 @@ loc_111CB:
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_3E]
@@ -4270,7 +4270,7 @@ loc_111CB:
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_48]
@@ -4279,7 +4279,7 @@ loc_111CB:
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_52]
@@ -4288,7 +4288,7 @@ loc_111CB:
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_5C]
@@ -4297,7 +4297,7 @@ loc_111CB:
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_5F], 0
 		lea	ax, word ptr [bp+var_16]
@@ -5092,7 +5092,7 @@ loc_11C51:
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_16]
@@ -5101,7 +5101,7 @@ loc_11C51:
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_20]
@@ -5110,7 +5110,7 @@ loc_11C51:
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	large 640140h
 		push	large 640000h
@@ -5889,7 +5889,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		lea	ax, word ptr [bp+var_14]
@@ -5898,7 +5898,7 @@ arg_0		= word ptr  6
 		mov	ax, si
 		add	ax, 4
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	large 120140h
 		push	large 0B40000h

@@ -6,7 +6,13 @@ ovr228		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_7E3C0		proc far
+; ==============================================================================================
+; far (trois noms de la partie, registre), cinématique 4 (MIDGAM04.PAK, WWISHPS.PAK,
+; WWIPALS.PAK) : morceau 11 ; conversation du registre ; variante selon la variable 271 ;
+; quatre suites, puis la vareuse (WWISHPS) avec une médaille (entrée 7) par variable 261 à 270
+; posée. analysis/wings/WOG_CINEMATIQUES.md § 3 ter.
+; ==============================================================================================
+Midgame04_Play_7E3C0		proc far
 
 var_334		= word ptr -334h
 var_2BE		= word ptr -2BEh
@@ -206,7 +212,7 @@ loc_7E51A:
 		push	si
 		lea	ax, [bp+var_138]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_3E]
 		push	ax
@@ -238,7 +244,7 @@ loc_7E595:
 		push	[bp+var_18]
 		lea	ax, [bp+var_228]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_3E]
 		push	ax
@@ -306,7 +312,7 @@ loc_7E62B:
 		push	ax
 		call	Palette_FillRange_46CC8
 		add	sp, 8
-		call	sub_1F377
+		call	Input_Drain_1F377
 		xor	eax, eax
 		mov	[bp+var_30], eax
 		mov	[bp+var_34], eax
@@ -333,7 +339,7 @@ loc_7E6B5:
 		push	ax
 		lea	ax, [bp+var_138]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		inc	si
 
@@ -346,7 +352,7 @@ loc_7E6D6:
 		push	0Ah
 		lea	ax, [bp+var_272]
 		push	ax
-		call	sub_1EE2D
+		call	Scene_Create_1EE2D
 		add	sp, 8
 		lea	ax, [bp+var_28]
 		push	ax
@@ -449,12 +455,12 @@ loc_7E7D3:
 loc_7E7FE:
 		lea	ax, [bp+var_272]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_7E809:
 		push	di
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -462,7 +468,7 @@ loc_7E809:
 		push	di
 		lea	ax, [bp+var_272]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		or	di, di
 		jz	short loc_7E834
@@ -558,7 +564,7 @@ loc_7E8EB:
 		push	[bp+var_1A]
 		lea	ax, [bp+var_1B0]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	3
 		lea	ax, word ptr [bp+var_48]
@@ -566,7 +572,7 @@ loc_7E8EB:
 		push	7
 		lea	ax, [bp+var_1B0]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	0
 		push	word_5DD44
@@ -693,7 +699,7 @@ loc_7EA4A:
 		push	ax
 		lea	ax, [bp+var_26]
 		push	ax
-		call	sub_46E45
+		call	Palette_FadeToColor_46E45
 		add	sp, 0Ah
 		push	0
 		push	word_5DD44
@@ -803,5 +809,5 @@ loc_7EB06:
 		pop	si
 		leave
 		retf
-sub_7E3C0		endp
+Midgame04_Play_7E3C0		endp
 ovr228		ends

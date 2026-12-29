@@ -6177,7 +6177,7 @@
   "sub_47E1E": {
     "new_name": "Aero_ComputeLiftAndSideForce_47E1E",
     "segment": "seg114",
-    "summary": "far. LUE 2026-11-05. Comme Aero_ComputeLiftAndSideForce_4812B de STRIKE (portance k·dword_7CE2E·α_eff·q, force latérale), avec : (1) force latérale k÷8 au lieu de k÷4 (sar eax, 3) ; (2) DÉCROCHAGE aussi par la vitesse : si |α_eff| > α_décrochage (jdyn[5Ch]) OU si la vitesse est sous Vs = partie entière du dernier champ de THRS ([si+41h], ÷8 de moins si le bit 1 de [si+92h] est posé) ; (3) le décrochage (portance nulle, bit 6 = pas au sol) n'est appliqué que si word_7977C > 10 images, l'objet est celui de word_7CADA (joueur) ET word_7CB07 < 2 (option de difficulté : à 2, pas de décrochage)."
+    "summary": "far. LUE 2026-11-05. Comme Aero_ComputeLiftAndSideForce_4812B de STRIKE (portance k·dword_7CE2E·α_eff·q, force latérale), avec : (1) force latérale k÷8 au lieu de k÷4 (sar eax, 3) ; (2) DÉCROCHAGE aussi par la vitesse : si |α_eff| > α_décrochage (jdyn[5Ch]) OU si la vitesse est sous Vs = partie entière du dernier champ de THRS ([si+41h], ÷8 de moins si le bit 1 de [si+92h] est posé) ; (3) le décrochage (portance nulle, bit 6 = pas au sol) n'est appliqué que si word_7977C > 10 images, l'objet est celui de word_7CADA (joueur) ET word_7CB07 < 2 (option de difficulté : à 2, pas de décrochage). (4) force latérale nulle aussi, sous les mêmes conditions (joueur, word_7CB07 < 2, plus de 10 images), si la vitesse est sous [si+9Fh] = JDYN champ 24 (m/s)."
   },
   "sub_481AB": {
     "new_name": "Aero_ComputeDragWithFeedback_481AB",
@@ -6192,7 +6192,7 @@
   "sub_47600": {
     "new_name": "Aero_ComputeForcesMain_47600",
     "segment": "seg113",
-    "summary": "far. LUE 2026-11-05 (écarts seulement). Comme Aero_ComputeForcesMain_4791E de STRIKE (asservissement d'attitude en racine carrée) ; une condition ajoutée : α et β sont forcés à ± 90° aussi quand l'objet du monde a ([objet+2] & 6Fh) = 4Eh ET le bit 6 de [si+92h] (décrochage) est posé (STRIKE : seulement quand le flux vient de l'arrière, v_corps.c1 < 0)."
+    "summary": "far. LUE 2026-11-05 (écarts seulement). Comme Aero_ComputeForcesMain_4791E de STRIKE (asservissement d'attitude en racine carrée) ; une condition ajoutée : α et β sont forcés à ± 90° aussi quand l'objet du monde a ([objet+2] & 6Fh) = 4Eh ET le bit 6 de [si+92h] (décrochage) est posé (STRIKE : seulement quand le flux vient de l'arrière, v_corps.c1 < 0). Le type 4Eh est celui des avions (même test sur l'avion du joueur dans le contact avec le pont du porte-avions)."
   },
   "sub_48964": {
     "new_name": "Aero_ComputeAoACommand_48964",
@@ -6247,7 +6247,7 @@
   "sub_9EADA": {
     "new_name": "Options_FlightOptionsScreen_9EADA",
     "segment": "ovr263",
-    "summary": "far. LUE EN PARTIE 2026-11-05. Écran des options du vol (appelé par sub_739C4 avec le bloc de réglages, 63B4h = dword_7CAE4, base du segment de données 76730h). Chaque option est un widget lié à un champ du bloc (sub_A09BD : liste de valeurs ; sub_A08AE : oui/non). Relevé : « Sky Texture » +1Ah (byte_7CAFE), « Water Texture » +1Bh (byte_7CAFF), « Flight Model: » +23h (word_7CB07, valeurs Ace / Veteran / Rookie), « Easy Landings » +25h (byte_7CB09), « Enemy AI: » +2Dh (byte_7CB11, Ace / Veteran / Rookie). Libellés dans seg008 (base 54F0h)."
+    "summary": "far. LUE 2026-12-06 (analysis/pacific/PACIFIC_OPTIONS.md § 2 : 22 réglages, 6 boutons ; fond FONTS\\OPTIONS.SHP, police FOPTIONS). Écran des options du vol (appelé par sub_739C4 avec le bloc de réglages, 63B4h = dword_7CAE4, base du segment de données 76730h). Chaque option est un widget lié à un champ du bloc (sub_A09BD : liste de valeurs ; sub_A08AE : oui/non). Relevé : « Sky Texture » +1Ah (byte_7CAFE), « Water Texture » +1Bh (byte_7CAFF), « Flight Model: » +23h (word_7CB07, valeurs Ace / Veteran / Rookie), « Easy Landings » +25h (byte_7CB09), « Enemy AI: » +2Dh (byte_7CB11, Ace / Veteran / Rookie). Libellés dans seg008 (base 54F0h)."
   },
   "sub_11E79": {
     "new_name": "PilotProfile_RescaleSkillByEnemyAI_11E79",
@@ -7303,5 +7303,55 @@
     "new_name": "Palette_BuildGrayscale_60CD9",
     "segment": "seg143",
     "summary": "far, LUE 2026-11-28 (analysis/pacific/PACIFIC_CINEMATIQUES.md § 11.4). Lit la palette affichée et en fait une version en gris : (R × 11 + G × 59 + B × 30) / 100."
+  },
+  "sub_A08AE": {
+    "new_name": "Options_SwitchSetting_A08AE",
+    "segment": "ovr263",
+    "summary": "far, LUE 2026-12-06 (analysis/pacific/PACIFIC_OPTIONS.md § 2). Construit un réglage oui / non du panneau d'options : widget (x, y, largeur, hauteur), libellé, octet du bloc, 2 choix (dword_7771B : « On », « Off »). Texte = libellé + « On » si l'octet est non nul (sub_9E999) ; un clic inverse l'octet (sub_9EAAF)."
+  },
+  "sub_A09BD": {
+    "new_name": "Options_ListSetting_A09BD",
+    "segment": "ovr263",
+    "summary": "far, LUE 2026-12-06 (PACIFIC_OPTIONS.md § 2). Construit un réglage à liste : widget (x, y, largeur, hauteur), libellé, mot du bloc, nombre de choix, table des choix. Un clic passe au choix suivant (sub_9E846) ; une valeur hors de la liste revient à 0 et est récrite (sub_9E789)."
+  },
+  "sub_A0806": {
+    "new_name": "Options_PresetAce_A0806",
+    "segment": "ovr263",
+    "summary": "far, LUE 2026-12-06. Bouton Ace du panneau d'options : décalages 37=0, 38=1, 41=0, 42=0, 43=0, 44=0, 45 (mot)=0, 47=0, 48=1, 49=1, 35 (mot)=0 (PACIFIC_OPTIONS.md § 2.3)."
+  },
+  "sub_A083E": {
+    "new_name": "Options_PresetVeteran_A083E",
+    "segment": "ovr263",
+    "summary": "far, LUE 2026-12-06. Bouton Veteran : décalages 37=1, 38=1, 41=0, 42=1, 43=1, 44=1, 45 (mot)=1, 47=1, 48=1, 49=1, 35 (mot)=1 (PACIFIC_OPTIONS.md § 2.3)."
+  },
+  "sub_A0876": {
+    "new_name": "Options_PresetRookie_A0876",
+    "segment": "ovr263",
+    "summary": "far, LUE 2026-12-06. Bouton Rookie : décalages 37=1, 38=0, 41=1, 42=1, 43=1, 44=1, 45 (mot)=2, 47=1, 48=0, 49=0, 35 (mot)=2 (PACIFIC_OPTIONS.md § 2.3)."
+  },
+  "sub_9E638": {
+    "new_name": "Options_InitBlock_9E638",
+    "segment": "ovr262",
+    "summary": "far, LUE 2026-12-06. Valeurs initiales du bloc d'options dword_7CAE4 (PACIFIC_OPTIONS.md § 2.4)."
+  },
+  "sub_9AB56": {
+    "new_name": "Flight_ExitToDosDialog_9AB56",
+    "segment": "ovr259",
+    "summary": "far, LUE 2026-12-06 (PACIFIC_OPTIONS.md § 3). Dialogue « Exit To DOS? » du vol (ALT+X, via le stub sub_73879) : cadre FONTS\\BLKBRD.SHP en (66, 37), police CSMLGP, texte en (112, 59), boutons Yes (touche 21) et No (touche 49) à (56, 56) et (96, 56) du groupe. Rend vrai pour Yes."
+  },
+  "sub_C61B7": {
+    "new_name": "Gameflow_ExitToDosDialog_C61B7",
+    "segment": "ovr357",
+    "summary": "far, LUE 2026-12-06 (PACIFIC_OPTIONS.md § 3). Même dialogue « Exit to DOS? » hors vol, cadre FONTS\\GAMEBRD.SHP, groupe en (66, 117)."
+  },
+  "sub_55100": {
+    "new_name": "Mission_RunLoop_55100",
+    "segment": "seg125",
+    "summary": "far, LUE EN PARTIE 2026-12-06 (PACIFIC_OPTIONS.md § 4). Boucle d'une mission : tourne tant que MAIN_GAME_TICK_54FD2 rend vrai et que le code de fin byte_79B9B vaut 0 ; pose 3 (joueur détruit, drapeau 600) ou 2 / 3 selon byte_7769E et sub_7321A ; code 6 : sub_752B7 puis la mission recommence. Exécute ensuite le script de fin de la mission."
+  },
+  "sub_48C43": {
+    "new_name": "Aero_ApplyGroundEffect_48C43",
+    "segment": "seg114",
+    "summary": "far. LUE 2026-12-19. Équivalent d'Aero_ApplyGroundEffect de STRIKE : moment de tangage d'Aero_ComputeForcesMain_47600, moins 20 °/s² quand l'avion est au sol et que sa vitesse sur l'axe du nez est sous [si+3Ch]. Ce seuil est le 6e champ de THRS (AircraftDynamics_ReadThrustChunk_B81AC : [+1Ah] de la structure posée à +22h ; F4F3 40, F4F4 41, Corsair 50 m/s), alors que STRIKE prend le champ 17 de JDYN (control_speed)."
   }
 }

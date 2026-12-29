@@ -358,6 +358,9 @@ tirée (comme `WeaponStation_DecrementCounter`).
 
 ## 8quinquies. Avion sur la tranche : roulis vu comme 0° (fait 2026-09-26)
 
+> **Remplacé le 2026-12-20** : la marge de 3° et le facteur `|cos(roulis)|` ne sont plus dans `SCJetpPlane`.
+> Explication : PHYSICS.md § 5.7, « Écart volontaire de libRealSpace ».
+
 Mesuré dans DOSBox (PHYSICS §5.7) : à 90° de roulis pile, `Matrix_RollAngle_57C67` renvoie 0°, donc la
 consigne garde α et le servo ne fait rien (0 g, pas de virage). `SCJetpPlane::processInput` saute le
 facteur `|cos(roulis)|` quand la verticale de la normale est proche de 0. **Écart volontaire** (demande

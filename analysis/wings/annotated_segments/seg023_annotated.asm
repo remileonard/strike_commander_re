@@ -684,7 +684,7 @@ loc_D6FA:
 		push	80h
 		lea	ax, [bp+var_344]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	3
 		lea	ax, word ptr [bp+var_1C]
@@ -692,7 +692,7 @@ loc_D6FA:
 		push	81h
 		lea	ax, [bp+var_344]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	3
 		lea	ax, word ptr [bp+var_26]
@@ -700,7 +700,7 @@ loc_D6FA:
 		push	82h
 		lea	ax, [bp+var_344]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	3
 		lea	ax, word ptr [bp+var_30]
@@ -708,7 +708,7 @@ loc_D6FA:
 		push	83h
 		lea	ax, [bp+var_344]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	3
 		lea	ax, word ptr [bp+var_3A]
@@ -716,7 +716,7 @@ loc_D6FA:
 		push	84h
 		lea	ax, [bp+var_344]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	3
 		lea	ax, word ptr [bp+var_44]
@@ -724,7 +724,7 @@ loc_D6FA:
 		push	85h
 		lea	ax, [bp+var_344]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	3
 		lea	ax, word ptr [bp+var_4E]
@@ -732,7 +732,7 @@ loc_D6FA:
 		push	86h
 		lea	ax, [bp+var_344]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_58], 0
 		mov	[bp+var_54], 2
@@ -744,7 +744,7 @@ loc_D6FA:
 		push	17h
 		lea	ax, [bp+var_3BC]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	ds
 		push	offset aShp_3
@@ -889,7 +889,7 @@ loc_D6FA:
 		mov	[bp+var_72], ax
 		mov	di, 0A0h
 		sub	di, [bp+var_1D2]
-		call	sub_1F377
+		call	Input_Drain_1F377
 		mov	[bp+var_74], 0
 		jmp	loc_E17A
 

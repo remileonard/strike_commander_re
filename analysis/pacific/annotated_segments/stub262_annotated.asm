@@ -95,7 +95,7 @@ sub_7397D	endp
 ; Attributes: thunk
 
 sub_73982	proc far
-		jmp	sub_9E638
+		jmp	Options_InitBlock_9E638
 sub_73982	endp
 
 ; ----------------------------------------------------------------------

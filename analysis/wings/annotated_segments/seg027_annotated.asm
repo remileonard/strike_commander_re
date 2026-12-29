@@ -716,7 +716,7 @@ loc_1456E:
 		push	[bp+arg_2]
 		push	di
 		push	word ptr [si+6Bh]
-		call	sub_412F9
+		call	Sound_PrepareSlot_412F9
 		add	sp, 8
 		inc	di
 
@@ -750,7 +750,7 @@ arg_0		= word ptr  6
 loc_1459A:
 		push	di
 		push	word ptr [si+6Bh]
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	di
 
@@ -2065,7 +2065,7 @@ arg_0		= word ptr  6
 
 loc_14F91:
 		mov	[bp+var_19], 0
-		call	sub_1F377
+		call	Input_Drain_1F377
 		les	bx, [di+4]
 		inc	word ptr [di+4]
 		mov	al, es:[bx]
@@ -2272,7 +2272,7 @@ loc_15124:
 		push	[bp+var_36]
 		lea	ax, [bp+var_1E4]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	0
 		push	large [bp+var_110]
@@ -2366,7 +2366,7 @@ loc_1526E:
 		add	sp, 4
 
 loc_152A5:
-		call	sub_1F377
+		call	Input_Drain_1F377
 		jmp	short loc_152D3
 
 loc_152AC:
@@ -2802,7 +2802,7 @@ loc_156DE:
 		add	sp, 4
 
 loc_15715:
-		call	sub_1F377
+		call	Input_Drain_1F377
 		jmp	short loc_15743
 
 loc_1571C:
@@ -2978,7 +2978,7 @@ loc_158C4:
 		push	0
 		push	word ptr [di+6Fh]
 		push	word ptr [di+6Bh]
-		call	sub_4163D
+		call	Sound_Play_4163D
 		push	dx
 		push	ax
 		pop	eax
@@ -3008,14 +3008,14 @@ loc_1591F:
 		inc	[bp+var_19]
 		push	large [bp+var_2E]
 		push	word ptr [di+6Bh]
-		call	sub_417DC
+		call	Sound_Stop_417DC
 		add	sp, 6
 		jmp	loc_159C0
 
 loc_15934:
 		push	large [bp+var_2E]
 		push	word ptr [di+6Bh]
-		call	sub_41729
+		call	Sound_IsFinished_41729
 		add	sp, 6
 		mov	ah, 0
 		or	ax, ax
@@ -3045,7 +3045,7 @@ loc_15978:
 		mov	word ptr [bp+var_34], ax
 
 loc_1597B:
-		call	sub_1F377
+		call	Input_Drain_1F377
 		xor	si, si
 		jmp	short loc_159BB
 
@@ -3078,7 +3078,7 @@ loc_159BB:
 
 loc_159C0:
 		inc	word ptr [di+6Fh]
-		call	sub_1F377
+		call	Input_Drain_1F377
 		mov	[bp+var_28], 14FBh
 		push	[bp+var_24]
 		call	sub_45058
@@ -3095,7 +3095,7 @@ loc_159E4:
 		jmp	loc_16753
 
 loc_159EE:
-		call	sub_1F377
+		call	Input_Drain_1F377
 		mov	ax, di
 		add	ax, 1Ah
 		mov	[bp+var_1E], ax
@@ -3394,7 +3394,7 @@ loc_15D03:
 		mov	[bp+var_5B], 0
 
 loc_15D14:
-		call	sub_1F377
+		call	Input_Drain_1F377
 		lea	ax, [bp+var_8E]
 		push	ax
 		call	sub_45D42
@@ -3424,7 +3424,7 @@ loc_15D4C:
 		push	0
 		push	word ptr [di+6Fh]
 		push	word ptr [di+6Bh]
-		call	sub_4163D
+		call	Sound_Play_4163D
 		push	dx
 		push	ax
 		pop	eax
@@ -3477,7 +3477,7 @@ loc_15DDC:
 		jz	short loc_15DF4
 		push	large [bp+var_60]
 		push	word ptr [di+6Bh]
-		call	sub_417DC
+		call	Sound_Stop_417DC
 		add	sp, 6
 
 loc_15DF4:
@@ -3614,7 +3614,7 @@ loc_15F00:
 loc_15F0A:
 		push	large [bp+var_60]
 		push	word ptr [di+6Bh]
-		call	sub_41729
+		call	Sound_IsFinished_41729
 		add	sp, 6
 		or	al, al
 		jnz	short loc_15F49
@@ -3738,7 +3738,7 @@ loc_16009:
 		jnz	short loc_16086
 		push	large [bp+var_60]
 		push	word ptr [di+6Bh]
-		call	sub_41729
+		call	Sound_IsFinished_41729
 		add	sp, 6
 		or	al, al
 		jnz	short loc_16044
@@ -3883,7 +3883,7 @@ loc_16131:
 
 loc_1613B:
 		inc	word ptr [di+6Fh]
-		call	sub_1F377
+		call	Input_Drain_1F377
 		jmp	loc_165D1
 
 loc_16146:
@@ -3930,7 +3930,7 @@ loc_161A2:
 
 loc_161AF:
 		mov	[bp+var_71], 0
-		call	sub_1F377
+		call	Input_Drain_1F377
 		cmp	byte_603B5, 0
 		jz	short loc_161D0
 		push	word ptr [bp+var_60+2]
@@ -3955,7 +3955,7 @@ loc_161DD:
 		push	0
 		push	word ptr [di+6Fh]
 		push	word ptr [di+6Bh]
-		call	sub_4163D
+		call	Sound_Play_4163D
 		push	dx
 		push	ax
 		pop	eax
@@ -4008,7 +4008,7 @@ loc_1626D:
 		jz	short loc_16285
 		push	large [bp+var_64]
 		push	word ptr [di+6Bh]
-		call	sub_417DC
+		call	Sound_Stop_417DC
 		add	sp, 6
 
 loc_16285:
@@ -4145,7 +4145,7 @@ loc_16391:
 loc_1639B:
 		push	large [bp+var_64]
 		push	word ptr [di+6Bh]
-		call	sub_41729
+		call	Sound_IsFinished_41729
 		add	sp, 6
 		or	al, al
 		jnz	short loc_163DA
@@ -4269,7 +4269,7 @@ loc_1649A:
 		jnz	short loc_16517
 		push	large [bp+var_64]
 		push	word ptr [di+6Bh]
-		call	sub_41729
+		call	Sound_IsFinished_41729
 		add	sp, 6
 		or	al, al
 		jnz	short loc_164D5
@@ -4411,7 +4411,7 @@ loc_165C2:
 		cmp	byte_603DE, 0
 		jnz	short loc_165F4
 		inc	word ptr [di+6Fh]
-		call	sub_1F377
+		call	Input_Drain_1F377
 
 loc_165D1:
 		mov	ax, [di]

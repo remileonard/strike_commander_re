@@ -55,7 +55,7 @@ sub_75764	endp
 ; Attributes: thunk
 
 sub_75769	proc far
-		jmp	sub_C61B7
+		jmp	Gameflow_ExitToDosDialog_C61B7
 sub_75769	endp
 
 ; ----------------------------------------------------------------------

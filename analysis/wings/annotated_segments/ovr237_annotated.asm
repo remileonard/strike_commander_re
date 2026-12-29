@@ -6,7 +6,11 @@ ovr237		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_86F80		proc far
+; ==============================================================================================
+; far, LUE 2026-12-25 (WOG_CINEMATIQUES.md § 3 bis) : cinématique MIDGAM13, même code que
+; Midgame09_Play_82C40 avec le morceau 7 et 200 tops.
+; ==============================================================================================
+Midgame13_Play_86F80		proc far
 
 var_EE		= word ptr -0EEh
 var_76		= word ptr -76h
@@ -59,7 +63,7 @@ var_4		= byte ptr -4
 		push	ax
 		call	Music_LoadTune_13AF4
 		add	sp, 4
-		call	sub_1F377
+		call	Input_Drain_1F377
 		mov	[bp+var_12], 0
 		mov	byte ptr [bp+var_10+2], 2
 		mov	byte ptr [bp+var_10+3], 0
@@ -119,7 +123,7 @@ loc_87043:
 		push	si
 		lea	ax, [bp+var_EE]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_26]
 		push	ax
@@ -171,7 +175,7 @@ loc_870EC:
 		push	ax
 		lea	ax, [bp+var_EE]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	0
 		push	word_5DD44
@@ -234,7 +238,7 @@ loc_8718F:
 		push	ax
 		lea	ax, [bp+var_18]
 		push	ax
-		call	sub_46F0A
+		call	Palette_FadeFromColor_46F0A
 		add	sp, 0Ah
 		xor	eax, eax
 		mov	[bp+var_20], eax
@@ -253,11 +257,11 @@ loc_8718F:
 		push	ax
 		lea	ax, [bp+var_18]
 		push	ax
-		call	sub_46E45
+		call	Palette_FadeToColor_46E45
 		add	sp, 0Ah
 		lea	ax, [bp+var_8]
 		push	ax
-		call	sub_13CEA
+		call	Music_WaitTuneEnd_13CEA
 		pop	cx
 		push	0
 		lea	ax, [bp+var_8]
@@ -303,5 +307,5 @@ loc_87243:
 		pop	si
 		leave
 		retf
-sub_86F80		endp
+Midgame13_Play_86F80		endp
 ovr237		ends

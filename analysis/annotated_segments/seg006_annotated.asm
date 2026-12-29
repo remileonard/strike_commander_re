@@ -2422,7 +2422,11 @@ off_CC6A	dw offset loc_CBB9	; DATA XREF: Radio_PlayMessage+6Fr
 ; 0x368 slot 0 = PilotProfile_LoadATRB_12E47). Donc entite+0xB0 = FL (Flying), +0xB1 = TH,
 ; +0xB2 = VB, +0xB3 = CN, +0xB4 = LY, +0xB5 = AG, +0xB6 = AA, +0xB7 = SM, +0xB8 = AR, +0xB9 =
 ; 10e octet. Toute mention ci-dessus de TH pour +0xB0, CN pour +0xB1, LY pour +0xB3 ou FL pour
-; +0xB4 est a lire selon cette table.
+; +0xB4 est a lire selon cette table. | CORRECTION 2026-12-12 (reconstruction C++ de la
+; version disquette, mayTalk de STR0B95.CPP) : une valeur effective de 0 REFUSE le message, et
+; l'etat 2 (+0x149) aussi ; table des messages soumis au bavardage = 6, 7, 8, 0x10, 0x11, 0x20
+; ; paliers : > 14 toujours, < 4 : 80 s, < 8 : 60 s, < 12 : 40 s, sinon 20 s (secondes de
+; l'horloge du pilote +0x175).
 ; ==============================================================================================
 Radio_CanPlayMessage	proc far		; CODE XREF: seg004:2035P seg004:204DP ...
 

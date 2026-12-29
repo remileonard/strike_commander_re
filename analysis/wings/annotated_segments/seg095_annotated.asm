@@ -394,7 +394,11 @@ sub_40F73		endp
 
 ; Attributes: bp-based frame
 
-sub_40FF9		proc far
+; ==============================================================================================
+; far (carte, n) : ouvre SOUND\DIGITAL.PAK (aSOUND_1, aDIGITAL, aPAK), lit l'entrée n et rend
+; le son en mémoire (42 octets d'en-tête alloués, CRT_Malloc32_Retry).
+; ==============================================================================================
+Sound_LoadDigitalEntry_40FF9		proc far
 
 var_E4		= word ptr -0E4h
 var_83		= dword ptr -83h
@@ -567,7 +571,7 @@ loc_4119D:
 loc_411AB:
 		leave
 		retf
-sub_40FF9		endp
+Sound_LoadDigitalEntry_40FF9		endp
 
 ; ----------------------------------------------------------------------
 
@@ -711,7 +715,12 @@ sub_411AD		endp
 
 ; Attributes: bp-based frame
 
-sub_412F9		proc far
+; ==============================================================================================
+; far (carte, emplacement, sons, rang) : prépare un emplacement de son à partir du son de ce
+; rang d'une archive de sons chargée (sub_5252A). Appelée avant Sound_Play_4163D par les
+; cinématiques.
+; ==============================================================================================
+Sound_PrepareSlot_412F9		proc far
 
 arg_0		= word ptr  6
 arg_2		= word ptr  8
@@ -778,13 +787,18 @@ loc_4137A:
 		pop	si
 		pop	bp
 		retf
-sub_412F9		endp
+Sound_PrepareSlot_412F9		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_4137E		proc far
+; ==============================================================================================
+; far (carte, n) : si l'emplacement n n'est pas encore chargé, charge le son n de
+; SOUND\DIGITAL.PAK (Sound_LoadDigitalEntry_40FF9) ; compte les utilisations ; rend 1 si
+; chargé.
+; ==============================================================================================
+Sound_LoadDigital_4137E		proc far
 
 arg_0		= word ptr  6
 arg_2		= word ptr  8
@@ -811,7 +825,7 @@ loc_413A5:
 		push	[bp+arg_2]
 		push	di
 		push	cs
-		call	near ptr sub_40FF9
+		call	near ptr Sound_LoadDigitalEntry_40FF9
 		add	sp, 4
 		mov	bx, [bp+arg_2]
 		shl	bx, 3
@@ -853,7 +867,7 @@ loc_41407:
 		pop	si
 		pop	bp
 		retf
-sub_4137E		endp
+Sound_LoadDigital_4137E		endp
 
 ; ----------------------------------------------------------------------
 
@@ -967,7 +981,11 @@ sub_41465		endp
 
 ; Attributes: bp-based frame
 
-sub_41495		proc far
+; ==============================================================================================
+; far (carte, emplacement) : libère l'emplacement de son préparé par Sound_PrepareSlot_412F9
+; ou Sound_LoadDigital_4137E.
+; ==============================================================================================
+Sound_Release_41495		proc far
 
 var_6		= word ptr -6
 var_4		= word ptr -4
@@ -1128,7 +1146,7 @@ loc_415F7:
 		pop	si
 		leave
 		retf
-sub_41495		endp
+Sound_Release_41495		endp
 
 ; ----------------------------------------------------------------------
 
@@ -1156,7 +1174,7 @@ loc_4161B:
 		push	di
 		push	si
 		push	cs
-		call	near ptr sub_41495
+		call	near ptr Sound_Release_41495
 		add	sp, 4
 
 loc_41633:
@@ -1175,7 +1193,12 @@ sub_4160F		endp
 
 ; Attributes: bp-based frame
 
-sub_4163D		proc far
+; ==============================================================================================
+; far (carte, emplacement, a, b) : lance le son de l'emplacement sur une des 4 voix
+; (sub_41CEA), une fois (pas de bornes de boucle passées à sub_3E6F5, contrairement à
+; Sound_PlayLoop_4180F) ; rend la poignée (compteur [carte+16h]), 0 si l'emplacement est vide.
+; ==============================================================================================
+Sound_Play_4163D		proc far
 
 arg_0		= word ptr  6
 arg_2		= word ptr  8
@@ -1281,13 +1304,17 @@ loc_41720:
 		pop	si
 		pop	bp
 		retf
-sub_4163D		endp
+Sound_Play_4163D		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_41729		proc far
+; ==============================================================================================
+; far (carte, poignée) : 1 si aucune des 4 voix ne porte cette poignée ([voix+1Eh]), donc si
+; le son est fini ; 0 sinon.
+; ==============================================================================================
+Sound_IsFinished_41729		proc far
 
 var_1		= byte ptr -1
 arg_0		= word ptr  6
@@ -1323,7 +1350,7 @@ loc_41759:
 		mov	al, [bp+var_1]
 		leave
 		retf
-sub_41729		endp
+Sound_IsFinished_41729		endp
 
 ; ----------------------------------------------------------------------
 
@@ -1397,7 +1424,11 @@ sub_4175E		endp
 
 ; Attributes: bp-based frame
 
-sub_417DC		proc far
+; ==============================================================================================
+; far (carte, poignée) : cherche la voix qui porte cette poignée parmi les 4 et l'arrête
+; (sub_41465).
+; ==============================================================================================
+Sound_Stop_417DC		proc far
 
 arg_0		= word ptr  6
 arg_2		= dword ptr  8
@@ -1434,13 +1465,17 @@ loc_417FF:
 loc_4180D:
 		pop	bp
 		retf
-sub_417DC		endp
+Sound_Stop_417DC		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_4180F		proc far
+; ==============================================================================================
+; far (carte, emplacement, a, b) : comme Sound_Play_4163D mais passe en plus les mots +8 et
+; +0Ch du son (début et longueur de boucle) à sub_3E7BA : son joué en boucle.
+; ==============================================================================================
+Sound_PlayLoop_4180F		proc far
 
 arg_0		= word ptr  6
 arg_2		= word ptr  8
@@ -1558,7 +1593,7 @@ loc_41916:
 		pop	si
 		pop	bp
 		retf
-sub_4180F		endp
+Sound_PlayLoop_4180F		endp
 
 ; ----------------------------------------------------------------------
 
@@ -1897,7 +1932,13 @@ sub_41A95		endp
 
 ; Attributes: bp-based frame
 
-sub_41B2A		proc far
+; ==============================================================================================
+; far (carte, adresse de la poignée, valeur) : range la valeur dans le champ +26h de la voix
+; qui porte la poignée (sub_3E673), le même champ que le 4e argument de Sound_Play_4163D (255
+; d'ordinaire). Les cinématiques passent 128, 255, ou baissent de 30 à chaque image : volume
+; probable, non vérifié dans le pilote.
+; ==============================================================================================
+Sound_SetLevel_41B2A		proc far
 
 arg_0		= word ptr  6
 arg_2		= word ptr  8
@@ -1974,7 +2015,7 @@ loc_41BA6:
 		pop	si
 		pop	bp
 		retf
-sub_41B2A		endp
+Sound_SetLevel_41B2A		endp
 
 ; ----------------------------------------------------------------------
 
@@ -2227,7 +2268,7 @@ arg_4		= word ptr  0Ah
 		push	[bp+arg_2]
 		push	si
 		push	cs
-		call	near ptr sub_4137E
+		call	near ptr Sound_LoadDigital_4137E
 		add	sp, 4
 		or	al, al
 		jnz	short loc_41D1D
@@ -2300,7 +2341,7 @@ loc_41D67:
 		push	[bp+arg_2]
 		push	si
 		push	cs
-		call	near ptr sub_4137E
+		call	near ptr Sound_LoadDigital_4137E
 		add	sp, 4
 		or	al, al
 		jnz	short loc_41D9B

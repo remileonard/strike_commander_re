@@ -23,7 +23,7 @@ sub_595D0	endp
 ; Attributes: thunk
 
 sub_595D5	proc far
-		jmp	sub_7D36A
+		jmp	Midgame02_Play_7D36A
 sub_595D5	endp
 		db 0, 0, 0, 0, 0, 0
 stub226		ends

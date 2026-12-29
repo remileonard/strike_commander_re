@@ -465,12 +465,14 @@ sub_9EAAF		endp
 ; Attributes: bp-based frame
 
 ; ==============================================================================================
-; far. LUE EN PARTIE 2026-11-05. Écran des options du vol (appelé par sub_739C4 avec le bloc
-; de réglages, 63B4h = dword_7CAE4, base du segment de données 76730h). Chaque option est un
-; widget lié à un champ du bloc (sub_A09BD : liste de valeurs ; sub_A08AE : oui/non). Relevé :
-; « Sky Texture » +1Ah (byte_7CAFE), « Water Texture » +1Bh (byte_7CAFF), « Flight Model: »
-; +23h (word_7CB07, valeurs Ace / Veteran / Rookie), « Easy Landings » +25h (byte_7CB09), «
-; Enemy AI: » +2Dh (byte_7CB11, Ace / Veteran / Rookie). Libellés dans seg008 (base 54F0h).
+; far. LUE 2026-12-06 (analysis/pacific/PACIFIC_OPTIONS.md § 2 : 22 réglages, 6 boutons ; fond
+; FONTS\OPTIONS.SHP, police FOPTIONS). Écran des options du vol (appelé par sub_739C4 avec le
+; bloc de réglages, 63B4h = dword_7CAE4, base du segment de données 76730h). Chaque option est
+; un widget lié à un champ du bloc (sub_A09BD : liste de valeurs ; sub_A08AE : oui/non).
+; Relevé : « Sky Texture » +1Ah (byte_7CAFE), « Water Texture » +1Bh (byte_7CAFF), « Flight
+; Model: » +23h (word_7CB07, valeurs Ace / Veteran / Rookie), « Easy Landings » +25h
+; (byte_7CB09), « Enemy AI: » +2Dh (byte_7CB11, Ace / Veteran / Rookie). Libellés dans seg008
+; (base 54F0h).
 ; ==============================================================================================
 Options_FlightOptionsScreen_9EADA		proc far
 
@@ -1141,7 +1143,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_268], 1045h
 		mov	ax, [bp+var_70]
@@ -1172,7 +1174,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A09BD
+		call	near ptr Options_ListSetting_A09BD
 		add	sp, 16h
 		add	di, 0Ah
 		mov	ax, [bp+var_62]
@@ -1199,7 +1201,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_326], 1045h
 		mov	ax, [bp+var_7A]
@@ -1237,7 +1239,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_386], 1045h
 		mov	ax, [bp+var_84]
@@ -1275,7 +1277,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_3E6], 1045h
 		mov	ax, [bp+var_8E]
@@ -1313,7 +1315,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_446], 1045h
 		mov	ax, [bp+var_98]
@@ -1344,7 +1346,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A09BD
+		call	near ptr Options_ListSetting_A09BD
 		add	sp, 16h
 		add	di, 0Ah
 		mov	ax, [bp+var_62]
@@ -1372,7 +1374,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_504], 1045h
 		mov	ax, [bp+var_A2]
@@ -1404,7 +1406,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A09BD
+		call	near ptr Options_ListSetting_A09BD
 		add	sp, 16h
 		add	di, 0Ah
 		push	ss
@@ -1424,7 +1426,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A09BD
+		call	near ptr Options_ListSetting_A09BD
 		add	sp, 16h
 		add	di, 0Ah
 		mov	ax, [bp+var_62]
@@ -1451,7 +1453,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_620], 1045h
 		mov	ax, [bp+var_AC]
@@ -1535,7 +1537,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_6AE], 1045h
 		mov	ax, [bp+var_C2]
@@ -1573,7 +1575,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_70E], 1045h
 		mov	ax, [bp+var_CC]
@@ -1604,7 +1606,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A09BD
+		call	near ptr Options_ListSetting_A09BD
 		add	sp, 16h
 		add	di, 0Ah
 		mov	ax, [bp+var_62]
@@ -1631,7 +1633,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_7CC], 1045h
 		mov	ax, [bp+var_D6]
@@ -1669,7 +1671,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_82C], 1045h
 		mov	ax, [bp+var_E0]
@@ -1707,7 +1709,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_88C], 1045h
 		mov	ax, [bp+var_EA]
@@ -1738,7 +1740,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A09BD
+		call	near ptr Options_ListSetting_A09BD
 		add	sp, 16h
 		add	di, 0Ah
 		add	di, 5
@@ -1767,7 +1769,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_94A], 1045h
 		mov	ax, [bp+var_F4]
@@ -1805,7 +1807,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_9AA], 1045h
 		mov	ax, [bp+var_FE]
@@ -1843,7 +1845,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_A0A], 1045h
 		mov	ax, [bp+var_108]
@@ -1880,7 +1882,7 @@ loc_9EF45:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_A08AE
+		call	near ptr Options_SwitchSetting_A08AE
 		add	sp, 16h
 		mov	[bp+var_A6A], 1045h
 		mov	[bp+var_A1A], di
@@ -2322,7 +2324,7 @@ loc_9FDA1:
 		push	si
 		nop
 		push	cs
-		call	near ptr sub_A0806
+		call	near ptr Options_PresetAce_A0806
 		pop	cx
 		mov	word ptr [bp+var_60+2], 0
 		jmp	short loc_9FDEA
@@ -2333,7 +2335,7 @@ loc_9FDC4:
 		push	si
 		nop
 		push	cs
-		call	near ptr sub_A083E
+		call	near ptr Options_PresetVeteran_A083E
 		pop	cx
 		mov	word ptr [bp+var_5C], 0
 		jmp	short loc_9FDEA
@@ -2344,7 +2346,7 @@ loc_9FDD8:
 		push	si
 		nop
 		push	cs
-		call	near ptr sub_A0876
+		call	near ptr Options_PresetRookie_A0876
 		pop	cx
 		mov	word ptr [bp+var_5C+2], 0
 
@@ -3156,7 +3158,11 @@ Options_FlightOptionsScreen_9EADA		endp
 
 ; Attributes: bp-based frame
 
-sub_A0806		proc far
+; ==============================================================================================
+; far, LUE 2026-12-06. Bouton Ace du panneau d'options : décalages 37=0, 38=1, 41=0, 42=0,
+; 43=0, 44=0, 45 (mot)=0, 47=0, 48=1, 49=1, 35 (mot)=0 (PACIFIC_OPTIONS.md § 2.3).
+; ==============================================================================================
+Options_PresetAce_A0806		proc far
 
 arg_0		= word ptr  6
 
@@ -3178,13 +3184,17 @@ arg_0		= word ptr  6
 		pop	si
 		pop	bp
 		retf
-sub_A0806		endp
+Options_PresetAce_A0806		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_A083E		proc far
+; ==============================================================================================
+; far, LUE 2026-12-06. Bouton Veteran : décalages 37=1, 38=1, 41=0, 42=1, 43=1, 44=1, 45
+; (mot)=1, 47=1, 48=1, 49=1, 35 (mot)=1 (PACIFIC_OPTIONS.md § 2.3).
+; ==============================================================================================
+Options_PresetVeteran_A083E		proc far
 
 arg_0		= word ptr  6
 
@@ -3206,13 +3216,17 @@ arg_0		= word ptr  6
 		pop	si
 		pop	bp
 		retf
-sub_A083E		endp
+Options_PresetVeteran_A083E		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_A0876		proc far
+; ==============================================================================================
+; far, LUE 2026-12-06. Bouton Rookie : décalages 37=1, 38=0, 41=1, 42=1, 43=1, 44=1, 45
+; (mot)=2, 47=1, 48=0, 49=0, 35 (mot)=2 (PACIFIC_OPTIONS.md § 2.3).
+; ==============================================================================================
+Options_PresetRookie_A0876		proc far
 
 arg_0		= word ptr  6
 
@@ -3234,13 +3248,19 @@ arg_0		= word ptr  6
 		pop	si
 		pop	bp
 		retf
-sub_A0876		endp
+Options_PresetRookie_A0876		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_A08AE		proc far
+; ==============================================================================================
+; far, LUE 2026-12-06 (analysis/pacific/PACIFIC_OPTIONS.md § 2). Construit un réglage oui /
+; non du panneau d'options : widget (x, y, largeur, hauteur), libellé, octet du bloc, 2 choix
+; (dword_7771B : « On », « Off »). Texte = libellé + « On » si l'octet est non nul (sub_9E999)
+; ; un clic inverse l'octet (sub_9EAAF).
+; ==============================================================================================
+Options_SwitchSetting_A08AE		proc far
 
 var_E		= word ptr -0Eh
 var_C		= dword ptr -0Ch
@@ -3355,13 +3375,19 @@ loc_A09B7:
 		pop	si
 		leave
 		retf
-sub_A08AE		endp
+Options_SwitchSetting_A08AE		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_A09BD		proc far
+; ==============================================================================================
+; far, LUE 2026-12-06 (PACIFIC_OPTIONS.md § 2). Construit un réglage à liste : widget (x, y,
+; largeur, hauteur), libellé, mot du bloc, nombre de choix, table des choix. Un clic passe au
+; choix suivant (sub_9E846) ; une valeur hors de la liste revient à 0 et est récrite
+; (sub_9E789).
+; ==============================================================================================
+Options_ListSetting_A09BD		proc far
 
 var_10		= word ptr -10h
 var_E		= dword ptr -0Eh
@@ -3488,7 +3514,7 @@ loc_A0AD9:
 		pop	si
 		leave
 		retf
-sub_A09BD		endp
+Options_ListSetting_A09BD		endp
 
 ; ----------------------------------------------------------------------
 

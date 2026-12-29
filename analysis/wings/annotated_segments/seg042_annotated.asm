@@ -7,7 +7,13 @@ seg042		segment	para public 'CODE' use16
 
 ; Attributes: bp-based frame
 
-sub_1EE2D		proc far
+; ==============================================================================================
+; far (scène, images/s, couleur de fond, fenêtre) : LayerGroup_Construct_45C22 (cadence par
+; Scene_SetFps_45DE3 : 60 ÷ images/s tops par image), méthodes de la scène (1FD4h / 1FF4h),
+; vide le tampon du clavier (Keyboard_DrainBufferBIOS_578C9, Input_Drain_1F377). Même rôle que
+; Scene_Create_60273 de PACIFIC.EXE.
+; ==============================================================================================
+Scene_Create_1EE2D		proc far
 
 arg_0		= word ptr  6
 arg_2		= word ptr  8
@@ -40,14 +46,14 @@ loc_1EE46:
 		mov	byte ptr [si+1Fh], 0
 		mov	byte ptr [si+20h], 0
 		call	Keyboard_DrainBufferBIOS_578C9
-		call	sub_1F377
+		call	Input_Drain_1F377
 
 loc_1EE74:
 		mov	ax, si
 		pop	si
 		pop	bp
 		retf
-sub_1EE2D		endp
+Scene_Create_1EE2D		endp
 
 ; ----------------------------------------------------------------------
 
@@ -108,7 +114,13 @@ sub_1EE79		endp
 
 ; Attributes: bp-based frame
 
-sub_1EED1		proc far
+; ==============================================================================================
+; far (scène) : une image de scène. Touche de sortie (byte_603DE) : marque la scène finie
+; ([si+1Fh] = 1). Sinon : couleur de fond si ≠ 255, dessine chaque calque (méthode +10h),
+; recopie la surface, puis attend la durée d'une image (Stopwatch_WaitElapsed_5637A sur
+; [si+10h] tops). Même rôle que Scene_Render_D0660 de PACIFIC.EXE.
+; ==============================================================================================
+Scene_Render_1EED1		proc far
 
 var_8		= dword ptr -8
 var_3		= byte ptr -3
@@ -193,7 +205,7 @@ loc_1EF85:
 		pop	si
 		leave
 		retf
-sub_1EED1		endp
+Scene_Render_1EED1		endp
 
 ; ----------------------------------------------------------------------
 

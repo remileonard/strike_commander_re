@@ -6,7 +6,12 @@ ovr238		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_87290		proc far
+; ==============================================================================================
+; far (trois noms de la partie), cinématique 14 (MIDGAM03.PAK) : morceau 13 ; conversation 275
+; (274 si la variable 271 est posée) ; image 0 de l'entrée 2 avec fondu ; puis les suites et
+; les sons de la 3. analysis/wings/WOG_CINEMATIQUES.md § 3 ter.
+; ==============================================================================================
+Midgame14_Play_87290		proc far
 
 var_386		= word ptr -386h
 var_310		= word ptr -310h
@@ -257,7 +262,7 @@ loc_87405:
 		push	1
 		lea	ax, [bp+var_136]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_46]
 		push	ax
@@ -330,7 +335,7 @@ loc_87555:
 		add	ax, di
 		push	ax
 		push	[bp+var_26]
-		call	sub_412F9
+		call	Sound_PrepareSlot_412F9
 		add	sp, 8
 		inc	si
 
@@ -362,7 +367,7 @@ loc_87571:
 		push	ax
 		call	Palette_Upload_46BA1
 		add	sp, 8
-		call	sub_1F377
+		call	Input_Drain_1F377
 		xor	eax, eax
 		mov	[bp+var_2E], eax
 		mov	[bp+var_32], eax
@@ -384,7 +389,7 @@ loc_87571:
 		push	0
 		lea	ax, [bp+var_136]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		xor	si, si
 		jmp	short loc_87633
@@ -401,7 +406,7 @@ loc_87611:
 		push	ax
 		lea	ax, [bp+var_136]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		inc	si
 
@@ -414,7 +419,7 @@ loc_87633:
 		push	0Ch
 		lea	ax, [bp+var_2C4]
 		push	ax
-		call	sub_1EE2D
+		call	Scene_Create_1EE2D
 		add	sp, 8
 		lea	ax, [bp+var_24]
 		push	ax
@@ -474,7 +479,7 @@ loc_876E3:
 loc_876EB:
 		push	di
 		push	[bp+var_26]
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	di
 
@@ -590,7 +595,7 @@ loc_877C2:
 		push	ax
 		lea	ax, word ptr [bp+var_46]
 		push	ax
-		call	sub_46E45
+		call	Palette_FadeToColor_46E45
 		add	sp, 0Ah
 		push	0
 		push	word_5DD44
@@ -627,7 +632,7 @@ loc_87861:
 		push	ax
 		lea	ax, word ptr [bp+var_4E+2]
 		push	ax
-		call	sub_46F0A
+		call	Palette_FadeFromColor_46F0A
 		add	sp, 0Ah
 		lea	ax, word ptr [bp+var_4E+2]
 		push	ax
@@ -682,12 +687,12 @@ loc_878E1:
 loc_8790D:
 		lea	ax, [bp+var_2C4]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_87918:
 		push	[bp+var_52]
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -695,7 +700,7 @@ loc_87918:
 		push	[bp+var_52]
 		lea	ax, [bp+var_2C4]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		cmp	[bp+var_52], 0
 		jz	short loc_8794E
@@ -774,7 +779,7 @@ loc_879D6:
 		push	large 0FFh
 		push	large 0Bh
 		push	[bp+var_26]
-		call	sub_4163D
+		call	Sound_Play_4163D
 		add	sp, 0Ah
 
 loc_87A0B:
@@ -824,19 +829,19 @@ loc_87A5A:
 		push	large 0FFh
 		push	large 0Ch
 		push	[bp+var_26]
-		call	sub_4163D
+		call	Sound_Play_4163D
 		add	sp, 0Ah
 		mov	[bp+var_4F], 1
 
 loc_87A8F:
 		lea	ax, [bp+var_2C4]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_87A9A:
 		push	[bp+var_52]
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -844,7 +849,7 @@ loc_87A9A:
 		push	[bp+var_52]
 		lea	ax, [bp+var_2C4]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		cmp	[bp+var_52], 0
 		jz	short loc_87AD0
@@ -919,7 +924,7 @@ loc_87B58:
 		push	ax
 		lea	ax, word ptr [bp+var_46]
 		push	ax
-		call	sub_46E45
+		call	Palette_FadeToColor_46E45
 		add	sp, 0Ah
 		lea	ax, word ptr [bp+var_46]
 		push	ax
@@ -937,7 +942,7 @@ loc_87B83:
 loc_87B8B:
 		push	di
 		push	[bp+var_26]
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	di
 
@@ -1022,7 +1027,7 @@ loc_87C4D:
 loc_87C64:
 		push	di
 		push	[bp+var_26]
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	di
 
@@ -1126,5 +1131,5 @@ loc_87D1C:
 		pop	si
 		leave
 		retf
-sub_87290		endp
+Midgame14_Play_87290		endp
 ovr238		ends

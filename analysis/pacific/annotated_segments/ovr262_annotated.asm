@@ -840,7 +840,11 @@ sub_9E619		endp
 
 ; Attributes: bp-based frame
 
-sub_9E638		proc far
+; ==============================================================================================
+; far, LUE 2026-12-06. Valeurs initiales du bloc d'options dword_7CAE4 (PACIFIC_OPTIONS.md §
+; 2.4).
+; ==============================================================================================
+Options_InitBlock_9E638		proc far
 		push	bp
 		mov	bp, sp
 		mov	dword_7CAE4, 0
@@ -880,7 +884,7 @@ sub_9E638		proc far
 		mov	byte_7CB1C, 0
 		pop	bp
 		retf
-sub_9E638		endp
+Options_InitBlock_9E638		endp
 
 ; ----------------------------------------------------------------------
 

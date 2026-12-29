@@ -6,7 +6,14 @@ ovr232		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_82490		proc far
+; ==============================================================================================
+; far (registre), LUE 2026-12-25 (analysis/wings/WOG_CINEMATIQUES.md § 3 bis) : cinématique
+; MIDGAM08. Palette 0, morceau 8, scène à 12 images/s ; entrées 1 à 6 en (0, 0) (un journal
+; qui tourne) ; puis l'image de l'entrée registre + 7 (mov ax, [bp+arg_0] / add ax, 7) tenue
+; 150 tops ; fondu vers le noir (sub_46E45), attente de la fin du morceau (sub_13CEA), arrêt
+; (sub_13C38). Ouvre aussi CESTALK.PAK sans y jouer de voix.
+; ==============================================================================================
+Midgame08_Play_82490		proc far
 
 var_A3E		= word ptr -0A3Eh
 var_A1C		= word ptr -0A1Ch
@@ -165,7 +172,7 @@ arg_0		= word ptr  6
 		push	0
 		lea	ax, [bp+var_134]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_50]
 		push	ax
@@ -269,7 +276,7 @@ loc_82626:
 		push	ax
 		call	Palette_Upload_46BA1
 		add	sp, 8
-		call	sub_1F377
+		call	Input_Drain_1F377
 		xor	eax, eax
 		mov	[bp+var_38], eax
 		mov	[bp+var_3C], eax
@@ -293,7 +300,7 @@ loc_82626:
 		push	ax
 		lea	ax, [bp+var_134]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		xor	si, si
 		jmp	short loc_827B6
@@ -310,7 +317,7 @@ loc_82796:
 		push	ax
 		lea	ax, [bp+var_134]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		inc	si
 
@@ -327,7 +334,7 @@ loc_827B6:
 		push	0Ch
 		lea	ax, [bp+var_A3E]
 		push	ax
-		call	sub_1EE2D
+		call	Scene_Create_1EE2D
 		add	sp, 8
 		push	0
 		push	word_5DD44
@@ -365,12 +372,12 @@ loc_82803:
 loc_8282E:
 		lea	ax, [bp+var_A3E]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_82839:
 		push	di
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -378,7 +385,7 @@ loc_82839:
 		push	di
 		lea	ax, [bp+var_A3E]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		or	di, di
 		jz	short loc_82864
@@ -593,7 +600,7 @@ loc_82A4B:
 		push	ax
 		lea	ax, [bp+var_1A]
 		push	ax
-		call	sub_46E45
+		call	Palette_FadeToColor_46E45
 		add	sp, 0Ah
 		push	0
 		lea	ax, [bp+var_A3E]
@@ -602,7 +609,7 @@ loc_82A4B:
 		add	sp, 4
 		lea	ax, [bp+var_1C]
 		push	ax
-		call	sub_13CEA
+		call	Music_WaitTuneEnd_13CEA
 		pop	cx
 		push	0
 		lea	ax, [bp+var_1C]
@@ -734,5 +741,5 @@ loc_82BBF:
 		pop	si
 		leave
 		retf
-sub_82490		endp
+Midgame08_Play_82490		endp
 ovr232		ends

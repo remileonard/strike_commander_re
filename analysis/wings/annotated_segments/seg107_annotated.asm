@@ -370,7 +370,11 @@ sub_45B67		endp
 
 ; Attributes: bp-based frame
 
-sub_45B7D		proc far
+; ==============================================================================================
+; far (groupe, calque) : retire le calque de la liste (LinkedList_Remove_484C7) et le détruit
+; (méthode 0, argument 3). Même rôle que LayerGroup_Remove_665AB de PACIFIC.EXE.
+; ==============================================================================================
+LayerGroup_Remove_45B7D		proc far
 
 var_2		= word ptr -2
 arg_0		= word ptr  6
@@ -423,7 +427,7 @@ loc_45BD7:
 		pop	si
 		leave
 		retf
-sub_45B7D		endp
+LayerGroup_Remove_45B7D		endp
 
 ; ----------------------------------------------------------------------
 
@@ -1205,7 +1209,7 @@ arg_2		= word ptr  8
 		push	si
 		push	si
 		push	cs
-		call	near ptr sub_45B7D
+		call	near ptr LayerGroup_Remove_45B7D
 		add	sp, 4
 		cmp	byte ptr [si+16h], 0
 		jz	short loc_460C6
@@ -2170,7 +2174,12 @@ sub_465D1		endp
 
 ; Attributes: bp-based frame
 
-sub_4663A		proc far
+; ==============================================================================================
+; far (calque) : vrai quand le rang de l'image ([si+1Bh]) atteint le nombre d'images de la
+; suite (sub_4A3E2), donc après le dessin de la dernière. Même rôle que
+; AnimLayer_IsFinished_6703E de PACIFIC.EXE.
+; ==============================================================================================
+AnimLayer_IsFinished_4663A		proc far
 
 arg_0		= word ptr  6
 
@@ -2233,7 +2242,7 @@ loc_466A2:
 		pop	si
 		pop	bp
 		retf
-sub_4663A		endp
+AnimLayer_IsFinished_4663A		endp
 
 ; ----------------------------------------------------------------------
 

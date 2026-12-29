@@ -909,7 +909,7 @@ Les constantes sont celles d'une formule en unités anglaises : 550 pied·livre-
 `Enemy AI:` (`byte_7CB11`) pour un objet dont l'octet +81 vaut 255 (objets non identifiés) ; aucun facteur sinon
 (§ 9.2).
 
-Non utilisés par cette fonction : la poussée maximale de `THRS`, ses deux premiers u8 (152 et 180 pour le Corsair ; le premier est lu dans une variable qui ne sert pas) et son 6e champ (u32, 50).
+Non utilisés par cette fonction : la poussée maximale de `THRS`, ses deux premiers u8 (152 et 180 pour le Corsair ; le premier est lu dans une variable qui ne sert pas) et son 6e champ (u32, 50), qui sert au sol : c'est la vitesse (m/s) sous laquelle le nez est rabattu de 20 °/s² (Aero_ApplyGroundEffect_48C43 ; F4F3 : 40, F4F4 : 41, Corsair : 50). Strike Commander prend pour cela le champ 17 de JDYN.
 
 **Les champs 23 et 26 de `JDYN`.** Ce sont deux valeurs à la même place dans le chunk des deux jeux : le champ 23 est un
 mot à l'octet 61, le champ 26 un u32 à l'octet 67. Ce qui change, c'est le code qui les lit :
@@ -951,8 +951,7 @@ m = m × gain de la gouverne de profondeur
 si décrochage (bit 6) : m = 0
 α_max = JDYN champ 20 (octet 58 du chunk)          Corsair : 20°
 manche hors du neutre : consigne = α_max × m
-manche au neutre       : incidence actuelle gardée,
-                         bornée entre −calage (−volets) et la limite
+manche au neutre       : incidence actuelle gardée telle quelle
 borne finale : ± α_max × gain de la gouverne de profondeur
 ```
 
@@ -964,7 +963,8 @@ Un cas particulier du joueur (`byte_7CEF8` = 4 et `dword_7977E` = 1,0) ajoute le
 nulle, alerte) a lieu si |α| dépasse l'incidence de décrochage, comme Strike Commander, **ou si la vitesse passe sous
 la vitesse de décrochage** : partie entière du dernier champ de `THRS` (Corsair : 45 m/s), un huitième de moins quand
 le bit 1 des drapeaux est posé. Il ne touche que le joueur, et pas en `Flight Model: Rookie` (`word_7CB07` = 2). Force latérale :
-coefficient ÷ 8 au lieu de ÷ 4.
+coefficient ÷ 8 au lieu de ÷ 4. Pour le joueur, hors `Rookie`,
+elle est aussi nulle sous la vitesse du champ 24 de `JDYN` (mot, octet 63, m/s).
 
 **3. Traînée** (`Aero_ComputeDragWithFeedback_481AB`) : même formule, sauf selon l'option `Flight Model:` (`word_7CB07`) : la part de
 l'incidence au-delà de (calage + 1) compte × 0,797 (incidence négative) ou × 0,656 (positive) à 1, × 0,5 ou × 0,328 à 2.
@@ -976,7 +976,7 @@ Strike Commander met alors poussée et portance à zéro ; Pacific Strike divise
 compte la traînée deux fois.
 
 **5. Asservissement d'attitude** (`Aero_ComputeForcesMain_47600`) : incidence et dérapage forcés à ± 90° aussi en
-décrochage, pour les objets dont le type ([objet+2] & 6Fh) vaut 4Eh (type non identifié) ; Strike Commander ne le fait
+décrochage, pour les objets dont le type ([objet+2] & 6Fh) vaut 4Eh (les avions : le porte-avions fait le même test sur l'avion du joueur qui touche le pont) ; Strike Commander ne le fait
 que quand le flux vient de l'arrière.
 
 **6. Le tick** (`PhysicsTicks_4A8F4`) garde l'ordre de Strike Commander et ajoute :
@@ -1320,3 +1320,59 @@ La valeur 5 diffère (fuite seule), et 1 n'est pas un simple emplacement vide (r
 - Commandes de conversation à ajouter : `IF_FLAG`\*, `ELSE`\*, `ENDIF`\*, `GROUP_SHOT_COMMANDER`\*.
 - `PSConvPlayer::SetArchive` découpe les répliques en cherchant le mot 65 535 : le code lit chaque champ à sa place
   (tableau du § 4.2), et le mot 65 535 est le numéro de voix absent, pas une marque de fin.
+
+## Dégâts d'un avion par les obus (sources C : `STR5057.CPP`, `STR3A6D.CPP`, `STR4F25.CPP`, `OV745C.CPP`)
+
+- **Touche** (`nearTarget`, `hitParts`) : le trajet de l'obus pendant l'image est comparé aux boîtes du chunk `EXTE`, dans le repère
+  de l'avion. Il faut toucher une grande boîte (`*FUSE`, `*WING`, `*TAIL`) puis une partie de ce groupe ; la première partie touchée
+  dans l'ordre du fichier est retenue. Les groupes sont l'octet qui suit chaque nom du chunk `NAME` d'`OBJECTS\EXTENTS.IFF`.
+- **Répartition** (`Damage::apply`) : le blindage de la partie absorbe d'abord, puis ses systèmes à partir d'un système tiré au hasard ;
+  le reste passe à la partie suivante du fichier s'il vaut au moins 6 points. Un coup de 6 points ou moins est ignoré si le blindage a
+  encore 150 points, divisé par 4 à partir de 100, par 2 à partir de 50.
+- **Perte** (`Damage::health`) : dégâts en pourcentage du total au moins égaux au dernier mot du chunk `JINF`, ou système `PLAYER` détruit.
+- **Départ d'un obus** (`ShotList::fire`) : vitesse du 1er champ d'`INFO` (FORM `TRCR`) plus celle de l'avion, dispersion du 3e champ en m/s
+  sur chaque axe, moins la partie entière de l'écart latéral du canon (les tirs convergent à 1 s de vol).
+
+| Partie | Groupe | Blindage |
+|---|---|---|
+| `FFUSE` | `*FUSE` | `FARMOR` |
+| `FENGINE` | `*FUSE` | `FEARMOR` |
+| `FCOCKPIT` | `*FUSE` | `FCARMOR` |
+| `WWINGL` | `*WING` | `WLARMOR` |
+| `WWINGR` | `*WING` | `WRARMOR` |
+| `TRUDDER` | `*TAIL` | `TRARMOR` |
+| `TELEV` | `*TAIL` | `TEARMOR` |
+
+Dans libRealSpace : `PSMission::selectHitZone`, `PSMission::damagePlane`, `PSPlane::takeZoneDamage`, `PSPlane::gunInitialVelocity`.
+
+## Bombes, torpilles et navires (sources C : `STR36FA.CPP`, `STR4BBE.CPP`, `STR44AA.CPP`, `STR3A6D.CPP`, `STR44FD.CPP`, `STR44FDT.CPP`)
+
+- **Bombe, roquette** : choc direct = mot du chunk `DAMG` de l'arme, sur la partie touchée ; puis souffle = 2e mot du chunk `EXPL`, dégressif
+  jusqu'au rayon (1er mot), mesuré depuis la surface de l'objet. Le souffle touche la première partie trouvée dans l'ordre du fichier.
+- **Torpille** (`TypeT`, `ObjT`) : chunk `RTRP` = mot durée de course (s), u32 vitesse (m/s). Sur l'eau elle court à 1 m de hauteur ; elle
+  disparaît à la fin du temps ou en atteignant la terre ; lâchée sur la terre, elle explose.
+- **Navire** (`ObjShip::checkDamage`) : chaque système `HRSIDE` ou `HLSIDE` détruit ajoute un pas de gîte (vers son côté) et un pas
+  d'enfoncement. Le navire coule quand l'enfoncement atteint le 1er champ de `SHPD`, chavire quand la gîte atteint le 2e.
+- **Objet au sol** (`Type::step`) : détruit quand le total des dégâts atteint le mot du chunk `DAMG` ; 65 535 = indestructible.
+
+| Champ de `SHPD` | Type | Rôle |
+|---|---|---|
+| 1 | mot | enfoncement auquel le navire coule |
+| 2 | mot | gîte à laquelle il chavire (degrés) |
+| 3 | u32 ÷ 256 | profondeur maximale en chavirant (m) |
+| 4 | u32 ÷ 256 | enfoncement en chavirant (× 10 m/s) |
+| 5 | u32 ÷ 256 | gîte en chavirant (× 10 degrés/s) |
+| 6 | u32 ÷ 256 | profondeur à laquelle le navire qui coule disparaît (m) |
+| 7 | u32 ÷ 256 | enfoncement en coulant (× 40 m/s) |
+| 8 | u32 ÷ 256 | inclinaison maximale en longueur (degrés) |
+| 9 | u32 ÷ 256 | inclinaison ajoutée à chaque image (degrés) |
+| 10 | u32 ÷ 256 | gîte ajoutée par flanc détruit (degrés) |
+| 11 | u32 ÷ 256 | enfoncement ajouté par flanc détruit (m) |
+| 12 | mot | rôle non établi |
+
+Dans libRealSpace : `PSDamage`, `PSMission::detonate`, `PSMissionActorsShip`, `PSTorpedo`. Non porté : les 23 explosions successives du
+napalm (chunk `NEXP`), les débris d'un navire touché (`flushSmoke`).
+
+- **Feu d'un navire** (`ObjSmoke::emit`) : à la perte d'un flanc, l'explosion du navire (chunk `EXPL`, sans dégâts) et un objet `SMOKEGEN`
+  (130 s, une bouffée toutes les 1,9 s, montée 12 m/s) sont posés au centre du flanc, à la hauteur du bas de la boîte `SBRIDGE` ;
+  rien sans boîte `SBRIDGE` (`ALC`, `BARGE`, `BARGE2`). Dans libRealSpace : `PSMissionActorsShip::burnAt`, `PSMission::addSmoke`.

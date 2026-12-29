@@ -1,0 +1,3578 @@
+[
+ {
+  "fichier": "WOG_MID_01.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [
+     "MIDGAM01.PAK 0"
+    ],
+    "musique": 2,
+    "fondu": 3,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 1 en (0, 0), fondu depuis le noir"
+   },
+   {
+    "plan": 1,
+    "images": 136,
+    "cadence": 60,
+    "secondes": 2.27,
+    "palettes": [
+     "MIDGAM01.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#0 0 à l'image 0"
+    ],
+    "note": "suites 2 à 5, 8 images/s"
+   },
+   {
+    "plan": 2,
+    "images": 184,
+    "cadence": 60,
+    "secondes": 3.07,
+    "palettes": [
+     "MIDGAM01.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#0 1 à l'image 136"
+    ],
+    "note": "suites 8 à 17"
+   },
+   {
+    "plan": 3,
+    "images": 36,
+    "cadence": 60,
+    "secondes": 0.6,
+    "palettes": [
+     "MIDGAM01.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "images 0 et 1 de l'entrée 20 en alternance, 9 tops chacune (Stopwatch_WaitElapsed_5637A, 8 + 1)"
+   },
+   {
+    "plan": 4,
+    "images": 96,
+    "cadence": 60,
+    "secondes": 1.6,
+    "palettes": [
+     "MIDGAM01.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#0 2 à l'image 32"
+    ],
+    "note": "suites 20 à 25"
+   },
+   {
+    "plan": 5,
+    "images": 36,
+    "cadence": 60,
+    "secondes": 0.6,
+    "palettes": [
+     "MIDGAM01.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "images 0 et 1 de l'entrée 20 en alternance, 9 tops chacune (Stopwatch_WaitElapsed_5637A, 8 + 1)"
+   },
+   {
+    "plan": 6,
+    "images": 96,
+    "cadence": 60,
+    "secondes": 1.6,
+    "palettes": [
+     "MIDGAM01.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "suites 20 à 25"
+   },
+   {
+    "plan": 7,
+    "images": 168,
+    "cadence": 60,
+    "secondes": 2.8,
+    "palettes": [
+     "MIDGAM01.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#0 3 à l'image 16"
+    ],
+    "note": "suites 31 à 37"
+   },
+   {
+    "plan": 8,
+    "images": 52,
+    "cadence": 12,
+    "secondes": 4.33,
+    "palettes": [
+     "MIDGAM01.PAK 41"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#0 4 à l'image 1"
+    ],
+    "note": "palette 41, 13 images/s, suites 42 et 43"
+   },
+   {
+    "plan": 9,
+    "images": 89,
+    "cadence": 15,
+    "secondes": 5.93,
+    "palettes": [
+     "MIDGAM01.PAK 45"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#0 5 à l'image 1"
+    ],
+    "note": "palette 45, 20 images/s, suites 46 à 52 (passage pas à pas vers la 44 non exprimé)"
+   },
+   {
+    "plan": 10,
+    "images": 91,
+    "cadence": 15,
+    "secondes": 6.07,
+    "palettes": [
+     "MIDGAM01.PAK 44"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#0 6 à l'image 1"
+    ],
+    "note": "palette 44, suites 54 à 58"
+   },
+   {
+    "plan": 11,
+    "images": 57,
+    "cadence": 12,
+    "secondes": 4.75,
+    "palettes": [
+     "MIDGAM01.PAK 59"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#0 7 à l'image 0"
+    ],
+    "note": "palette 59, 13 images/s, fond 6, 8 nuages, suites 60 à 88"
+   },
+   {
+    "plan": 12,
+    "images": 11,
+    "cadence": 10,
+    "secondes": 1.1,
+    "palettes": [
+     "MIDGAM01.PAK 117"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#0 8 à l'image 0"
+    ],
+    "note": "palette 117, 11 images/s, suite 118"
+   },
+   {
+    "plan": 13,
+    "images": 59,
+    "cadence": 12,
+    "secondes": 4.92,
+    "palettes": [
+     "MIDGAM01.PAK 117"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "fenêtre plein écran, suites 119 à 124, 15 images/s"
+   },
+   {
+    "plan": 14,
+    "images": 100,
+    "cadence": 60,
+    "secondes": 1.67,
+    "palettes": [
+     "MIDGAM01.PAK 117"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "100 tops"
+   },
+   {
+    "plan": 15,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la voix et de la musique"
+   }
+  ],
+  "secondes": 41.3
+ },
+ {
+  "fichier": "WOG_MID_02.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 60,
+    "cadence": 12,
+    "secondes": 5.0,
+    "palettes": [
+     "MIDGAM02.PAK 0"
+    ],
+    "musique": 12,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 5, 15 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 200,
+    "cadence": 60,
+    "secondes": 3.33,
+    "palettes": [
+     "MIDGAM02.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "dernière image, 200 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 8.4
+ },
+ {
+  "fichier": "WOG_MID_03.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 39,
+    "cadence": 10,
+    "secondes": 3.9,
+    "palettes": [
+     "MIDGAM03.PAK 1"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "suites 2 à 9, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 1,
+    "secondes": 1.0,
+    "palettes": [
+     "MIDGAM03.PAK 1"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#2 0 à l'image 0"
+    ],
+    "note": "son 0, 60 tops"
+   },
+   {
+    "plan": 2,
+    "images": 17,
+    "cadence": 15,
+    "secondes": 1.13,
+    "palettes": [
+     "MIDGAM03.PAK 1"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#2 1 à l'image 9"
+    ],
+    "note": "suites 10 et 11, 20 images/s"
+   }
+  ],
+  "secondes": 6.0
+ },
+ {
+  "fichier": "WOG_MID_04_0.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 469,
+    "cadence": 60,
+    "secondes": 7.82,
+    "palettes": [
+     "MIDGAM04.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 0, suites 1 à 4, 10 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 50,
+    "cadence": 60,
+    "secondes": 0.83,
+    "palettes": [
+     "MIDGAM04.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "50 tops"
+   },
+   {
+    "plan": 2,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "WWIPALS.PAK 5"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image 5 de WWISHPS (médailles non écrites), 150 tops"
+   },
+   {
+    "plan": 3,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 11.2
+ },
+ {
+  "fichier": "WOG_MID_04_1.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 490,
+    "cadence": 60,
+    "secondes": 8.17,
+    "palettes": [
+     "MIDGAM04.PAK 5"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 1, suites 6 à 9, 10 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 50,
+    "cadence": 60,
+    "secondes": 0.83,
+    "palettes": [
+     "MIDGAM04.PAK 5"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "50 tops"
+   },
+   {
+    "plan": 2,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "WWIPALS.PAK 13"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image 6 de WWISHPS (médailles non écrites), 150 tops"
+   },
+   {
+    "plan": 3,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 11.5
+ },
+ {
+  "fichier": "WOG_MID_05_A.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 300,
+    "cadence": 60,
+    "secondes": 5.0,
+    "palettes": [
+     "MIDGAM05.PAK 14"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 15, 300 tops"
+   }
+  ],
+  "secondes": 5.0
+ },
+ {
+  "fichier": "WOG_MID_05_B.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 532,
+    "cadence": 60,
+    "secondes": 8.87,
+    "palettes": [
+     "MIDGAM05.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "DIGITAL.PAK 9 à l'image 0"
+    ],
+    "note": "suites 1 à 7, 10 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 406,
+    "cadence": 60,
+    "secondes": 6.77,
+    "palettes": [
+     "MIDGAM05.PAK 8"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "suites 9 à 11"
+   },
+   {
+    "plan": 2,
+    "images": 300,
+    "cadence": 60,
+    "secondes": 5.0,
+    "palettes": [
+     "MIDGAM05.PAK 12"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrée 13, 300 tops"
+   },
+   {
+    "plan": 3,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 20.6
+ },
+ {
+  "fichier": "WOG_MID_06_A.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 231,
+    "cadence": 60,
+    "secondes": 3.85,
+    "palettes": [
+     "MIDGAM06.PAK 0"
+    ],
+    "musique": 10,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "suites 1 à 4, 10 images/s"
+   }
+  ],
+  "secondes": 3.9
+ },
+ {
+  "fichier": "WOG_MID_06_B.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 300,
+    "cadence": 60,
+    "secondes": 5.0,
+    "palettes": [
+     "MIDGAM06.PAK 6"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "tombe, 300 tops (nom non écrit)"
+   },
+   {
+    "plan": 1,
+    "images": 700,
+    "cadence": 60,
+    "secondes": 11.67,
+    "palettes": [
+     "MIDGAM06.PAK 8"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#5 0 à l'image 0",
+     "MIDNOISE.PAK#5 1 à l'image 329",
+     "MIDNOISE.PAK#5 1 à l'image 441",
+     "MIDNOISE.PAK#5 1 à l'image 553"
+    ],
+    "note": "suites 9 à 19, 10 images/s"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 16.7
+ },
+ {
+  "fichier": "WOG_MID_07.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 287,
+    "cadence": 60,
+    "secondes": 4.78,
+    "palettes": [
+     "MIDGAM07.PAK 0"
+    ],
+    "musique": 14,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#6 0 à l'image 0"
+    ],
+    "note": "suite 1, 10 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [
+     "MIDGAM07.PAK 2"
+    ],
+    "musique": 255,
+    "fondu": 2,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image 0 de l'entrée 3, fondu vers la palette 2"
+   },
+   {
+    "plan": 2,
+    "images": 567,
+    "cadence": 60,
+    "secondes": 9.45,
+    "palettes": [
+     "MIDGAM07.PAK 2"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#6 1 à l'image 0"
+    ],
+    "note": "suites 3, 4 et 5"
+   },
+   {
+    "plan": 3,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 14.3
+ },
+ {
+  "fichier": "WOG_MID_14.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [
+     "MIDGAM03.PAK 1"
+    ],
+    "musique": 255,
+    "fondu": 1,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image 0 de l'entrée 2, fondu depuis le noir"
+   },
+   {
+    "plan": 1,
+    "images": 39,
+    "cadence": 10,
+    "secondes": 3.9,
+    "palettes": [
+     "MIDGAM03.PAK 1"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "suites 2 à 9, 12 images/s"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 1,
+    "secondes": 1.0,
+    "palettes": [
+     "MIDGAM03.PAK 1"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#2 0 à l'image 0"
+    ],
+    "note": "son 0, 60 tops"
+   },
+   {
+    "plan": 3,
+    "images": 17,
+    "cadence": 15,
+    "secondes": 1.13,
+    "palettes": [
+     "MIDGAM03.PAK 1"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#2 1 à l'image 9"
+    ],
+    "note": "suites 10 et 11, 20 images/s"
+   },
+   {
+    "plan": 4,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 6.1
+ },
+ {
+  "fichier": "WOG_MID_08_0.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 7, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_1.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 8, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_2.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 9, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_3.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 10, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_4.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 11, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_5.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 12, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_6.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 13, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_7.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 14, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_8.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 15, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_9.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 16, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_10.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 17, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_11.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 18, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_12.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 19, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_13.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 20, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_14.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 21, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_15.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 22, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_16.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 23, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_17.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 24, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_18.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 25, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_19.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 26, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_20.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 27, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_21.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 28, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_22.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 29, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_23.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 30, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_24.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 31, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_25.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 32, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_26.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 33, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_27.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 34, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_28.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 35, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_29.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 36, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_30.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 37, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_31.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 38, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_32.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 39, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_33.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 40, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_34.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 41, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_35.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 42, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_36.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 43, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_37.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 44, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_38.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 45, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_39.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 46, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_40.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 47, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_08_41.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 8,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "entrées 1 à 6, 12 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM08.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "image de l'entrée 48, 150 tops"
+   },
+   {
+    "plan": 2,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 5.5
+ },
+ {
+  "fichier": "WOG_MID_09_0.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM09.PAK 0"
+    ],
+    "musique": 5,
+    "fondu": 2,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 0, image fixe"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 2.5
+ },
+ {
+  "fichier": "WOG_MID_09_1.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM09.PAK 2"
+    ],
+    "musique": 5,
+    "fondu": 2,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 1, image fixe"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 2.5
+ },
+ {
+  "fichier": "WOG_MID_09_2.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM09.PAK 4"
+    ],
+    "musique": 5,
+    "fondu": 2,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 2, image fixe"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 2.5
+ },
+ {
+  "fichier": "WOG_MID_09_3.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM09.PAK 6"
+    ],
+    "musique": 5,
+    "fondu": 2,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 3, image fixe"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 2.5
+ },
+ {
+  "fichier": "WOG_MID_09_4.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 150,
+    "cadence": 60,
+    "secondes": 2.5,
+    "palettes": [
+     "MIDGAM09.PAK 8"
+    ],
+    "musique": 5,
+    "fondu": 2,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 4, image fixe"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 2.5
+ },
+ {
+  "fichier": "WOG_MID_10_A.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 343,
+    "cadence": 60,
+    "secondes": 5.72,
+    "palettes": [
+     "MIDGAM10.PAK 0"
+    ],
+    "musique": 3,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#9 0 à l'image 0",
+     "MIDNOISE.PAK#9 0 à l'image 63",
+     "MIDNOISE.PAK#9 0 à l'image 126",
+     "MIDNOISE.PAK#9 0 à l'image 189",
+     "MIDNOISE.PAK#9 0 à l'image 252"
+    ],
+    "note": "suites 1 à 11, 10 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 80,
+    "cadence": 60,
+    "secondes": 1.33,
+    "palettes": [
+     "MIDGAM10.PAK 0"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "80 tops"
+   }
+  ],
+  "secondes": 7.0
+ },
+ {
+  "fichier": "WOG_MID_10_B.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 112,
+    "cadence": 60,
+    "secondes": 1.87,
+    "palettes": [
+     "MIDGAM10.PAK 12"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "suites 13 et 14, 10 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 35,
+    "cadence": 10,
+    "secondes": 3.5,
+    "palettes": [
+     "MIDGAM10.PAK 16"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "suites 17 à 20, 12 images/s"
+   },
+   {
+    "plan": 2,
+    "images": 80,
+    "cadence": 60,
+    "secondes": 1.33,
+    "palettes": [
+     "MIDGAM10.PAK 15"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "palette 15 (fin du passage depuis la 16), 80 tops"
+   },
+   {
+    "plan": 3,
+    "images": 30,
+    "cadence": 10,
+    "secondes": 3.0,
+    "palettes": [
+     "MIDGAM10.PAK 21"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "suites 22 à 31, 12 images/s"
+   },
+   {
+    "plan": 4,
+    "images": 100,
+    "cadence": 60,
+    "secondes": 1.67,
+    "palettes": [
+     "MIDGAM10.PAK 21"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "100 tops"
+   },
+   {
+    "plan": 5,
+    "images": 992,
+    "cadence": 60,
+    "secondes": 16.53,
+    "palettes": [
+     "MIDGAM10.PAK 32"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#9 1 à l'image 0",
+     "MIDNOISE.PAK#9 2 à l'image 272",
+     "MIDNOISE.PAK#9 3 à l'image 424"
+    ],
+    "note": "suites 33 à 79, 8 images/s"
+   },
+   {
+    "plan": 6,
+    "images": 200,
+    "cadence": 60,
+    "secondes": 3.33,
+    "palettes": [
+     "MIDGAM10.PAK 32"
+    ],
+    "musique": 255,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "200 tops"
+   },
+   {
+    "plan": 7,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 31.2
+ },
+ {
+  "fichier": "WOG_MID_11_0.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 47,
+    "cadence": 10,
+    "secondes": 4.7,
+    "palettes": [
+     "MIDGAM11.PAK 0"
+    ],
+    "musique": 0,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#10 0 à l'image 22",
+     "MIDNOISE.PAK#10 1 à l'image 33"
+    ],
+    "note": "variante 0, suites 1 à 5"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique (plaque 0 de LDEPLAK.SHP non écrite)"
+   }
+  ],
+  "secondes": 4.7
+ },
+ {
+  "fichier": "WOG_MID_11_1.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 47,
+    "cadence": 10,
+    "secondes": 4.7,
+    "palettes": [
+     "MIDGAM11.PAK 6"
+    ],
+    "musique": 0,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#10 0 à l'image 26",
+     "MIDNOISE.PAK#10 1 à l'image 37"
+    ],
+    "note": "variante 1, suites 7 à 12"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique (plaque 1 de LDEPLAK.SHP non écrite)"
+   }
+  ],
+  "secondes": 4.7
+ },
+ {
+  "fichier": "WOG_MID_11_2.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 47,
+    "cadence": 10,
+    "secondes": 4.7,
+    "palettes": [
+     "MIDGAM11.PAK 30"
+    ],
+    "musique": 0,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#10 0 à l'image 26",
+     "MIDNOISE.PAK#10 1 à l'image 37"
+    ],
+    "note": "variante 2, suites 31 à 36"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique (plaque 5 de LDEPLAK.SHP non écrite)"
+   }
+  ],
+  "secondes": 4.7
+ },
+ {
+  "fichier": "WOG_MID_11_3.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 46,
+    "cadence": 10,
+    "secondes": 4.6,
+    "palettes": [
+     "MIDGAM11.PAK 18"
+    ],
+    "musique": 0,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#10 0 à l'image 20",
+     "MIDNOISE.PAK#10 1 à l'image 31"
+    ],
+    "note": "variante 3, suites 19 à 23"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique (plaque 3 de LDEPLAK.SHP non écrite)"
+   }
+  ],
+  "secondes": 4.6
+ },
+ {
+  "fichier": "WOG_MID_11_4.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 46,
+    "cadence": 10,
+    "secondes": 4.6,
+    "palettes": [
+     "MIDGAM11.PAK 13"
+    ],
+    "musique": 0,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#10 0 à l'image 21",
+     "MIDNOISE.PAK#10 1 à l'image 32"
+    ],
+    "note": "variante 4, suites 14 à 17"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique (plaque 2 de LDEPLAK.SHP non écrite)"
+   }
+  ],
+  "secondes": 4.6
+ },
+ {
+  "fichier": "WOG_MID_11_5.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 45,
+    "cadence": 10,
+    "secondes": 4.5,
+    "palettes": [
+     "MIDGAM11.PAK 24"
+    ],
+    "musique": 0,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#10 0 à l'image 23",
+     "MIDNOISE.PAK#10 1 à l'image 34"
+    ],
+    "note": "variante 5, suites 25 à 29"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique (plaque 4 de LDEPLAK.SHP non écrite)"
+   }
+  ],
+  "secondes": 4.5
+ },
+ {
+  "fichier": "WOG_MID_11_6.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 47,
+    "cadence": 10,
+    "secondes": 4.7,
+    "palettes": [
+     "MIDGAM11.PAK 0"
+    ],
+    "musique": 0,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [
+     "MIDNOISE.PAK#10 0 à l'image 22",
+     "MIDNOISE.PAK#10 1 à l'image 33"
+    ],
+    "note": "variante 6, suites 1 à 5"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique (plaque 6 de LDEPLAK.SHP non écrite)"
+   }
+  ],
+  "secondes": 4.7
+ },
+ {
+  "fichier": "WOG_MID_12_0.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 88,
+    "cadence": 60,
+    "secondes": 1.47,
+    "palettes": [
+     "MIDGAM12.PAK 0"
+    ],
+    "musique": 0,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 0, 6 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 1.5
+ },
+ {
+  "fichier": "WOG_MID_12_1.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 88,
+    "cadence": 60,
+    "secondes": 1.47,
+    "palettes": [
+     "MIDGAM12.PAK 2"
+    ],
+    "musique": 0,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 1, 6 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 1.5
+ },
+ {
+  "fichier": "WOG_MID_12_2.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 88,
+    "cadence": 60,
+    "secondes": 1.47,
+    "palettes": [
+     "MIDGAM12.PAK 4"
+    ],
+    "musique": 0,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 2, 6 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 1.5
+ },
+ {
+  "fichier": "WOG_MID_12_3.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 88,
+    "cadence": 60,
+    "secondes": 1.47,
+    "palettes": [
+     "MIDGAM12.PAK 6"
+    ],
+    "musique": 0,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 3, 6 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 1.5
+ },
+ {
+  "fichier": "WOG_MID_12_4.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 88,
+    "cadence": 60,
+    "secondes": 1.47,
+    "palettes": [
+     "MIDGAM12.PAK 8"
+    ],
+    "musique": 0,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 4, 6 images/s"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 1.5
+ },
+ {
+  "fichier": "WOG_MID_13_0.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 200,
+    "cadence": 60,
+    "secondes": 3.33,
+    "palettes": [
+     "MIDGAM13.PAK 0"
+    ],
+    "musique": 7,
+    "fondu": 2,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 0, image fixe"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 3.4
+ },
+ {
+  "fichier": "WOG_MID_13_1.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 200,
+    "cadence": 60,
+    "secondes": 3.33,
+    "palettes": [
+     "MIDGAM13.PAK 2"
+    ],
+    "musique": 7,
+    "fondu": 2,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 1, image fixe"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 3.4
+ },
+ {
+  "fichier": "WOG_MID_13_2.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 200,
+    "cadence": 60,
+    "secondes": 3.33,
+    "palettes": [
+     "MIDGAM13.PAK 4"
+    ],
+    "musique": 7,
+    "fondu": 2,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 2, image fixe"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 3.4
+ },
+ {
+  "fichier": "WOG_MID_13_3.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 200,
+    "cadence": 60,
+    "secondes": 3.33,
+    "palettes": [
+     "MIDGAM13.PAK 6"
+    ],
+    "musique": 7,
+    "fondu": 2,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 3, image fixe"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 3.4
+ },
+ {
+  "fichier": "WOG_MID_13_4.IFF",
+  "plans": [
+   {
+    "plan": 0,
+    "images": 200,
+    "cadence": 60,
+    "secondes": 3.33,
+    "palettes": [
+     "MIDGAM13.PAK 8"
+    ],
+    "musique": 7,
+    "fondu": 2,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "variante 4, image fixe"
+   },
+   {
+    "plan": 1,
+    "images": 1,
+    "cadence": 60,
+    "secondes": 0.02,
+    "palettes": [],
+    "musique": 254,
+    "fondu": 0,
+    "attendre_le_son": false,
+    "voix": [],
+    "note": "arrêt de la musique"
+   }
+  ],
+  "secondes": 3.4
+ }
+]

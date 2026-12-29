@@ -734,7 +734,11 @@ Palette_LoadAndUpload_46E20		endp
 
 ; Attributes: bp-based frame
 
-sub_46E45		proc far
+; ==============================================================================================
+; far (palette, couleur, balayages, premier, nombre) : fondu bloquant de la palette vers une
+; couleur unie. Même rôle que Palette_FadeToColor_DFA0A de PACIFIC.EXE.
+; ==============================================================================================
+Palette_FadeToColor_46E45		proc far
 
 var_10		= word ptr -10h
 var_E		= word ptr -0Eh
@@ -841,13 +845,18 @@ loc_46EE4:
 		pop	si
 		leave
 		retf
-sub_46E45		endp
+Palette_FadeToColor_46E45		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_46F0A		proc far
+; ==============================================================================================
+; far (palette, couleur, balayages, premier, nombre) : fondu bloquant d'une couleur unie vers
+; la palette ; chaque étape (Palette_FadeStep_46DD3) est envoyée par Palette_Upload_46BA1 avec
+; l'attente donnée. Même rôle que Palette_FadeFromColor_DFAD1 de PACIFIC.EXE.
+; ==============================================================================================
+Palette_FadeFromColor_46F0A		proc far
 
 var_C		= word ptr -0Ch
 var_A		= word ptr -0Ah
@@ -926,7 +935,7 @@ loc_46F68:
 		pop	si
 		leave
 		retf
-sub_46F0A		endp
+Palette_FadeFromColor_46F0A		endp
 
 ; ----------------------------------------------------------------------
 

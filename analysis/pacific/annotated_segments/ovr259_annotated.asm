@@ -2054,7 +2054,13 @@ sub_9AB48		endp
 
 ; Attributes: bp-based frame
 
-sub_9AB56		proc far
+; ==============================================================================================
+; far, LUE 2026-12-06 (PACIFIC_OPTIONS.md § 3). Dialogue « Exit To DOS? » du vol (ALT+X, via
+; le stub sub_73879) : cadre FONTS\BLKBRD.SHP en (66, 37), police CSMLGP, texte en (112, 59),
+; boutons Yes (touche 21) et No (touche 49) à (56, 56) et (96, 56) du groupe. Rend vrai pour
+; Yes.
+; ==============================================================================================
+Flight_ExitToDosDialog_9AB56		proc far
 
 var_19C		= word ptr -19Ch
 var_196		= word ptr -196h
@@ -2722,7 +2728,7 @@ loc_9B2E3:
 		pop	si
 		leave
 		retf
-sub_9AB56		endp
+Flight_ExitToDosDialog_9AB56		endp
 
 ; ----------------------------------------------------------------------
 

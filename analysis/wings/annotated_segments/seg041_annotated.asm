@@ -199,7 +199,7 @@ loc_1EBE2:
 		push	ax
 		nop
 		push	cs
-		call	near ptr sub_1ECCB
+		call	near ptr Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, [bp+var_17C]
 		push	ax
@@ -356,7 +356,13 @@ sub_1ECB3		endp
 
 ; Attributes: bp-based frame
 
-sub_1ECCB		proc far
+; ==============================================================================================
+; far (lecteur, entrée, ressource, mode) : charge l'entrée n d'une archive ouverte par
+; IndexedRecordReader (IndexedRecordReader_AdvanceIndex_54C22) dans une ressource en mémoire ;
+; erreur si l'entrée est vide. Rôle déduit des appels de Midgame02_Play_7D36A et de
+; Music_LoadTune_13AF4 ; corps pas lu en entier.
+; ==============================================================================================
+Resource_LoadEntry_1ECCB		proc far
 
 var_46		= word ptr -46h
 var_1E		= dword ptr -1Eh
@@ -498,5 +504,5 @@ loc_1EE1B:
 		push	dx
 		push	ax
 		push	[bp+arg_2]
-sub_1ECCB		endp
+Resource_LoadEntry_1ECCB		endp
 seg041		ends

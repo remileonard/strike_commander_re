@@ -15,7 +15,7 @@ stru_59760	db 0CDh, 3Fh		; int_code
 ; Attributes: thunk
 
 sub_59780	proc far
-		jmp	sub_860F0
+		jmp	Midgame11_DrawPlaque_860F0
 sub_59780	endp
 
 ; ----------------------------------------------------------------------
@@ -23,7 +23,7 @@ sub_59780	endp
 ; Attributes: thunk
 
 sub_59785	proc far
-		jmp	sub_86155
+		jmp	Midgame11_Play_86155
 sub_59785	endp
 		db 0, 0, 0, 0, 0, 0
 stub235		ends

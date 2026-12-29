@@ -15,7 +15,7 @@ stru_59580	db 0CDh, 3Fh		; int_code
 ; Attributes: thunk
 
 sub_595A0	proc far
-		jmp	sub_78A05
+		jmp	Midgame01_PlayIntro_78A05
 sub_595A0	endp
 
 ; ----------------------------------------------------------------------
@@ -23,7 +23,7 @@ sub_595A0	endp
 ; Attributes: thunk
 
 sub_595A5	proc far
-		jmp	sub_789C0
+		jmp	Midgame01_NextVoice_789C0
 sub_595A5	endp
 		db 0, 0, 0, 0, 0, 0
 stub225		ends

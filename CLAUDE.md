@@ -308,6 +308,8 @@ strike_commander_re/
 │   │                                  plaque d'identité, Instant Action (panneaux, cibles, avion), visionneuse, générique
 │   │                                  ; IMPL_PS_MENUS.md : à porter, les menus dans libRealSpace (PSMainMenu, PSRegister, PSInstantAction ;
 │   │                                  RSFontManager, SCMainMenu, SCCredit, SCObjectViewer modifiés) — essai ps_menu_test sous Xvfb
+│   │                                  ; PACIFIC_OPTIONS.md : panneau d'options du vol (ALT+O, OPTIONS.SHP, 22 réglages), « Exit To DOS? » (ALT+X),
+│   │                                  fin de mission (byte_79B9B), PSFlightOptions de libRealSpace
 │   │                                  ; PACIFIC_CINEMATIQUES.md : cinématiques hors vol (voyage départ / carte / arrivée, pont du
 │   │                                  porte-avions à l'aller et au retour, funérailles, introduction, fin du jeu), MAPDATA.IFF, fichiers pour SCAnimationArchive (§ 13)
 │   ├── wings/                       analyse de WINGS_OF.EXE (Wings of Glory, --exe wings) : README.md, noms repris de
@@ -321,7 +323,9 @@ strike_commander_re/
 │   │                                  MVRS, GOAL, ATRB de 10 octets, classe d'habileté)
 │   │                                  ; IMPL_WOG_IA.md : IA portée (WOGIntel, WOGProf, WOGBrain, WOGPilot ; vitesses, plancher,
 │   │                                  manches et inclinaison par classe d'habileté)
-│   │                                  ; IMPL_WOG_ARMES.md : armes d'EGLORY.EXE (chunk TYPE → WPNS / WPNG / WPNB, postes sur HPTS,
+│   │                                  ; WOG_CINEMATIQUES.md : cinématiques de WINGS_OF.EXE (moteur de Pacific Strike, MIDGAMnn.PAK,
+                                  une fonction par cinématique) ; fichiers WOG_MID_nn.IFF dans midgames_iff/ (tools/wog_midgame_iff.py)
+                                  ; IMPL_WOG_ARMES.md : armes d'EGLORY.EXE (chunk TYPE → WPNS / WPNG / WPNB, postes sur HPTS,
 │   │                                  tir, plafonds de projectiles, enrayage) porté dans WOGEntity et WOGPlane
 │   │                                  ; eglory/ : fonctions d'EGLORY.EXE désassemblées (f_<adresse>.asm, jdyn, tick, dynm) et
 │   │                                  proposed_names.json (noms proposés relevés dans les documents) — tools/eglory/README.md
@@ -431,6 +435,8 @@ strike_commander_re/
 └── tools/
     ├── exe_paths.py                 chemins par exécutable ; tous les outils ci-dessous
     │                                  prennent --exe optest (défaut strike)
+    ├── wog_midgame_iff.py           cinématiques de Wings of Glory dans le format de libRealSpace → analysis/wings/midgames_iff/
+                                       (WOG_MID_nn.IFF, plans.json) — wings/WOG_CINEMATIQUES.md
     ├── ps_midgame_iff.py            introduction et fins de Pacific Strike dans le format des cinématiques de libRealSpace
     │                                  (SCAnimationArchive) → analysis/pacific/midgames_iff/ (PS_INTRO_*.IFF, PS_ENDING_*.IFF, plans.json)
     ├── ps_midgame_ref/              hors vol de Pacific Strike dans libRealSpace : introduction et fins (SCAnimationArchive, RSMidgame,

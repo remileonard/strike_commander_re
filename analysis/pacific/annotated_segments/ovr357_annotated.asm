@@ -137,7 +137,11 @@ sub_C611F		endp
 
 ; Attributes: bp-based frame
 
-sub_C61B7		proc far
+; ==============================================================================================
+; far, LUE 2026-12-06 (PACIFIC_OPTIONS.md § 3). Même dialogue « Exit to DOS? » hors vol, cadre
+; FONTS\GAMEBRD.SHP, groupe en (66, 117).
+; ==============================================================================================
+Gameflow_ExitToDosDialog_C61B7		proc far
 
 var_198		= word ptr -198h
 var_16E		= word ptr -16Eh
@@ -720,7 +724,7 @@ loc_C6866:
 		pop	si
 		leave
 		retf
-sub_C61B7		endp
+Gameflow_ExitToDosDialog_C61B7		endp
 
 ; ----------------------------------------------------------------------
 
@@ -1129,7 +1133,7 @@ var_1		= byte ptr -1
 		call	sub_60DA5
 		pop	cx
 		push	cs
-		call	near ptr sub_C61B7
+		call	near ptr Gameflow_ExitToDosDialog_C61B7
 		or	al, al
 		jnz	short loc_C6BC5
 		jmp	loc_C6C9F

@@ -960,7 +960,7 @@ arg_2		= word ptr  8
 		push	di
 		mov	si, [bp+arg_0]
 		mov	di, [bp+arg_2]
-		call	sub_1F377
+		call	Input_Drain_1F377
 		mov	byte ptr [bp+var_8], 0
 		mov	[bp+var_D], 0
 		mov	[bp+var_10], 0
@@ -1339,7 +1339,7 @@ loc_177A2:
 		push	cs
 		call	near ptr sub_178B9
 		pop	cx
-		call	sub_1F377
+		call	Input_Drain_1F377
 		push	si
 		push	cs
 		call	near ptr sub_173D6

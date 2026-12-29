@@ -152,7 +152,7 @@ loc_41F24:
 loc_420C5:
 		push	di
 		push	si
-		call	sub_4137E
+		call	Sound_LoadDigital_4137E
 		add	sp, 4
 		inc	di
 
@@ -243,7 +243,7 @@ arg_4		= word ptr  0Ah
 		push	word ptr [bx+2]
 		push	dx
 		push	si
-		call	sub_4163D
+		call	Sound_Play_4163D
 		add	sp, 0Ah
 
 loc_42150:
@@ -317,7 +317,7 @@ loc_421BF:
 		push	[bp+var_2]
 		push	di
 		push	si
-		call	sub_4163D
+		call	Sound_Play_4163D
 		add	sp, 0Ah
 
 loc_421CF:
@@ -434,7 +434,7 @@ loc_42237:
 		push	[bp+var_E]
 		push	[bp+arg_2]
 		push	si
-		call	sub_4163D
+		call	Sound_Play_4163D
 		push	dx
 		push	ax
 		pop	eax
@@ -483,7 +483,7 @@ arg_0		= word ptr  6
 		push	word ptr [bx+2]
 		push	word_603E4
 		push	si
-		call	sub_4180F
+		call	Sound_PlayLoop_4180F
 		push	dx
 		push	ax
 		pop	eax
@@ -499,7 +499,7 @@ arg_0		= word ptr  6
 		push	word ptr [bx+2]
 		push	word_603E6
 		push	si
-		call	sub_4180F
+		call	Sound_PlayLoop_4180F
 		push	dx
 		push	ax
 		pop	eax

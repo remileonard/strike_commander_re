@@ -228,7 +228,7 @@ loc_879B5:
 loc_879CB:
 		lea	ax, [bp+var_FE]
 		push	ax
-		call	sub_55100
+		call	Mission_RunLoop_55100
 		pop	cx
 		lea	ax, [bp+var_FE]
 		push	ax

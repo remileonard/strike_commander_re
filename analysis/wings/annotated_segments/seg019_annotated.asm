@@ -104,7 +104,7 @@ loc_A7B9:
 		push	ax
 		lea	ax, [bp+var_CA]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	0
 		push	6025h
@@ -750,7 +750,7 @@ loc_AC3A:
 		call	sub_13C38
 		add	sp, 4
 		push	si
-		call	sub_D20A
+		call	Gameflow_MedalConversation_D20A
 		pop	cx
 		mov	[bp+var_C], ax
 		or	ax, ax

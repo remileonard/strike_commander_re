@@ -15,7 +15,7 @@ stru_59670	db 0CDh, 3Fh		; int_code
 ; Attributes: thunk
 
 sub_59690	proc far
-		jmp	sub_80380
+		jmp	Midgame06_Play_80380
 sub_59690	endp
 		db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 stub230		ends

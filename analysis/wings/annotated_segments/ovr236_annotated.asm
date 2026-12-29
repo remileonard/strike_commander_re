@@ -6,7 +6,13 @@ ovr236		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_868D0		proc far
+; ==============================================================================================
+; far, LUE 2026-12-25 (WOG_CINEMATIQUES.md § 3 bis) : cinématique MIDGAM12. Variante v
+; (variables 760 à 763) ; palette 2v, morceau 0, scène à 6 images/s, suite de l'entrée 2v + 1
+; en (0, 0), arrêt de la musique. Voix de CESTALK (sub_1A714) seulement si [bp+var_1] ≠ 0, mis
+; à 0 au début : jamais jouée.
+; ==============================================================================================
+Midgame12_Play_868D0		proc far
 
 var_A04		= word ptr -0A04h
 var_9E2		= word ptr -9E2h
@@ -202,7 +208,7 @@ loc_86A09:
 		push	si
 		lea	ax, [bp+var_136]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_52]
 		push	ax
@@ -315,7 +321,7 @@ loc_86B94:
 		push	ax
 		call	Palette_Upload_46BA1
 		add	sp, 8
-		call	sub_1F377
+		call	Input_Drain_1F377
 		xor	eax, eax
 		mov	[bp+var_3A], eax
 		mov	[bp+var_3E], eax
@@ -331,7 +337,7 @@ loc_86B94:
 		push	ax
 		lea	ax, [bp+var_136]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, [bp+var_60]
 		push	ax
@@ -339,7 +345,7 @@ loc_86B94:
 		push	6
 		lea	ax, [bp+var_A04]
 		push	ax
-		call	sub_1EE2D
+		call	Scene_Create_1EE2D
 		add	sp, 8
 		push	0
 		push	word_5DD44
@@ -370,12 +376,12 @@ loc_86B94:
 loc_86C73:
 		lea	ax, [bp+var_A04]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_86C7E:
 		push	si
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -383,7 +389,7 @@ loc_86C7E:
 		push	si
 		lea	ax, [bp+var_A04]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		or	si, si
 		jz	short loc_86CA9
@@ -639,5 +645,5 @@ loc_86F01:
 		pop	si
 		leave
 		retf
-sub_868D0		endp
+Midgame12_Play_868D0		endp
 ovr236		ends

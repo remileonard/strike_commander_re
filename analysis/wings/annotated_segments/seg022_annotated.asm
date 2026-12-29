@@ -100,7 +100,19 @@ Gameflow_ClearFlags261_269_D1B1		endp
 
 ; Attributes: bp-based frame
 
-sub_D20A		proc far
+; ==============================================================================================
+; far (partie) : conversation de remise de médaille après une mission, 0 sinon ; appelée par
+; GOTO_NEXT_MISSION (Gameflow_RunEffect, loc_AC3A), qui lance alors
+; Gameflow_PlayMidgame_6741E(4, conversation). Lit les victoires du joueur v = mot
+; [partie+2AEh] (premier mot du bloc de 26 octets du pilote 0, rempli par
+; Gameflow_ReadMisn2Op_67CD9 avec le chunk KILL). Tests dans l'ordre, le premier qui réussit
+; pose sa variable (GameVar_SetFlag_A455) et rend la conversation : v >= 5, variable 261 nulle
+; et variable 271 nulle : 207 ; v >= 10, 262, 271 nulle : 208 ; v >= 15, 263, 271 nulle : 209
+; ; v >= 20, 264, 271 nulle : 210 ; v >= 30, variable 266 nulle : 212 (211 si la variable 271
+; est posée) ; v >= 60, variable 270 nulle : 214 (213 si 271 posée) ; sinon 0 (xor ax, ax au
+; début de seg023). analysis/wings/WOG_CINEMATIQUES.md § 3 ter.
+; ==============================================================================================
+Gameflow_MedalConversation_D20A		proc far
 
 arg_0		= word ptr  6
 
@@ -229,5 +241,5 @@ loc_D2FE:
 loc_D32B:
 		mov	ax, 0D5h
 		jmp	short loc_D332
-sub_D20A		endp
+Gameflow_MedalConversation_D20A		endp
 seg022		ends

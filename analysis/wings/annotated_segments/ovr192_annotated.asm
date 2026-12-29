@@ -520,7 +520,7 @@ loc_6E137:
 		push	ax
 		lea	ax, word ptr [bp+var_2C+2]
 		push	ax
-		call	sub_46E45
+		call	Palette_FadeToColor_46E45
 		add	sp, 0Ah
 		mov	[bp+var_16], 0Ah
 		mov	eax, dword_5E7D3
@@ -552,7 +552,7 @@ loc_6E137:
 		push	ax
 		lea	ax, [bp+var_6]
 		push	ax
-		call	sub_46F0A
+		call	Palette_FadeFromColor_46F0A
 		add	sp, 0Ah
 		add	si, 4
 		lea	ax, word ptr [bp+var_2C+2]
@@ -597,7 +597,7 @@ loc_6E1E1:
 		lea	dx, [bp+var_25C]
 		add	ax, dx
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		les	bx, [bp+var_24]
 		cmp	word ptr es:[bx+10h], 0FFFFh
@@ -618,7 +618,7 @@ loc_6E26E:
 		lea	dx, [bp+var_34A]
 		add	ax, dx
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_43], 0
 		lea	ax, word ptr [bp+var_40]
@@ -791,7 +791,7 @@ loc_6E433:
 loc_6E47C:
 		mov	al, es:[bx+1]
 		push	ax
-		call	sub_1391A
+		call	Text_DrawWithFont_1391A
 		add	sp, 0Ch
 		add	si, 7
 		lea	ax, [bp+var_372]
@@ -958,7 +958,7 @@ loc_6E59B:
 		push	ax
 		lea	ax, [bp+var_20]
 		push	ax
-		call	sub_46E45
+		call	Palette_FadeToColor_46E45
 		add	sp, 0Ah
 		lea	ax, [bp+var_20]
 		push	ax

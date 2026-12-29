@@ -4208,5 +4208,185 @@
     "new_name": "CRT_Atol_22B1",
     "segment": "seg000",
     "summary": "far (chaîne) : conversion texte → entier long de la bibliothèque C (atol) : saute les blancs (table de classes de caractères 4CFBh), signe + ou −, puis chiffres décimaux (mul cx avec cx = 10). Appelée par Conv_PlayScript_14F62 pour le numéro d'entrée de WWISHPS.PAK d'une figure de plan GROUP_SHOT_WWI."
+  },
+  "sub_7D36A": {
+    "new_name": "Midgame02_Play_7D36A",
+    "segment": "ovr226",
+    "summary": "far, LUE 2026-12-25 (analysis/wings/WOG_CINEMATIQUES.md § 3) : cinématique MIDGAM02 (le logo Wings of Glory). Palette = entrée 0 de MIDGAMES\\\\MIDGAM02.PAK (Palette_Upload_46BA1) ; morceau 12 (Music_LoadTune_13AF4, lancé par sub_13BB6) ; scène à 15 images/s sans effacement (Scene_Create_1EE2D(scène, 0Fh, 0FFh, fenêtre)) ; entrées 1 à 5 chargées (Resource_LoadEntry_1ECCB, mode 3) puis jouées l'une après l'autre en (0, 0) : AnimLayer_Construct_46599, LayerGroup_Add_45B40, Scene_Render_1EED1 jusqu'à AnimLayer_IsFinished_4663A, LayerGroup_Remove_45B7D ; dernière image tenue 200 tops (mov [bp+var_18], 0C8h ; boucle sur dword_5E7D3) ou jusqu'à la touche de sortie (byte_603DE) ; arrêt de la musique (sub_13C38)."
+  },
+  "sub_1EE2D": {
+    "new_name": "Scene_Create_1EE2D",
+    "segment": "seg042",
+    "summary": "far (scène, images/s, couleur de fond, fenêtre) : LayerGroup_Construct_45C22 (cadence par Scene_SetFps_45DE3 : 60 ÷ images/s tops par image), méthodes de la scène (1FD4h / 1FF4h), vide le tampon du clavier (Keyboard_DrainBufferBIOS_578C9, Input_Drain_1F377). Même rôle que Scene_Create_60273 de PACIFIC.EXE."
+  },
+  "sub_1EED1": {
+    "new_name": "Scene_Render_1EED1",
+    "segment": "seg042",
+    "summary": "far (scène) : une image de scène. Touche de sortie (byte_603DE) : marque la scène finie ([si+1Fh] = 1). Sinon : couleur de fond si ≠ 255, dessine chaque calque (méthode +10h), recopie la surface, puis attend la durée d'une image (Stopwatch_WaitElapsed_5637A sur [si+10h] tops). Même rôle que Scene_Render_D0660 de PACIFIC.EXE."
+  },
+  "sub_4663A": {
+    "new_name": "AnimLayer_IsFinished_4663A",
+    "segment": "seg107",
+    "summary": "far (calque) : vrai quand le rang de l'image ([si+1Bh]) atteint le nombre d'images de la suite (sub_4A3E2), donc après le dessin de la dernière. Même rôle que AnimLayer_IsFinished_6703E de PACIFIC.EXE."
+  },
+  "sub_45B7D": {
+    "new_name": "LayerGroup_Remove_45B7D",
+    "segment": "seg107",
+    "summary": "far (groupe, calque) : retire le calque de la liste (LinkedList_Remove_484C7) et le détruit (méthode 0, argument 3). Même rôle que LayerGroup_Remove_665AB de PACIFIC.EXE."
+  },
+  "sub_1ECCB": {
+    "new_name": "Resource_LoadEntry_1ECCB",
+    "segment": "seg041",
+    "summary": "far (lecteur, entrée, ressource, mode) : charge l'entrée n d'une archive ouverte par IndexedRecordReader (IndexedRecordReader_AdvanceIndex_54C22) dans une ressource en mémoire ; erreur si l'entrée est vide. Rôle déduit des appels de Midgame02_Play_7D36A et de Music_LoadTune_13AF4 ; corps pas lu en entier."
+  },
+  "sub_1F377": {
+    "new_name": "Input_Drain_1F377",
+    "segment": "seg046",
+    "summary": "far : vide les événements en attente (boucle sur TextScroll_FormatAndApply_55D7F tant qu'il en reste). Rôle déduit de la boucle ; corps pas lu en détail."
+  },
+  "sub_82490": {
+    "new_name": "Midgame08_Play_82490",
+    "segment": "ovr232",
+    "summary": "far (registre), LUE 2026-12-25 (analysis/wings/WOG_CINEMATIQUES.md § 3 bis) : cinématique MIDGAM08. Palette 0, morceau 8, scène à 12 images/s ; entrées 1 à 6 en (0, 0) (un journal qui tourne) ; puis l'image de l'entrée registre + 7 (mov ax, [bp+arg_0] / add ax, 7) tenue 150 tops ; fondu vers le noir (sub_46E45), attente de la fin du morceau (sub_13CEA), arrêt (sub_13C38). Ouvre aussi CESTALK.PAK sans y jouer de voix."
+  },
+  "sub_82C40": {
+    "new_name": "Midgame09_Play_82C40",
+    "segment": "ovr233",
+    "summary": "far, LUE 2026-12-25 (WOG_CINEMATIQUES.md § 3 bis) : cinématique MIDGAM09. Variante v = première des variables 760 à 763 posée (4 sinon) ; palette 2v, image fixe entrée 2v + 1 en (0, 0) (sub_4A194) ; morceau 5 ; fondu depuis le noir (sub_46F0A, 2 balayages par étape), 150 tops, fondu vers le noir (sub_46E45), attente de la fin du morceau (sub_13CEA), arrêt."
+  },
+  "sub_86F80": {
+    "new_name": "Midgame13_Play_86F80",
+    "segment": "ovr237",
+    "summary": "far, LUE 2026-12-25 (WOG_CINEMATIQUES.md § 3 bis) : cinématique MIDGAM13, même code que Midgame09_Play_82C40 avec le morceau 7 et 200 tops."
+  },
+  "sub_868D0": {
+    "new_name": "Midgame12_Play_868D0",
+    "segment": "ovr236",
+    "summary": "far, LUE 2026-12-25 (WOG_CINEMATIQUES.md § 3 bis) : cinématique MIDGAM12. Variante v (variables 760 à 763) ; palette 2v, morceau 0, scène à 6 images/s, suite de l'entrée 2v + 1 en (0, 0), arrêt de la musique. Voix de CESTALK (sub_1A714) seulement si [bp+var_1] ≠ 0, mis à 0 au début : jamais jouée."
+  },
+  "sub_46F0A": {
+    "new_name": "Palette_FadeFromColor_46F0A",
+    "segment": "seg110",
+    "summary": "far (palette, couleur, balayages, premier, nombre) : fondu bloquant d'une couleur unie vers la palette ; chaque étape (Palette_FadeStep_46DD3) est envoyée par Palette_Upload_46BA1 avec l'attente donnée. Même rôle que Palette_FadeFromColor_DFAD1 de PACIFIC.EXE."
+  },
+  "sub_46E45": {
+    "new_name": "Palette_FadeToColor_46E45",
+    "segment": "seg110",
+    "summary": "far (palette, couleur, balayages, premier, nombre) : fondu bloquant de la palette vers une couleur unie. Même rôle que Palette_FadeToColor_DFA0A de PACIFIC.EXE."
+  },
+  "sub_13CEA": {
+    "new_name": "Music_WaitTuneEnd_13CEA",
+    "segment": "seg026",
+    "summary": "far (morceau) : si la musique est active (byte_5AF76), attend que la séquence en cours soit finie (sub_9CCF rend 2)."
+  },
+  "sub_78A05": {
+    "new_name": "Midgame01_PlayIntro_78A05",
+    "segment": "ovr225",
+    "summary": "far, cinématique 1 (introduction, MIDGAM01.PAK), lue le 2026-12-25 : morceau 2 ; dix séquences (scène à 8, 13, 20, 11 puis 15 images/s) ; voix off = sons 0 à 8 de NOISE\\MIDNOISE.PAK entrée 0, l'un après l'autre (Midgame01_NextVoice_789C0), selon la fin de la voix précédente ou des minuteries ; 8 sous-titres du segment de données (dseg 3047h à 3113h, Widget_RenderComplexLayoutWrapper_4923E si byte_603B5) dans la zone (0, 152)-(319, 199) ; 8 calques fixes à des positions tirées au hasard (Math_RandomScale_39596, Layer_Construct_45F57) ; fenêtre agrandie à l'écran entier pour la dernière séquence. analysis/wings/WOG_CINEMATIQUES.md § 3 quater."
+  },
+  "sub_789C0": {
+    "new_name": "Midgame01_NextVoice_789C0",
+    "segment": "ovr225",
+    "summary": "far (compteur, carte son) : libère l'emplacement de son du compteur s'il vaut autre chose que −1 (Sound_Release_41495), incrémente le compteur et, si byte_603B4 est posé, lance l'emplacement suivant (Sound_Play_4163D, 4e argument 255) ; rend la poignée du son, 0 sinon."
+  },
+  "sub_7D730": {
+    "new_name": "Midgame03_Play_7D730",
+    "segment": "ovr227",
+    "summary": "far (trois noms de la partie), cinématique 3 (MIDGAM03.PAK) : morceau 13 ; conversation 82 ; entrée 0 en fond, conversation 186 ; suites 2 à 11 avec les sons 0 et 1 de MIDNOISE.PAK#2 ; conversation 187. analysis/wings/WOG_CINEMATIQUES.md § 3 ter."
+  },
+  "sub_7E3C0": {
+    "new_name": "Midgame04_Play_7E3C0",
+    "segment": "ovr228",
+    "summary": "far (trois noms de la partie, registre), cinématique 4 (MIDGAM04.PAK, WWISHPS.PAK, WWIPALS.PAK) : morceau 11 ; conversation du registre ; variante selon la variable 271 ; quatre suites, puis la vareuse (WWISHPS) avec une médaille (entrée 7) par variable 261 à 270 posée. analysis/wings/WOG_CINEMATIQUES.md § 3 ter."
+  },
+  "sub_7EBA0": {
+    "new_name": "Midgame05_Play_7EBA0",
+    "segment": "ovr229",
+    "summary": "far, cinématique 5 (MIDGAM05.PAK) : morceau 9 ; conversation 189 ; entrée 15 300 tops ; conversation 188 ; suites 1 à 11 avec le son 9 de SOUND\\DIGITAL.PAK ; entrée 13 300 tops. analysis/wings/WOG_CINEMATIQUES.md § 3 ter."
+  },
+  "sub_80380": {
+    "new_name": "Midgame06_Play_80380",
+    "segment": "ovr230",
+    "summary": "far (trois noms de la partie), cinématique 6 (MIDGAM06.PAK, enterrement) : morceau 10 ; suites 1 à 4 ; conversation 191 à 194 selon la variable 271 et le grade « Captain » ; tombe (entrée 7) avec le nom en majuscules (police de l'entrée 5) ; suites 9 à 19 avec les sons de MIDNOISE.PAK#5. analysis/wings/WOG_CINEMATIQUES.md § 3 ter."
+  },
+  "sub_819A0": {
+    "new_name": "Midgame07_Play_819A0",
+    "segment": "ovr231",
+    "summary": "far, cinématique 7 (MIDGAM07.PAK) : morceau 14, 10 images/s ; suite 1 ; entrée 3 avec fondu ; suites 3 à 5 ; sons de MIDNOISE.PAK#6. analysis/wings/WOG_CINEMATIQUES.md § 3 ter."
+  },
+  "sub_82F50": {
+    "new_name": "Midgame10_Play_82F50",
+    "segment": "ovr234",
+    "summary": "far, cinématique 10 (MIDGAM10.PAK, fin de la guerre) : morceau 3 ; suites 1 à 11 ; conversation 190 ; suites 13 à 79, passage pas à pas d'une palette à l'autre (Palette_FadeStep_46DD3) ; sons de MIDNOISE.PAK#9. analysis/wings/WOG_CINEMATIQUES.md § 3 ter."
+  },
+  "sub_86155": {
+    "new_name": "Midgame11_Play_86155",
+    "segment": "ovr235",
+    "summary": "far, cinématique 11 (MIDGAM11.PAK) : 7 variantes (variables 760 à 764 et 271), 12 images/s, sons 0 et 1 de MIDNOISE.PAK#10, puis une plaque de LDEPLAK.SHP (Midgame11_DrawPlaque_860F0). analysis/wings/WOG_CINEMATIQUES.md § 3 ter."
+  },
+  "sub_860F0": {
+    "new_name": "Midgame11_DrawPlaque_860F0",
+    "segment": "ovr235",
+    "summary": "far (n) : charge GAMEFLOW\\LDEPLAK.SHP (TextRenderer_LoadResourceFile_54D15) et dessine son image n en (82, 171) (sub_4A194, push large 0AB0052h)."
+  },
+  "sub_87290": {
+    "new_name": "Midgame14_Play_87290",
+    "segment": "ovr238",
+    "summary": "far (trois noms de la partie), cinématique 14 (MIDGAM03.PAK) : morceau 13 ; conversation 275 (274 si la variable 271 est posée) ; image 0 de l'entrée 2 avec fondu ; puis les suites et les sons de la 3. analysis/wings/WOG_CINEMATIQUES.md § 3 ter."
+  },
+  "sub_412F9": {
+    "new_name": "Sound_PrepareSlot_412F9",
+    "segment": "seg095",
+    "summary": "far (carte, emplacement, sons, rang) : prépare un emplacement de son à partir du son de ce rang d'une archive de sons chargée (sub_5252A). Appelée avant Sound_Play_4163D par les cinématiques."
+  },
+  "sub_4137E": {
+    "new_name": "Sound_LoadDigital_4137E",
+    "segment": "seg095",
+    "summary": "far (carte, n) : si l'emplacement n n'est pas encore chargé, charge le son n de SOUND\\DIGITAL.PAK (Sound_LoadDigitalEntry_40FF9) ; compte les utilisations ; rend 1 si chargé."
+  },
+  "sub_40FF9": {
+    "new_name": "Sound_LoadDigitalEntry_40FF9",
+    "segment": "seg095",
+    "summary": "far (carte, n) : ouvre SOUND\\DIGITAL.PAK (aSOUND_1, aDIGITAL, aPAK), lit l'entrée n et rend le son en mémoire (42 octets d'en-tête alloués, CRT_Malloc32_Retry)."
+  },
+  "sub_4163D": {
+    "new_name": "Sound_Play_4163D",
+    "segment": "seg095",
+    "summary": "far (carte, emplacement, a, b) : lance le son de l'emplacement sur une des 4 voix (sub_41CEA), une fois (pas de bornes de boucle passées à sub_3E6F5, contrairement à Sound_PlayLoop_4180F) ; rend la poignée (compteur [carte+16h]), 0 si l'emplacement est vide."
+  },
+  "sub_4180F": {
+    "new_name": "Sound_PlayLoop_4180F",
+    "segment": "seg095",
+    "summary": "far (carte, emplacement, a, b) : comme Sound_Play_4163D mais passe en plus les mots +8 et +0Ch du son (début et longueur de boucle) à sub_3E7BA : son joué en boucle."
+  },
+  "sub_41729": {
+    "new_name": "Sound_IsFinished_41729",
+    "segment": "seg095",
+    "summary": "far (carte, poignée) : 1 si aucune des 4 voix ne porte cette poignée ([voix+1Eh]), donc si le son est fini ; 0 sinon."
+  },
+  "sub_41495": {
+    "new_name": "Sound_Release_41495",
+    "segment": "seg095",
+    "summary": "far (carte, emplacement) : libère l'emplacement de son préparé par Sound_PrepareSlot_412F9 ou Sound_LoadDigital_4137E."
+  },
+  "sub_417DC": {
+    "new_name": "Sound_Stop_417DC",
+    "segment": "seg095",
+    "summary": "far (carte, poignée) : cherche la voix qui porte cette poignée parmi les 4 et l'arrête (sub_41465)."
+  },
+  "sub_41B2A": {
+    "new_name": "Sound_SetLevel_41B2A",
+    "segment": "seg095",
+    "summary": "far (carte, adresse de la poignée, valeur) : range la valeur dans le champ +26h de la voix qui porte la poignée (sub_3E673), le même champ que le 4e argument de Sound_Play_4163D (255 d'ordinaire). Les cinématiques passent 128, 255, ou baissent de 30 à chaque image : volume probable, non vérifié dans le pilote."
+  },
+  "sub_1391A": {
+    "new_name": "Text_DrawWithFont_1391A",
+    "segment": "seg025",
+    "summary": "far (mode, position, texte, police, surface) : écrit un texte avec une police d'images ; la cinématique 6 l'appelle avec mode 1, position (164, 97) et la police de l'entrée 5 de MIDGAM06.PAK pour graver le nom du pilote."
+  },
+  "sub_D20A": {
+    "new_name": "Gameflow_MedalConversation_D20A",
+    "segment": "seg022",
+    "summary": "far (partie) : conversation de remise de médaille après une mission, 0 sinon ; appelée par GOTO_NEXT_MISSION (Gameflow_RunEffect, loc_AC3A), qui lance alors Gameflow_PlayMidgame_6741E(4, conversation). Lit les victoires du joueur v = mot [partie+2AEh] (premier mot du bloc de 26 octets du pilote 0, rempli par Gameflow_ReadMisn2Op_67CD9 avec le chunk KILL). Tests dans l'ordre, le premier qui réussit pose sa variable (GameVar_SetFlag_A455) et rend la conversation : v >= 5, variable 261 nulle et variable 271 nulle : 207 ; v >= 10, 262, 271 nulle : 208 ; v >= 15, 263, 271 nulle : 209 ; v >= 20, 264, 271 nulle : 210 ; v >= 30, variable 266 nulle : 212 (211 si la variable 271 est posée) ; v >= 60, variable 270 nulle : 214 (213 si 271 posée) ; sinon 0 (xor ax, ax au début de seg023). analysis/wings/WOG_CINEMATIQUES.md § 3 ter."
   }
 }

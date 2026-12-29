@@ -547,7 +547,7 @@ loc_181C4:
 		push	dx
 		lea	ax, [bp+var_18A]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_10], 0
 		mov	[bp+var_D], 0
@@ -574,7 +574,7 @@ loc_18240:
 		push	dx
 		lea	ax, [bp+var_112]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	1Eh
 		call	CRT_Malloc16_Retry
@@ -677,7 +677,7 @@ loc_18344:
 		push	dx
 		lea	ax, [bp+var_18A]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_22]
 		push	ax
@@ -725,7 +725,7 @@ loc_183D8:
 		push	dx
 		lea	ax, [bp+var_112]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2Fh
 		call	CRT_Malloc16_Retry
@@ -1112,7 +1112,7 @@ loc_187B6:
 		push	dx
 		lea	ax, [bp+var_112]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	large 0
 		lea	ax, word ptr [bp+var_22]
@@ -1348,7 +1348,7 @@ loc_189E5:
 		mov	ax, si
 		add	ax, 0A8h
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		inc	di
 

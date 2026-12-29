@@ -7086,7 +7086,13 @@ MAIN_GAME_TICK_54FD2		endp
 
 ; Attributes: bp-based frame
 
-sub_55100		proc far
+; ==============================================================================================
+; far, LUE EN PARTIE 2026-12-06 (PACIFIC_OPTIONS.md § 4). Boucle d'une mission : tourne tant
+; que MAIN_GAME_TICK_54FD2 rend vrai et que le code de fin byte_79B9B vaut 0 ; pose 3 (joueur
+; détruit, drapeau 600) ou 2 / 3 selon byte_7769E et sub_7321A ; code 6 : sub_752B7 puis la
+; mission recommence. Exécute ensuite le script de fin de la mission.
+; ==============================================================================================
+Mission_RunLoop_55100		proc far
 
 var_12		= word ptr -12h
 var_10		= dword ptr -10h
@@ -7364,7 +7370,7 @@ loc_55398:
 		pop	si
 		leave
 		retf
-sub_55100		endp
+Mission_RunLoop_55100		endp
 
 ; ----------------------------------------------------------------------
 

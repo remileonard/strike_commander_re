@@ -586,7 +586,7 @@ loc_C84D:
 loc_C855:
 		lea	ax, [bp+var_130]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_C]
 		push	ax
@@ -645,7 +645,7 @@ loc_C8C6:
 		push	[bp+arg_4]
 		lea	ax, [bp+var_32A]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_16]
 		push	ax
@@ -717,7 +717,7 @@ loc_C996:
 		push	[bp+arg_2]
 		lea	ax, [bp+var_32A]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_20]
 		push	ax
@@ -748,7 +748,7 @@ loc_CA13:
 		push	9
 		lea	ax, [bp+var_1A8]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_30], 0
 		mov	[bp+var_2D], 0

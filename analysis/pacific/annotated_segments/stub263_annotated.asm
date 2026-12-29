@@ -31,7 +31,7 @@ sub_739B5	endp
 ; Attributes: thunk
 
 sub_739BA	proc far
-		jmp	sub_A09BD
+		jmp	Options_ListSetting_A09BD
 sub_739BA	endp
 
 ; ----------------------------------------------------------------------
@@ -39,7 +39,7 @@ sub_739BA	endp
 ; Attributes: thunk
 
 sub_739BF	proc far
-		jmp	sub_A08AE
+		jmp	Options_SwitchSetting_A08AE
 sub_739BF	endp
 
 ; ----------------------------------------------------------------------
@@ -55,7 +55,7 @@ sub_739C4	endp
 ; Attributes: thunk
 
 sub_739C9	proc far
-		jmp	sub_A0806
+		jmp	Options_PresetAce_A0806
 sub_739C9	endp
 
 ; ----------------------------------------------------------------------
@@ -63,7 +63,7 @@ sub_739C9	endp
 ; Attributes: thunk
 
 sub_739CE	proc far
-		jmp	sub_A083E
+		jmp	Options_PresetVeteran_A083E
 sub_739CE	endp
 
 ; ----------------------------------------------------------------------
@@ -71,7 +71,7 @@ sub_739CE	endp
 ; Attributes: thunk
 
 sub_739D3	proc far
-		jmp	sub_A0876
+		jmp	Options_PresetRookie_A0876
 sub_739D3	endp
 
 ; ----------------------------------------------------------------------

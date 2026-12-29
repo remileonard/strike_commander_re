@@ -120,7 +120,12 @@ class Shot:
         self.serial += 1
         it = self.item(f'pose{self.serial}', archive, entry, image, x, y, clip)
         self.stamps.append(it)
-        self.current.append(dict(it))
+        at = len(self.current)
+        for i, x in enumerate(self.current):
+            if x['kind'] == 'text':
+                at = i
+                break
+        self.current.insert(at, dict(it))
 
     def say(self, bank, rank):
         self.sounds.append((len(self.frames) - 1, (f'{SPEECH}#{bank}', rank)))

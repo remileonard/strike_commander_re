@@ -60,6 +60,20 @@ RadioFlags_ResetBank	endp
 ; aussi les references word_722EA -> word_722EE (SetReference16 0x523A/0x523E) : word_722EE =
 ; l'ennemi dans les six heures du joueur detecte au cycle precedent par
 ; AI_SelectWeaponMask_9665. Appelee une fois par frame par CombatTarget_WeaponActionSubsystem.
+; | 2026-12-12 SENS DES DRAPEAUX (poses pendant un cycle, lus au cycle suivant par
+; Radio_CombatChatterDispatch et Radio_PlayerSpottedCallout) : 6E4BC -> 6E4C8 = une arme du
+; joueur touche un avion ennemi ; 6E4BD -> 6E4C9 = une arme du joueur touche un avion ami
+; (AI_ProximityRadioCalloutTrigger_A002 ; message 14 et CN -3) ; 6E4BE -> 6E4CA = objet
+; detruit par son propre camp (World_OnObjectDestroyed_53A94 ; tireur = joueur -> CN -8 et
+; message 14) ; 6E4BF -> 6E4CB = objet detruit par le camp adverse (messages 13 et 15) ; 6E4C0
+; -> 6E4CC = une IA tire une arme autre que le canon sur le joueur (AI_BehaviorSelector ;
+; message 17) ; 6E4C1 -> 6E4CD = un pilote ennemi a reflechi (AI_TopLevelThink ; message 12) ;
+; 6E4C2 -> 6E4CE = une defense SWPN ennemie cherche une cible (SwpnInstance_Update_43491 ;
+; message 11) ; 6E4C3 -> 6E4D1 = l'avion du joueur lui-meme, pas une arme, touche ou detruit
+; un objet (message 28) ; 6E4C4 -> 6E4D2 = l'auteur de la destruction est un obus, categorie
+; 13 (message 15) ; 6E4C7 -> 6E4D8 = le joueur appuie sur la detente (Player_MainUpdate ; CN
+; -2 si sa cible est le pilote et l'arme n'est pas le canon). word_722E8 -> 722EC = tireur du
+; dernier objet detruit (le chef d'une arme, vtable+0x38, est son tireur).
 ; ==============================================================================================
 RadioFlags_ShiftHistory	proc far		; CODE XREF: RadioFlags_ResetBank+4Dp
 					; RadioFlags_ResetBank+52p ...

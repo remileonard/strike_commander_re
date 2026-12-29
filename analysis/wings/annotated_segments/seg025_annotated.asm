@@ -95,7 +95,12 @@ sub_1388E		endp
 
 ; Attributes: bp-based frame
 
-sub_1391A		proc far
+; ==============================================================================================
+; far (mode, position, texte, police, surface) : écrit un texte avec une police d'images ; la
+; cinématique 6 l'appelle avec mode 1, position (164, 97) et la police de l'entrée 5 de
+; MIDGAM06.PAK pour graver le nom du pilote.
+; ==============================================================================================
+Text_DrawWithFont_1391A		proc far
 
 var_E		= word ptr -0Eh
 var_C		= word ptr -0Ch
@@ -212,5 +217,5 @@ loc_139EC:
 		pop	si
 		leave
 		retf
-sub_1391A		endp
+Text_DrawWithFont_1391A		endp
 seg025		ends

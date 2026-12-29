@@ -13,7 +13,11 @@ loc_1F373:
 
 ; Attributes: bp-based frame
 
-sub_1F377		proc far
+; ==============================================================================================
+; far : vide les événements en attente (boucle sur TextScroll_FormatAndApply_55D7F tant qu'il
+; en reste). Rôle déduit de la boucle ; corps pas lu en détail.
+; ==============================================================================================
+Input_Drain_1F377		proc far
 
 var_C		= word ptr -0Ch
 var_4		= word ptr -4
@@ -52,7 +56,7 @@ loc_1F3B3:
 		jnz	short loc_1F381
 		leave
 		retf
-sub_1F377		endp
+Input_Drain_1F377		endp
 
 ; ----------------------------------------------------------------------
 
@@ -312,7 +316,7 @@ loc_1F5C9:
 
 loc_1F5DE:
 		push	cs
-		call	near ptr sub_1F377
+		call	near ptr Input_Drain_1F377
 		mov	[bp+var_3E], 0
 		xor	eax, eax
 		mov	[bp+var_42], eax

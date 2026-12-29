@@ -496,6 +496,34 @@ Remarques :
   tranche de tourner : α descend librement jusqu'à −calage, la portance s'annule, et seul le lacet fait
   piquer le nez.
 
+- **Écart volontaire de libRealSpace (2026-12-20) : la règle `A = α · |cos(roulis)|` n'est pas portée, et
+  l'orientation n'est pas arrondie.** `SCJetpPlane::pitchCommandDegrees` garde α tel quel manche au neutre.
+  La règle est bien dans le jeu (`Aero_ComputeAoACommand_48862`, et `Aircraft::pitchLaw` dans
+  `STR4401.CPP`) ; son intention n'est pas établie.
+  - **Pourquoi elle pose problème en flottants.** La gravité projetée sur les ailes contient déjà
+    cos(roulis). La règle l'applique une deuxième fois, à l'incidence du nez sans le calage de l'aile
+    (3° sur le F-16), et à chaque image sur une valeur déjà réduite : α tend vers 0 et l'aile garde ses 3°
+    de calage, soit 3 à 4 g et un virage manche lâché.
+  - **Pourquoi le jeu ne le montre pas.** Il ignore les rotations de moins de 0,21875° par image (5,5°/s à
+    25 images/s) et arrondit l'orientation au 1/256, ce qui cale l'avion à 90° pile, où le roulis est lu 0°.
+  - **Calcul simplifié** (F-16 à 288 m/s, manche au neutre, charge moyenne entre 4 et 6 s, 24 caps, force de
+    l'asservissement estimée : q' = 10 et 40) :
+
+    | Roulis | cos(roulis) | Jeu : règle et arrondis | Règle en calcul exact |
+    |---|---|---|---|
+    | 0° | 1,00 g | 1,00 g | 1,00 g |
+    | 30° | 0,87 g | 0,87 à 0,97 g | 2,0 g |
+    | 45° | 0,71 g | 0,71 à 1,1 g | 2,6 à 3,3 g |
+    | 60° | 0,50 g | 0,8 à 1,8 g | 2,8 à 3,6 g |
+    | 80° | 0,17 g | 0,7 à 1,9 g | 3,0 à 3,8 g |
+    | 90° | 0,00 g | 0,00 à 0,01 g | 3,0 à 3,8 g |
+
+    Sans la règle ni les arrondis, le calcul donne cos(roulis) à 0,01 g près, et à 90° une incidence de
+    −2,99° (−2,98° et 0,03 g relevés dans DOSBox). Entre 60 et 88°, la charge du jeu dépend du cap (de 0 à
+    près de 4 g) : ce comportement n'est pas reproduit.
+  - **Reste ouvert :** manche tiré, les arrondis du jeu réduisent aussi la charge (à mi-manche et 288 m/s,
+    3,8 à 4,9 g dans le jeu contre 7,2 g en calcul exact, calcul du 2026-12-19).
+
 **B. Servo — `Aero_ComputeForcesMain_4791E`** (seg102) :
 
 ```cpp

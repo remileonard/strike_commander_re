@@ -183,7 +183,7 @@ sub_73874	endp
 ; Attributes: thunk
 
 sub_73879	proc far
-		jmp	sub_9AB56
+		jmp	Flight_ExitToDosDialog_9AB56
 sub_73879	endp
 
 ; ----------------------------------------------------------------------

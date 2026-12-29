@@ -766,7 +766,7 @@ loc_24432:
 		push	0
 		lea	ax, [bp+var_21C]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		mov	ax, si
@@ -775,7 +775,7 @@ loc_24432:
 		push	1
 		lea	ax, [bp+var_21C]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		mov	ax, si
@@ -784,7 +784,7 @@ loc_24432:
 		push	0Bh
 		lea	ax, [bp+var_21C]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	di, si
 		add	di, 0C6h
@@ -808,7 +808,7 @@ loc_24432:
 		push	4
 		lea	ax, [bp+var_21C]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		mov	ax, si
@@ -817,7 +817,7 @@ loc_24432:
 		push	5
 		lea	ax, [bp+var_21C]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		mov	ax, si
@@ -826,7 +826,7 @@ loc_24432:
 		push	6
 		lea	ax, [bp+var_21C]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		mov	ax, si
@@ -835,7 +835,7 @@ loc_24432:
 		push	7
 		lea	ax, [bp+var_21C]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		mov	ax, si
@@ -844,7 +844,7 @@ loc_24432:
 		push	8
 		lea	ax, [bp+var_21C]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		mov	ax, si
@@ -853,7 +853,7 @@ loc_24432:
 		push	9
 		lea	ax, [bp+var_21C]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		mov	ax, si
@@ -862,7 +862,7 @@ loc_24432:
 		push	3
 		lea	ax, [bp+var_21C]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		mov	ax, si
@@ -871,7 +871,7 @@ loc_24432:
 		push	2
 		lea	ax, [bp+var_21C]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	2
 		mov	ax, si
@@ -880,7 +880,7 @@ loc_24432:
 		push	0Ah
 		lea	ax, [bp+var_21C]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_32], si
 		mov	ax, si
@@ -1820,7 +1820,7 @@ loc_25186:
 		push	ax
 		push	large 0AC00ACh
 		push	1
-		call	sub_1391A
+		call	Text_DrawWithFont_1391A
 		add	sp, 0Ch
 		push	si
 		call	PaletteScreen_ReleaseOwnership_21998

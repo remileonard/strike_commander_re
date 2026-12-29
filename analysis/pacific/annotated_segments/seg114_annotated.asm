@@ -238,7 +238,9 @@ Aero_ComputeAoAWithTrim_47DBA		endp
 ; la vitesse est sous Vs = partie entière du dernier champ de THRS ([si+41h], ÷8 de moins si
 ; le bit 1 de [si+92h] est posé) ; (3) le décrochage (portance nulle, bit 6 = pas au sol)
 ; n'est appliqué que si word_7977C > 10 images, l'objet est celui de word_7CADA (joueur) ET
-; word_7CB07 < 2 (option de difficulté : à 2, pas de décrochage).
+; word_7CB07 < 2 (option de difficulté : à 2, pas de décrochage). (4) force latérale nulle
+; aussi, sous les mêmes conditions (joueur, word_7CB07 < 2, plus de 10 images), si la vitesse
+; est sous [si+9Fh] = JDYN champ 24 (m/s).
 ; ==============================================================================================
 Aero_ComputeLiftAndSideForce_47E1E		proc far
 
@@ -1581,7 +1583,14 @@ Aero_ComputeAoACommand_48964		endp
 
 ; Attributes: bp-based frame
 
-sub_48C43		proc far
+; ==============================================================================================
+; far. LUE 2026-12-19. Équivalent d'Aero_ApplyGroundEffect de STRIKE : moment de tangage
+; d'Aero_ComputeForcesMain_47600, moins 20 °/s² quand l'avion est au sol et que sa vitesse sur
+; l'axe du nez est sous [si+3Ch]. Ce seuil est le 6e champ de THRS
+; (AircraftDynamics_ReadThrustChunk_B81AC : [+1Ah] de la structure posée à +22h ; F4F3 40,
+; F4F4 41, Corsair 50 m/s), alors que STRIKE prend le champ 17 de JDYN (control_speed).
+; ==============================================================================================
+Aero_ApplyGroundEffect_48C43		proc far
 
 arg_0		= word ptr  6
 
@@ -1619,7 +1628,7 @@ loc_48C8B:
 		pop	si
 		pop	bp
 		retf
-sub_48C43		endp
+Aero_ApplyGroundEffect_48C43		endp
 
 ; ----------------------------------------------------------------------
 
@@ -2075,7 +2084,7 @@ loc_49024:
 		sub	sp, 4
 		push	si
 		push	cs
-		call	near ptr sub_48C43
+		call	near ptr Aero_ApplyGroundEffect_48C43
 		pop	cx
 		mov	si, ax
 		mov	eax, [si]

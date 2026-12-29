@@ -1750,6 +1750,8 @@ sub_475EE		endp
 ; (asservissement d'attitude en racine carrée) ; une condition ajoutée : α et β sont forcés à
 ; ± 90° aussi quand l'objet du monde a ([objet+2] & 6Fh) = 4Eh ET le bit 6 de [si+92h]
 ; (décrochage) est posé (STRIKE : seulement quand le flux vient de l'arrière, v_corps.c1 < 0).
+; Le type 4Eh est celui des avions (même test sur l'avion du joueur dans le contact avec le
+; pont du porte-avions).
 ; ==============================================================================================
 Aero_ComputeForcesMain_47600		proc far
 

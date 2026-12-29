@@ -107,7 +107,7 @@ var_2		= word ptr -2
 		push	0
 		lea	ax, [bp+var_120]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_3C]
 		push	ax
@@ -163,7 +163,7 @@ loc_7CFD5:
 		push	1
 		lea	ax, [bp+var_120]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	0
 		cmp	byte ptr [bp+var_1E+2], 3
@@ -199,7 +199,7 @@ loc_7D074:
 		push	2
 		lea	ax, [bp+var_120]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	[bp+var_12]
 		mov	al, [bp+var_10]
@@ -217,7 +217,7 @@ loc_7D074:
 		push	ax
 		lea	ax, [bp+var_C]
 		push	ax
-		call	sub_46F0A
+		call	Palette_FadeFromColor_46F0A
 		add	sp, 0Ah
 		xor	eax, eax
 		mov	[bp+var_2E], eax
@@ -302,7 +302,7 @@ loc_7D198:
 		push	ax
 		lea	ax, [bp+var_C]
 		push	ax
-		call	sub_46E45
+		call	Palette_FadeToColor_46E45
 		add	sp, 0Ah
 		push	0
 		cmp	byte ptr [bp+var_28+2], 3
@@ -344,7 +344,7 @@ loc_7D1D5:
 		push	ax
 		lea	ax, [bp+var_C]
 		push	ax
-		call	sub_46F0A
+		call	Palette_FadeFromColor_46F0A
 		add	sp, 0Ah
 		mov	[bp+var_2E], 32h
 		mov	eax, dword_5E7D3
@@ -414,7 +414,7 @@ loc_7D2A6:
 		push	ax
 		lea	ax, [bp+var_C]
 		push	ax
-		call	sub_46E45
+		call	Palette_FadeToColor_46E45
 		add	sp, 0Ah
 		push	0
 		push	word_5DD44
@@ -481,7 +481,18 @@ sub_7CEC0		endp
 
 ; Attributes: bp-based frame
 
-sub_7D36A		proc far
+; ==============================================================================================
+; far, LUE 2026-12-25 (analysis/wings/WOG_CINEMATIQUES.md § 3) : cinématique MIDGAM02 (le logo
+; Wings of Glory). Palette = entrée 0 de MIDGAMES\\MIDGAM02.PAK (Palette_Upload_46BA1) ;
+; morceau 12 (Music_LoadTune_13AF4, lancé par sub_13BB6) ; scène à 15 images/s sans effacement
+; (Scene_Create_1EE2D(scène, 0Fh, 0FFh, fenêtre)) ; entrées 1 à 5 chargées
+; (Resource_LoadEntry_1ECCB, mode 3) puis jouées l'une après l'autre en (0, 0) :
+; AnimLayer_Construct_46599, LayerGroup_Add_45B40, Scene_Render_1EED1 jusqu'à
+; AnimLayer_IsFinished_4663A, LayerGroup_Remove_45B7D ; dernière image tenue 200 tops (mov
+; [bp+var_18], 0C8h ; boucle sur dword_5E7D3) ou jusqu'à la touche de sortie (byte_603DE) ;
+; arrêt de la musique (sub_13C38).
+; ==============================================================================================
+Midgame02_Play_7D36A		proc far
 
 var_156		= word ptr -156h
 var_152		= word ptr -152h
@@ -583,7 +594,7 @@ var_2		= word ptr -2
 		push	0
 		lea	ax, [bp+var_102]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_1E]
 		push	ax
@@ -622,14 +633,14 @@ loc_7D489:
 		push	word_5DD44
 		call	TextFormat_ReleaseAttribute_47B53
 		add	sp, 4
-		call	sub_1F377
+		call	Input_Drain_1F377
 		lea	ax, [bp+var_2C]
 		push	ax
 		push	0FFh
 		push	0Fh
 		lea	ax, [bp+var_124]
 		push	ax
-		call	sub_1EE2D
+		call	Scene_Create_1EE2D
 		add	sp, 8
 		push	0
 		push	[bp+var_12]
@@ -662,7 +673,7 @@ loc_7D512:
 		push	ax
 		lea	ax, [bp+var_102]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		inc	si
 
@@ -697,12 +708,12 @@ loc_7D546:
 loc_7D571:
 		lea	ax, [bp+var_124]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_7D57C:
 		push	di
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -710,7 +721,7 @@ loc_7D57C:
 		push	di
 		lea	ax, [bp+var_124]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		or	di, di
 		jz	short loc_7D5A7
@@ -874,5 +885,5 @@ loc_7D6D5:
 		pop	si
 		leave
 		retf
-sub_7D36A		endp
+Midgame02_Play_7D36A		endp
 ovr226		ends

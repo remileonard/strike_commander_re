@@ -1929,7 +1929,7 @@ loc_67725:
 		push	0Fh
 		lea	ax, [bp+var_242]
 		push	ax
-		call	sub_1EE2D
+		call	Scene_Create_1EE2D
 		add	sp, 8
 		mov	[bp+var_A], 0
 		push	0
@@ -1990,7 +1990,7 @@ loc_6779C:
 		push	si
 		lea	ax, [bp+var_F2]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	[bp+var_4]
 		push	di
@@ -2068,7 +2068,7 @@ loc_6786F:
 		push	si
 		lea	ax, [bp+var_F2]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	0
 		push	[bp+var_4]
@@ -2235,7 +2235,7 @@ loc_67A2D:
 		push	si
 		lea	ax, [bp+var_16A]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		mov	[bp+var_27], 0
 		lea	ax, word ptr [bp+var_24]
@@ -2348,10 +2348,10 @@ loc_67B2D:
 		push	ax
 		call	TextFormat_ReleaseAttribute_47B53
 		add	sp, 4
-		call	sub_1F377
+		call	Input_Drain_1F377
 		lea	ax, [bp+var_242]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 		push	100h
 		push	0
@@ -2360,7 +2360,7 @@ loc_67B2D:
 		push	ax
 		lea	ax, [bp+var_14]
 		push	ax
-		call	sub_46F0A
+		call	Palette_FadeFromColor_46F0A
 		add	sp, 0Ah
 		cmp	[bp+var_A], 0
 		jnz	short loc_67BC5
@@ -2385,7 +2385,7 @@ loc_67BCB:
 loc_67BDD:
 		lea	ax, [bp+var_242]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_67BE8:
@@ -2422,7 +2422,7 @@ loc_67BF7:
 		push	ax
 		lea	ax, [bp+var_14]
 		push	ax
-		call	sub_46E45
+		call	Palette_FadeToColor_46E45
 		add	sp, 0Ah
 
 loc_67C45:

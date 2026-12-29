@@ -6,7 +6,13 @@ ovr230		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_80380		proc far
+; ==============================================================================================
+; far (trois noms de la partie), cinématique 6 (MIDGAM06.PAK, enterrement) : morceau 10 ;
+; suites 1 à 4 ; conversation 191 à 194 selon la variable 271 et le grade « Captain » ; tombe
+; (entrée 7) avec le nom en majuscules (police de l'entrée 5) ; suites 9 à 19 avec les sons de
+; MIDNOISE.PAK#5. analysis/wings/WOG_CINEMATIQUES.md § 3 ter.
+; ==============================================================================================
+Midgame06_Play_80380		proc far
 
 var_3CA		= word ptr -3CAh
 var_354		= word ptr -354h
@@ -279,7 +285,7 @@ loc_804F5:
 		push	0
 		lea	ax, [bp+var_148]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_64]
 		push	ax
@@ -311,7 +317,7 @@ loc_805F0:
 		push	6
 		lea	ax, [bp+var_148]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_64]
 		push	ax
@@ -343,7 +349,7 @@ loc_8064D:
 		push	8
 		lea	ax, [bp+var_148]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_64]
 		push	ax
@@ -415,7 +421,7 @@ loc_80727:
 		add	ax, [bp+var_3A]
 		push	ax
 		push	di
-		call	sub_412F9
+		call	Sound_PrepareSlot_412F9
 		add	sp, 8
 		inc	si
 
@@ -447,7 +453,7 @@ loc_80742:
 		push	ax
 		call	Palette_Upload_46BA1
 		add	sp, 8
-		call	sub_1F377
+		call	Input_Drain_1F377
 		xor	eax, eax
 		mov	[bp+var_42], eax
 		mov	[bp+var_46], eax
@@ -490,7 +496,7 @@ loc_80800:
 		push	ax
 		lea	ax, [bp+var_148]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		inc	si
 
@@ -503,7 +509,7 @@ loc_80820:
 		push	5
 		lea	ax, [bp+var_148]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		push	3
 		lea	ax, word ptr [bp+var_5A]
@@ -511,7 +517,7 @@ loc_80820:
 		push	7
 		lea	ax, [bp+var_148]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		xor	si, si
 		jmp	short loc_80875
@@ -528,7 +534,7 @@ loc_80853:
 		push	ax
 		lea	ax, [bp+var_148]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		inc	si
 
@@ -545,7 +551,7 @@ loc_80875:
 		push	0Ah
 		lea	ax, [bp+var_308]
 		push	ax
-		call	sub_1EE2D
+		call	Scene_Create_1EE2D
 		add	sp, 8
 		push	0
 		push	word_5DD44
@@ -583,12 +589,12 @@ loc_808C2:
 loc_808EE:
 		lea	ax, [bp+var_308]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_808F9:
 		push	word ptr [bp+var_5E+2]
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -596,7 +602,7 @@ loc_808F9:
 		push	word ptr [bp+var_5E+2]
 		lea	ax, [bp+var_308]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		cmp	word ptr [bp+var_5E+2], 0
 		jz	short loc_8092F
@@ -676,7 +682,7 @@ loc_809C1:
 loc_809C9:
 		push	[bp+var_3A]
 		push	di
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	[bp+var_3A]
 
@@ -870,7 +876,7 @@ loc_80BC5:
 loc_80BCD:
 		push	[bp+var_3A]
 		push	di
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	[bp+var_3A]
 
@@ -1031,7 +1037,7 @@ loc_80D64:
 		push	ax
 		push	large 6100A4h
 		push	1
-		call	sub_1391A
+		call	Text_DrawWithFont_1391A
 		add	sp, 0Ch
 		mov	[bp+var_42], 12Ch
 		mov	eax, dword_5E7D3
@@ -1054,7 +1060,7 @@ loc_80DBA:
 loc_80DC2:
 		push	[bp+var_3A]
 		push	di
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	[bp+var_3A]
 
@@ -1217,7 +1223,7 @@ loc_80F76:
 		push	large 0FFh
 		push	large 6
 		push	di
-		call	sub_4180F
+		call	Sound_PlayLoop_4180F
 		push	dx
 		push	ax
 		pop	eax
@@ -1227,12 +1233,12 @@ loc_80F76:
 		lea	ax, word ptr [bp+var_314]
 		push	ax
 		push	di
-		call	sub_41B2A
+		call	Sound_SetLevel_41B2A
 		add	sp, 6
 		push	large 0FFh
 		push	large 6
 		push	di
-		call	sub_4180F
+		call	Sound_PlayLoop_4180F
 		push	dx
 		push	ax
 		pop	eax
@@ -1242,12 +1248,12 @@ loc_80F76:
 		lea	ax, word ptr [bp+var_310]
 		push	ax
 		push	di
-		call	sub_41B2A
+		call	Sound_SetLevel_41B2A
 		add	sp, 6
 		push	large 0FFh
 		push	large 6
 		push	di
-		call	sub_4180F
+		call	Sound_PlayLoop_4180F
 		push	dx
 		push	ax
 		pop	eax
@@ -1257,7 +1263,7 @@ loc_80F76:
 		lea	ax, word ptr [bp+var_30C]
 		push	ax
 		push	di
-		call	sub_41B2A
+		call	Sound_SetLevel_41B2A
 		add	sp, 6
 
 loc_80FFA:
@@ -1285,12 +1291,12 @@ loc_80FFF:
 loc_8102B:
 		lea	ax, [bp+var_308]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_81036:
 		push	word ptr [bp+var_5E]
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -1298,7 +1304,7 @@ loc_81036:
 		push	word ptr [bp+var_5E]
 		lea	ax, [bp+var_308]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		cmp	word ptr [bp+var_5E], 0
 		jz	short loc_8106C
@@ -1397,19 +1403,19 @@ loc_81124:
 		push	large 0FFh
 		push	large 7
 		push	di
-		call	sub_4163D
+		call	Sound_Play_4163D
 		add	sp, 0Ah
 		mov	byte ptr [bp+var_5E+1], 1
 
 loc_81152:
 		lea	ax, [bp+var_308]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_8115D:
 		push	word ptr [bp+var_62+2]
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -1417,7 +1423,7 @@ loc_8115D:
 		push	word ptr [bp+var_62+2]
 		lea	ax, [bp+var_308]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		cmp	word ptr [bp+var_62+2], 0
 		jz	short loc_81193
@@ -1498,12 +1504,12 @@ loc_811DE:
 loc_8123F:
 		lea	ax, [bp+var_308]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_8124A:
 		push	word ptr [bp+var_5E]
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -1511,7 +1517,7 @@ loc_8124A:
 		push	word ptr [bp+var_5E]
 		lea	ax, [bp+var_308]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		cmp	word ptr [bp+var_5E], 0
 		jz	short loc_81280
@@ -1603,19 +1609,19 @@ loc_81330:
 		push	large 0FFh
 		push	large 7
 		push	di
-		call	sub_4163D
+		call	Sound_Play_4163D
 		add	sp, 0Ah
 		mov	byte ptr [bp+var_5E+1], 1
 
 loc_8135E:
 		lea	ax, [bp+var_308]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_81369:
 		push	word ptr [bp+var_62+2]
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -1623,7 +1629,7 @@ loc_81369:
 		push	word ptr [bp+var_62+2]
 		lea	ax, [bp+var_308]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		cmp	word ptr [bp+var_62+2], 0
 		jz	short loc_8139F
@@ -1715,19 +1721,19 @@ loc_8144F:
 		push	large 0FFh
 		push	large 7
 		push	di
-		call	sub_4163D
+		call	Sound_Play_4163D
 		add	sp, 0Ah
 		mov	byte ptr [bp+var_5E+1], 1
 
 loc_8147D:
 		lea	ax, [bp+var_308]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_81488:
 		push	word ptr [bp+var_62+2]
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -1735,7 +1741,7 @@ loc_81488:
 		push	word ptr [bp+var_62+2]
 		lea	ax, [bp+var_308]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		cmp	word ptr [bp+var_62+2], 0
 		jz	short loc_814BE
@@ -1818,7 +1824,7 @@ loc_81540:
 loc_8156C:
 		lea	ax, [bp+var_308]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 		cmp	si, 0Ah
 		jnz	short loc_815B9
@@ -1828,25 +1834,25 @@ loc_8156C:
 		lea	ax, word ptr [bp+var_314]
 		push	ax
 		push	di
-		call	sub_41B2A
+		call	Sound_SetLevel_41B2A
 		add	sp, 6
 		push	word ptr [bp+var_5E+2]
 		lea	ax, word ptr [bp+var_310]
 		push	ax
 		push	di
-		call	sub_41B2A
+		call	Sound_SetLevel_41B2A
 		add	sp, 6
 		push	word ptr [bp+var_5E+2]
 		lea	ax, word ptr [bp+var_30C]
 		push	ax
 		push	di
-		call	sub_41B2A
+		call	Sound_SetLevel_41B2A
 		add	sp, 6
 		sub	word ptr [bp+var_5E+2], 1Eh
 
 loc_815B9:
 		push	word ptr [bp+var_5E]
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -1854,7 +1860,7 @@ loc_815B9:
 		push	word ptr [bp+var_5E]
 		lea	ax, [bp+var_308]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		cmp	word ptr [bp+var_5E], 0
 		jz	short loc_815EF
@@ -1926,15 +1932,15 @@ loc_81677:
 		jz	short loc_816A7
 		push	large [bp+var_314]
 		push	di
-		call	sub_417DC
+		call	Sound_Stop_417DC
 		add	sp, 6
 		push	large [bp+var_310]
 		push	di
-		call	sub_417DC
+		call	Sound_Stop_417DC
 		add	sp, 6
 		push	large [bp+var_30C]
 		push	di
-		call	sub_417DC
+		call	Sound_Stop_417DC
 		add	sp, 6
 
 loc_816A7:
@@ -1950,7 +1956,7 @@ loc_816B1:
 loc_816B9:
 		push	[bp+var_3A]
 		push	di
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	[bp+var_3A]
 
@@ -2064,7 +2070,7 @@ loc_817E5:
 		add	sp, 4
 		lea	ax, [bp+var_38]
 		push	ax
-		call	sub_13CEA
+		call	Music_WaitTuneEnd_13CEA
 		pop	cx
 		cmp	[bp+var_1], 0
 		jz	short loc_8181B
@@ -2073,7 +2079,7 @@ loc_817E5:
 loc_81806:
 		push	[bp+var_3A]
 		push	di
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	[bp+var_3A]
 
@@ -2211,5 +2217,5 @@ loc_81928:
 		pop	si
 		leave
 		retf
-sub_80380		endp
+Midgame06_Play_80380		endp
 ovr230		ends

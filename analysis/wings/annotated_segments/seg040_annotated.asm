@@ -3635,7 +3635,7 @@ arg_2		= word ptr  8
 		mov	word ptr [si+0Ah], 1C67h
 		push	si
 		push	si
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		push	0
 		push	si

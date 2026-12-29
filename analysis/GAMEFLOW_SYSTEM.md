@@ -70,12 +70,12 @@ Après le traitement de l'état : `[+232]` = 4, puis
 
 1. lecture du script de la mission courante `[+250]` (`Gameflow_LoadMissionScript_4A440` : `MISS`
    / `INFO`, `EFCT`) et **exécution** (`Gameflow_RunScriptPairs_36CF`) — au début de chaque mission
-   **et au retour de chaque vol** (sauf code de sortie 3, § 6) ; comme le départ a déjà fait passer
+   **et au retour de chaque vol** (sauf code de sortie 4, § 6) ; comme le départ a déjà fait passer
    à la mission désignée par `SET_NEXT_MISSION`, c'est le script de **cette** mission qui lit le
    résultat du vol : la mission elle-même quand son script désigne son propre numéro (MISS 2 :
    `SET_NEXT_MISSION 2`), sinon la suivante (MISS 0 : `SET_NEXT_MISSION 1` ; le vol de MISN-1a est
    lu par le script de MISS 1, qui commence par `IF_MISSION_SUCCESS 0`). Après
-   un chargement de partie (état 3) et un code de sortie 3, le script n'est pas joué ;
+   un chargement de partie (état 3), un code de sortie 4 et le choix « continuer » du menu d'accueil, le script n'est pas joué ;
 2. si `[+232]` vaut alors 4 ou 2 : sauvegarde automatique `gensave.tmp` ;
 3. tant que `[+232]` = 4 : une scène (`Gameflow_PlayScene_3B0B`) ;
 4. si `[+232]` = 1 : départ en vol (ci-dessus).
@@ -428,16 +428,43 @@ Puis : la mission est cherchée par son nom dans `GAMEFLOW.IFF` / `MLST` / `DATA
 `[+509 + index]` = **1 si succès, 2 sinon** (`IF_MISSION_SUCCESS`) ; l'argent est diminué du coût des avions
 perdus.
 
-Le code de sortie décide de la suite dans `Gameflow_MainLoop_3D2E` :
+Le code de sortie décide de la suite dans `Gameflow_MainLoop_3D2E`. Le code est diminué de 1 avant
+d'indexer la table de sauts `off_4043` (5 entrées) :
 
-| Code | Effet constaté |
+```
+mov  [si+0F8h], al
+dec  ax
+cmp  bx, 4
+jmp  cs:off_4043[bx]
+```
+
+| Code | Entrée de `off_4043` | Effet constaté |
+|---|---|---|
+| 1 | `loc_3DEC` | rien de particulier : le script de la mission est rejoué |
+| 2 | `loc_3DEC` | rien de particulier : le script de la mission est rejoué |
+| 3 | `loc_3DEE` | cinématique 33 (`push 21h`), puis menu d'accueil |
+| 4 | `loc_3DFF` | rechargement de `gensave.tmp`, le script de la mission n'est **pas** rejoué |
+| 5 | `loc_3E2A` | `[+231]` = 2 (même valeur que l'option `-.N` de la ligne de commande), puis menu d'accueil |
+
+Pour le code 5, le compte rendu n'a pas été appliqué (`EXIT` ci-dessus : `cmp [bp+var_2], 5`
+dans `Gameflow_ReadMissionResult_4B544`).
+
+Menu d'accueil (`Gameflow_MainMenu_4F1A7`, sauf si `[+231]` = 1 : nouvelle partie directe), choix
+traités par `Gameflow_MainLoop_3D2E` (table `off_4037`) :
+
+| Choix | Effet |
 |---|---|
-| 1, 5 | rien de particulier : le script de la mission est rejoué |
-| 2 | cinématique 33 (le joueur est mort), puis menu |
-| 3 | rechargement de `gensave.tmp`, le script de la mission n'est **pas** rejoué |
-| 4 | menu (`[+231]` = 2) |
+| 0 | nouvelle partie (`Gameflow_InitNewGame_4A140`, puis `sub_4E660`, pas encore nommée, si `[+231]` ≠ 1) ; le script est joué |
+| 1 | continuer : rechargement de `gensave.tmp`, le script n'est pas joué |
+| 2 | chargement : si un nom est retenu (`partie+147`), état 3, le script n'est pas joué ; sinon le menu revient |
+| 3 | quitter : après confirmation (`sub_4211F`, pas encore nommée), `[+249]` = 254, état 1, le script n'est pas joué ; sinon le menu revient |
+| 4 | `sub_137FA` (pas encore nommée), puis le menu revient |
+| 5 | attente (`sub_423B5`, pas encore nommée), puis le menu revient |
 
-Le sens exact des codes 1, 3, 4 et 5 côté STRIKE.EXE n'est pas établi ici.
+`gensave.tmp` est écrit après le script de départ de la mission (étape 2 du § 3), donc avant les
+achats et avant les retraits du départ en vol.
+
+Le sens de chaque code côté STRIKE.EXE (`byte_706AF`) n'est pas établi ici.
 
 ### 6.1 Ce que les missions mettent dans `STAT` (lu le 2026-10-22)
 

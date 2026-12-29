@@ -6,7 +6,11 @@ ovr231		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_819A0		proc far
+; ==============================================================================================
+; far, cinématique 7 (MIDGAM07.PAK) : morceau 14, 10 images/s ; suite 1 ; entrée 3 avec fondu
+; ; suites 3 à 5 ; sons de MIDNOISE.PAK#6. analysis/wings/WOG_CINEMATIQUES.md § 3 ter.
+; ==============================================================================================
+Midgame07_Play_819A0		proc far
 
 var_282		= word ptr -282h
 var_260		= dword ptr -260h
@@ -220,7 +224,7 @@ loc_81B2D:
 		push	ax
 		push	si
 		push	[bp+var_A]
-		call	sub_412F9
+		call	Sound_PrepareSlot_412F9
 		add	sp, 8
 		inc	si
 
@@ -285,7 +289,7 @@ loc_81B45:
 		push	0
 		lea	ax, [bp+var_13A]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_54]
 		push	ax
@@ -317,7 +321,7 @@ loc_81C3D:
 		push	2
 		lea	ax, [bp+var_13A]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		lea	ax, word ptr [bp+var_54]
 		push	ax
@@ -393,7 +397,7 @@ loc_81CD2:
 		push	ax
 		call	Palette_Upload_46BA1
 		add	sp, 8
-		call	sub_1F377
+		call	Input_Drain_1F377
 		xor	eax, eax
 		mov	[bp+var_3C], eax
 		mov	[bp+var_40], eax
@@ -428,7 +432,7 @@ loc_81D8B:
 		push	ax
 		lea	ax, [bp+var_13A]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		inc	si
 
@@ -450,7 +454,7 @@ loc_81DB3:
 		push	ax
 		lea	ax, [bp+var_13A]
 		push	ax
-		call	sub_1ECCB
+		call	Resource_LoadEntry_1ECCB
 		add	sp, 8
 		inc	si
 
@@ -467,7 +471,7 @@ loc_81DD5:
 		push	0Ah
 		lea	ax, [bp+var_282]
 		push	ax
-		call	sub_1EE2D
+		call	Scene_Create_1EE2D
 		add	sp, 8
 		push	0
 		push	word_5DD44
@@ -487,7 +491,7 @@ loc_81DD5:
 		push	0
 		push	di
 		push	[bp+var_A]
-		call	sub_4163D
+		call	Sound_Play_4163D
 		add	sp, 0Ah
 
 loc_81E37:
@@ -515,12 +519,12 @@ loc_81E3C:
 loc_81E67:
 		lea	ax, [bp+var_282]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_81E72:
 		push	word ptr [bp+var_4E+2]
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -528,7 +532,7 @@ loc_81E72:
 		push	word ptr [bp+var_4E+2]
 		lea	ax, [bp+var_282]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		cmp	word ptr [bp+var_4E+2], 0
 		jz	short loc_81EA8
@@ -608,7 +612,7 @@ loc_81F33:
 loc_81F3B:
 		push	di
 		push	[bp+var_A]
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	di
 
@@ -703,7 +707,7 @@ loc_81FFE:
 		push	ax
 		lea	ax, word ptr [bp+var_54]
 		push	ax
-		call	sub_46E45
+		call	Palette_FadeToColor_46E45
 		add	sp, 0Ah
 		push	0
 		cmp	byte ptr [bp+var_25E+2], 3
@@ -735,7 +739,7 @@ loc_82067:
 		push	ax
 		lea	ax, [bp+var_32]
 		push	ax
-		call	sub_46F0A
+		call	Palette_FadeFromColor_46F0A
 		add	sp, 0Ah
 		lea	ax, word ptr [bp+var_54]
 		push	ax
@@ -756,7 +760,7 @@ loc_820AE:
 loc_820B6:
 		push	di
 		push	[bp+var_A]
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	di
 
@@ -840,14 +844,14 @@ loc_82164:
 		jz	short loc_821B2
 		push	di
 		push	[bp+var_A]
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	di
 		push	large 0FFh
 		push	0
 		push	di
 		push	[bp+var_A]
-		call	sub_4163D
+		call	Sound_Play_4163D
 		add	sp, 0Ah
 
 loc_821B2:
@@ -875,12 +879,12 @@ loc_821B7:
 loc_821E3:
 		lea	ax, [bp+var_282]
 		push	ax
-		call	sub_1EED1
+		call	Scene_Render_1EED1
 		pop	cx
 
 loc_821EE:
 		push	[bp+var_56]
-		call	sub_4663A
+		call	AnimLayer_IsFinished_4663A
 		pop	cx
 		mov	ah, 0
 		or	ax, ax
@@ -888,7 +892,7 @@ loc_821EE:
 		push	[bp+var_56]
 		lea	ax, [bp+var_282]
 		push	ax
-		call	sub_45B7D
+		call	LayerGroup_Remove_45B7D
 		add	sp, 4
 		cmp	[bp+var_56], 0
 		jz	short loc_82224
@@ -964,7 +968,7 @@ loc_822AC:
 		jz	short loc_822C9
 		push	di
 		push	[bp+var_A]
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	di
 
@@ -981,7 +985,7 @@ loc_822D3:
 loc_822DB:
 		push	di
 		push	[bp+var_A]
-		call	sub_41495
+		call	Sound_Release_41495
 		add	sp, 4
 		inc	di
 
@@ -1137,5 +1141,5 @@ loc_8241C:
 		pop	si
 		leave
 		retf
-sub_819A0		endp
+Midgame07_Play_819A0		endp
 ovr231		ends
