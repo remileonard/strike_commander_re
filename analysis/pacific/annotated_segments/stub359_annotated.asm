@@ -55,7 +55,7 @@ sub_757F4	endp
 ; Attributes: thunk
 
 sub_757F9	proc far
-		jmp	sub_C78B3
+		jmp	Campaign_CheckSaveSignature_C78B3
 sub_757F9	endp
 
 ; ----------------------------------------------------------------------

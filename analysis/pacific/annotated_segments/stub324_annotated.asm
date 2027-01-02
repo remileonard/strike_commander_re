@@ -23,7 +23,7 @@ sub_74900	endp
 ; Attributes: thunk
 
 sub_74905	proc far
-		jmp	sub_B1CF4
+		jmp	LandingOfficer_LoadLSOD_B1CF4
 sub_74905	endp
 
 ; ----------------------------------------------------------------------
@@ -31,7 +31,7 @@ sub_74905	endp
 ; Attributes: thunk
 
 sub_7490A	proc far
-		jmp	sub_B1C00
+		jmp	LandingOfficer_Create_B1C00
 sub_7490A	endp
 
 ; ----------------------------------------------------------------------

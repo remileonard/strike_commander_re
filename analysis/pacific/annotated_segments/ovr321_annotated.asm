@@ -6,7 +6,11 @@ ovr321		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_B11B0		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31. Officier d'appontage : le rend actif ([+89] = 1) et demande la reprise
+; du pilote ([+90] = 1). Appelée par Carrier_UpdateRadio_43A8B après « Request Landing ».
+; ==============================================================================================
+LandingOfficer_Start_B11B0		proc far
 
 arg_0		= word ptr  6
 
@@ -19,13 +23,27 @@ arg_0		= word ptr  6
 		pop	si
 		pop	bp
 		retf
-sub_B11B0		endp
+LandingOfficer_Start_B11B0		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_B11C2		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C : LSOFigure::think, OV74A0.CPP). Place l'officier sur le pont
+; (3 derniers entiers de LSOD, tournés au cap du navire) et choisit le signal [+82], qui est
+; le rang de l'image de LSO.IFF : 0 bonne approche, 1 trop vite, 2 trop bas, 3 remettre les
+; gaz, 4 trop à gauche, 5 trop à droite, 6 trop haut (sens déduits des tests). Compare la
+; direction câbles → avion (LandingOfficer_Aim_B169C) à la direction d'approche de LSOD :
+; écart > sin 20° en hauteur ou de côté : 3. Avion à plus de 1000 m du navire : angle < 10° :
+; 0 ; sinon hauteur (6 ou 2) ou côté (4 ou 5) au-delà de sin 10°. À 1000 m ou moins : cap du
+; navire − cap de l'avion > 5° : 4 ; vitesse > [modèle+99] << 8 : 1. [modèle+99] est déjà en
+; 24.8 (vitesse maximale de posé de JDYN) : le seuil est donc 256 fois trop grand. La
+; direction d'approche et le point des câbles ne sont pas tournés au cap du navire : les
+; écarts ne sont justes que pour un navire au cap 180. Taille de l'image = distance avion-
+; navire / 8.
+; ==============================================================================================
+LandingOfficer_Update_B11C2		proc far
 
 var_B0		= dword ptr -0B0h
 var_AC		= dword ptr -0ACh
@@ -192,7 +210,7 @@ loc_B12EB:
 		push	si
 		nop
 		push	cs
-		call	near ptr sub_B169C
+		call	near ptr LandingOfficer_Aim_B169C
 		pop	cx
 		mov	ax, si
 		add	ax, 5Bh
@@ -593,13 +611,18 @@ loc_B1698:
 		pop	si
 		leave
 		retf
-sub_B11C2		endp
+LandingOfficer_Update_B11C2		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_B169C		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31. Point visé = position du navire − point A de CARD (soustraction, sans
+; rotation au cap du navire) ; direction normalisée du point vers l'avion en [+91], direction
+; d'approche [+151] normalisée.
+; ==============================================================================================
+LandingOfficer_Aim_B169C		proc far
 
 var_C		= dword ptr -0Ch
 var_8		= dword ptr -8
@@ -678,7 +701,7 @@ arg_0		= word ptr  6
 		pop	si
 		leave
 		retf
-sub_B169C		endp
+LandingOfficer_Aim_B169C		endp
 
 ; ----------------------------------------------------------------------
 

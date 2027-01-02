@@ -6,7 +6,11 @@ ovr365		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_CA630		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C, OV75AF.CPP). Constructeur du plan de vol : pilotes, avions
+; et missions possibles, puis remise à zéro.
+; ==============================================================================================
+FlightPlan_Construct_CA630		proc far
 
 arg_0		= word ptr  6
 
@@ -40,7 +44,7 @@ loc_CA64A:
 		push	si
 		nop
 		push	cs
-		call	near ptr sub_CA675
+		call	near ptr FlightPlan_Reset_CA675
 		pop	cx
 
 loc_CA670:
@@ -48,13 +52,17 @@ loc_CA670:
 		pop	si
 		pop	bp
 		retf
-sub_CA630		endp
+FlightPlan_Construct_CA630		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_CA675		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C, OV75AF.CPP). Vide les trois patrouilles : aucun avion,
+; mission 0, pilotes sans affectation.
+; ==============================================================================================
+FlightPlan_Reset_CA675		proc far
 
 arg_0		= word ptr  6
 
@@ -114,13 +122,17 @@ loc_CA6CE:
 		pop	si
 		pop	bp
 		retf
-sub_CA675		endp
+FlightPlan_Reset_CA675		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_CA6F2		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C, OV75AF.CPP). Rang d'un pilote d'après son nom (2 à 9), 1 si
+; le nom n'est pas dans la liste PILT.
+; ==============================================================================================
+FlightPlan_FindPilot_CA6F2		proc far
 
 arg_0		= word ptr  6
 arg_2		= dword ptr  8
@@ -163,13 +175,18 @@ loc_CA72C:
 		pop	si
 		pop	bp
 		retf
-sub_CA6F2		endp
+FlightPlan_FindPilot_CA6F2		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_CA730		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C, OV75AF.CPP). Mission d'une patrouille d'après la valeur
+; d'une variable 60 à 70 (1 escorte, 2 navires, 3 sol), l'avion et le drapeau 2118
+; (roquettes).
+; ==============================================================================================
+FlightPlan_ChooseMission_CA730		proc far
 
 arg_0		= word ptr  6
 arg_2		= word ptr  8
@@ -315,13 +332,17 @@ loc_CA842:
 		pop	si
 		pop	bp
 		retf
-sub_CA730		endp
+FlightPlan_ChooseMission_CA730		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_CA848		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C, OV75AF.CPP). Plan d'origine de la mission : avions des
+; variables 150 à 152, équipiers des variables 60 à 70 et des 11 derniers noms de CAST.
+; ==============================================================================================
+FlightPlan_Setup_CA848		proc far
 
 var_C		= dword ptr -0Ch
 var_8		= word ptr -8
@@ -396,7 +417,7 @@ loc_CA87E:
 		push	ax
 		push	si
 		push	cs
-		call	near ptr sub_CA730
+		call	near ptr FlightPlan_ChooseMission_CA730
 		add	sp, 6
 		mov	[si+285h], ax
 		mov	di, 3Ch
@@ -429,7 +450,7 @@ loc_CA93C:
 		push	large [bp+var_C]
 		push	si
 		push	cs
-		call	near ptr sub_CA6F2
+		call	near ptr FlightPlan_FindPilot_CA6F2
 		add	sp, 6
 		mov	dx, [bp+var_6]
 		imul	dx, dx, 0Ah
@@ -468,7 +489,7 @@ loc_CA96E:
 		push	ax
 		push	si
 		push	cs
-		call	near ptr sub_CA730
+		call	near ptr FlightPlan_ChooseMission_CA730
 		add	sp, 6
 		mov	bx, [bp+var_6]
 		shl	bx, 1
@@ -487,13 +508,18 @@ loc_CA9B9:
 		pop	si
 		leave
 		retf
-sub_CA848		endp
+FlightPlan_Setup_CA848		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_CA9BD		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C, OV75AF.CPP). Postes dont le pilote ne peut pas être changé :
+; celui du joueur, et les postes sans affectation quand il n'y a plus assez de pilotes
+; disponibles.
+; ==============================================================================================
+FlightPlan_UpdateLocks_CA9BD		proc far
 
 var_2		= word ptr -2
 arg_0		= word ptr  6
@@ -521,7 +547,7 @@ arg_0		= word ptr  6
 		push	si
 		nop
 		push	cs
-		call	near ptr sub_CC7DA
+		call	near ptr FlightPlan_ClearLocks_CC7DA
 		pop	cx
 		cmp	byte ptr [si+28Dh], 0
 		jz	short loc_CAA14
@@ -619,9 +645,9 @@ loc_CAADE:
 		pop	si
 		leave
 		retf
-sub_CA9BD		endp
+FlightPlan_UpdateLocks_CA9BD		endp
 
-; START OF FUNCTION CHUNK FOR sub_CA9BD
+; START OF FUNCTION CHUNK FOR FlightPlan_UpdateLocks_CA9BD
 off_CAAE2	dw offset loc_CAAC4
 		dw offset loc_CAAAA
 		dw offset loc_CAA90
@@ -630,7 +656,7 @@ off_CAAEA	dw offset loc_CAA58
 		dw offset loc_CAA49
 		dw offset loc_CAA3A
 		dw offset loc_CAA2B
-; END OF FUNCTION CHUNK FOR sub_CA9BD
+; END OF FUNCTION CHUNK FOR FlightPlan_UpdateLocks_CA9BD
 
 ; ----------------------------------------------------------------------
 
@@ -986,7 +1012,7 @@ loc_CADE5:
 		pop	cx
 		push	0
 		push	cs
-		call	near ptr sub_CA630
+		call	near ptr FlightPlan_Construct_CA630
 		pop	cx
 		mov	word_7D18E, ax
 
@@ -2520,7 +2546,11 @@ off_CBBD2	dw offset loc_CB688
 
 ; Attributes: bp-based frame
 
-sub_CBBE2		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C, OV75AF.CPP). Écrit les textes du panneau de droite :
+; patrouille, avion, nombre, mission, réserve, pilotes.
+; ==============================================================================================
+FlightPlan_Print_CBBE2		proc far
 
 var_50		= word ptr -50h
 arg_0		= word ptr  6
@@ -2831,7 +2861,7 @@ loc_CBF42:
 		pop	si
 		leave
 		retf
-sub_CBBE2		endp
+FlightPlan_Print_CBBE2		endp
 
 ; ----------------------------------------------------------------------
 
@@ -3155,7 +3185,11 @@ sub_CBF46		endp
 
 ; Attributes: bp-based frame
 
-sub_CC298		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C, OV75AF.CPP). Montre ou cache les flèches selon la patrouille
+; : avion si elle est vide, mission et pilotes sinon.
+; ==============================================================================================
+FlightPlan_EnableButtons_CC298		proc far
 
 arg_0		= word ptr  6
 arg_2		= word ptr  8
@@ -3277,7 +3311,7 @@ loc_CC387:
 		pop	si
 		pop	bp
 		retf
-sub_CC298		endp
+FlightPlan_EnableButtons_CC298		endp
 
 ; ----------------------------------------------------------------------
 
@@ -3387,7 +3421,11 @@ off_CC42F	dw offset loc_CC40D
 
 ; Attributes: bp-based frame
 
-sub_CC437		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C, OV75AF.CPP). Fenêtre « Player Not Allocated! » (GAMEBRD.SHP,
+; police CSML), bouton Continue.
+; ==============================================================================================
+FlightPlan_NoLeaderBox_CC437		proc far
 
 var_174		= word ptr -174h
 var_172		= word ptr -172h
@@ -3729,13 +3767,17 @@ loc_CC7A9:
 		pop	si
 		leave
 		retf
-sub_CC437		endp
+FlightPlan_NoLeaderBox_CC437		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_CC7DA		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C, OV75AF.CPP). Efface les postes verrouillés de la patrouille
+; affichée.
+; ==============================================================================================
+FlightPlan_ClearLocks_CC7DA		proc far
 
 arg_0		= word ptr  6
 
@@ -3761,5 +3803,5 @@ loc_CC7F9:
 		pop	si
 		pop	bp
 		retf
-sub_CC7DA		endp
+FlightPlan_ClearLocks_CC7DA		endp
 ovr365		ends

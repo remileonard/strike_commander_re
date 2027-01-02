@@ -3718,8 +3718,9 @@ MissionScript_SpawnEffectOnObj_537DF		endp
 ; ==============================================================================================
 ; far. LUE 2026-11-05. Instruction 154 (objet, SPOT de départ, rang LOAD, SPOT visé) :
 ; LOAD[rang] de classe 9 (erreur 9038h) ; départ = SPOT tourné par l'orientation de l'objet +
-; sa position ; instance créée, placée, méthode +84 avec la position du SPOT visé (monde),
-; sub_3FEC1, ajout aux objets du monde.
+; sa position ; instance créée, placée, méthode +84 = vitesse, avec les coordonnées du dernier
+; SPOT (m/s, repère du monde), sub_3FEC1 = orientation suivant la vitesse, ajout aux objets du
+; monde.
 ; ==============================================================================================
 MissionScript_FireAtSpot_539B4		proc far
 

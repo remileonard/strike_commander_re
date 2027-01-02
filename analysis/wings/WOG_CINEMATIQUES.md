@@ -448,7 +448,7 @@ Fichiers et choix par `WOGGameFlow` (règle retenue avec Rémi : un fichier par 
 ## 5. Reste à faire
 
 - les textes et images qui dépendent de la partie : médailles de la 4 (variables 261 à 270), nom gravé sur la tombe
-  de la 6 (`$S`, en majuscules, police de l'entrée 5 de `MIDGAM06.PAK`), plaque de la 11 (`LDEPLAK.SHP`) ;
+  de la 6 (`$S`, en majuscules, police de l'entrée 5 de `MIDGAM06.PAK`) ;
 - le générique (`sub_58CB0`) ;
 - dans la lecture : le fond de la conversation 186 (entrée 0 de `MIDGAM03`), l'arrêt de la musique après la
   conversation 187 (cinématique 3) ; les victoires au hasard des équipiers absents du chunk `KILL`.
@@ -464,6 +464,22 @@ Fichiers et choix par `WOGGameFlow` (règle retenue avec Rémi : un fichier par 
   cinématiques 3, 4, 5 et 14 avant la première conversation, et choisit la variante : `planeVariant` (variables 760
   à 763, pour 9, 12 et 13), `midgame11Variant` (760 à 764 et 271), variable 271 (4 et 14), variable 271 et
   `WOGGameState.rank` comparé à « Captain » (6), registre (4 et 8). Générique (15) : trace « pas encore portée ».
+- `WOGShot` (dérivé de `SCShot`, sur le modèle de `PSShot`) : les cinématiques 8, 9, 11, 12 et 13 sont lues directement
+  dans les archives `MIDGAMnn.PAK`, sans fichier `WOG_MID_*.IFF`. Il enchaîne les suites d'images, l'image tenue, les
+  fondus (2 balayages par niveau de couleur, 70 balayages par seconde), l'attente de la fin du morceau et l'arrêt de la
+  musique. Échap, espace ou un clic passent la scène.
+
+| Cinématique | Méthode de `WOGGameFlow` | Archive | Morceau |
+|---|---|---|---|
+| 8 | `queueNewspaper` | `MIDGAM08.PAK` | 8 |
+| 9 | `queuePlaneImage` | `MIDGAM09.PAK` | 5 |
+| 11 | `queueDeparture` (`WOGDepartureShot`) | `MIDGAM11.PAK` | 0 |
+| 12 | `queuePlaneAnimation` | `MIDGAM12.PAK` | 0 |
+| 13 | `queuePlaneImage` | `MIDGAM13.PAK` | 7 |
+
+- `WOGDepartureShot` : bruit 0 de `MIDNOISE.PAK#10` à l'image 7 de la 2e suite, bruit 1 en boucle dès qu'il est fini, et la
+  plaque de `LDEPLAK.SHP` en (82, 171) sur la dernière image. Les plaques portent le texte « LOADING MISSION » :
+  `WOGGameFlow::flyMission` réaffiche la dernière image avant de charger le vol.
 - `WOGMainMenu` : après 30 s sans choix, l'introduction (`WOG_MID_01.IFF`).
 - Médailles : `SCGameFlow::applyMissionReport` est virtuelle ; `WOGGameFlow::applyMissionReport` ajoute à
   `WOGGameState.slots[0].value` (premier mot du bloc du joueur) les avions abattus par le joueur pendant le vol

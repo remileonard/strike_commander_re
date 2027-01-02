@@ -263,7 +263,7 @@ sub_761F6	endp
 ; Attributes: thunk
 
 sub_761FB	proc far
-		jmp	sub_DEF72
+		jmp	SaveLoad_ChooseSaveName_DEF72
 sub_761FB	endp
 
 ; ----------------------------------------------------------------------
@@ -271,7 +271,7 @@ sub_761FB	endp
 ; Attributes: thunk
 
 sub_76200	proc far
-		jmp	sub_DEEAD
+		jmp	SaveLoad_ChooseFile_DEEAD
 sub_76200	endp
 
 ; ----------------------------------------------------------------------

@@ -2,6 +2,9 @@
 
 À lire avec `WOG_IA.md`, qui décrit les réglages lus dans `EGLORY.EXE`. Ici : ce qui est porté, où, et le code entier.
 
+Le code recopié ici est antérieur au passage du modèle de vol en unités par seconde et à
+`WOGPilot::rollStickFromError` (2027-01-02, voir `IMPL_WOG_PHYSIQUE.md`) : les fichiers de libRealSpace font foi.
+
 ## 1. Ce qui est porté
 
 | Réglage d'`EGLORY.EXE` | Où dans libRealSpace |
@@ -23,15 +26,280 @@ Les vitesses sont rangées dans la structure `JDYN` de Strike Commander de l'avi
 structure (`interceptSpeed`, `ReferenceSpeed`, `buildCombatContext`…). Chaque objet de mission a sa propre `WOGEntity`
 (`LoadEntity` en crée une par objet) : les vitesses sont donc propres à l'avion et à son pilote.
 
+### Tir à la mitrailleuse (2027-01-02)
+
+`WOGBrain::behaviorSelector` remplace la règle de tir de Strike Commander (`SCAIBrain::behaviorSelector`, rendue virtuelle).
+
+1. L'attaque commence quand la cible est à 350 m au plus et le point à viser à 30° au plus du nez. L'avion doit être
+   au-dessus du plancher de sa classe et avoir une mitrailleuse chargée.
+2. Elle dure 2 secondes au plus. `WOGPilot::FlyTo` (virtuelle) tourne le nez à chaque image vers le point à viser
+   (`WOGPilot::gunLead`), selon le temps écoulé.
+3. Le tir part quand la cible est à portée et que l'écart est permis. La rafale finie, une nouvelle attaque peut commencer.
+4. La conduite (`WOGPilot::steer`) vise le même point. Un pilote moyen ou un as dont la visée n'est pas bonne suit le manche de sa cible.
+
+| Classe | Portée | Écart permis | Rotation du nez | Durée de la rafale |
+|---|---|---|---|---|
+| débutant | 350 m | 1500° / distance en mètres | 10°/s | 0,5 s |
+| moyen | 300 m | 1000° / distance en mètres | 30°/s | 0,33 s |
+| as | 275 m | 500° / distance en mètres | 60°/s | 0,25 s |
+
+- Une fois la cible dans l'écart permis, la rotation est divisée par 8. Exception : un pilote dont `FL` dépasse 16 tourne
+  à 75°/s, sans réduction.
+- Durée des rafales : les sources la comptent en images (6, 4 et 3). Les secondes du tableau sont un choix, pour
+  12 images par seconde.
+- Avec l'ordre `OP_SET_OBJ_DESTROY_TARGET`, une manœuvre en cours n'empêche plus l'attaque (`WOGBrain::runGoalSelectors`).
+- Dans un nuage, pas de tir au-delà du quart de la portée de mitrailleuse (voir « Nuages »).
+
+### Décollage (2027-01-02)
+
+`WOGBrain::takeoffOrder` remplace celui de Strike Commander (`SCAIBrain::takeoffOrder`, rendue virtuelle). Source : `TAKEOFF.CPP`.
+
+| Étape | Ce que fait l'avion | Fin de l'étape |
+|---|---|---|
+| roulage | vitesse = accélération de `TOFF` × temps, dans l'axe de la piste | vitesse de rotation de `TOFF` dépassée |
+| rotation | manche à fond (16 sur 16) vers l'assiette de `TOFF`, neutre à moins de 2° | plus de 5 m de hauteur |
+| transition | manche neutre | tick suivant |
+| fin de montée | manche poussé à fond tant que le nez dépasse 15° | nez à 15° ou moins |
+
+- Gaz : cran 6 sur 10. `TakeOff` demande 10, puis `AIPilot::steer`, appelée après, remet 6.
+- Le quatrième nombre de `TOFF` est lu par la source, sans usage vu dans `TAKEOFF.CPP`.
+- Le débattement du manche par classe ne s'applique pas pendant le décollage.
+- Pas d'évitement de collision pendant un ordre de décollage ou d'atterrissage (`WOGBrain::collisionCourse`).
+- Décollage fini : le `GOAL` suivant prend la main (`WOGBrain::executeGoalAction`).
+- Écart : la hauteur de 5 m est mesurée depuis le sol ; la source compare l'altitude.
+
+Compilé, tests unitaires passés ; pas essayé en jeu.
+
+### Conduite et manœuvres de combat (2027-01-02)
+
+Sources : `AISTICK.CPP`, `MANEUVER.CPP`, `AIAVOID.CPP`, et `AIPilot::fly` et `AIPilot::combat` dans `AIBEHAV.CPP`.
+
+**Conduite.** `WOGPilot::readState` lit l'état de l'avion au début du tick. La manœuvre en cours écrit ce qu'elle veut dans `WOGSteering` (point visé, assiette, inclinaison, vitesse). `WOGPilot::steer` en déduit les manches et les gaz, et `WOGPilot::FlyTo` les envoie à chaque image. Le débattement de la classe est appliqué là, et plus par `WOGPlane::limitAIStick`.
+
+| Écart de vitesse (voulue moins réelle) | Cran des gaz |
+|---|---|
+| plus de 5 m/s | 10 |
+| de −5 à 5 m/s | 6 |
+| de −9 à −6 m/s | 1 |
+| −10 m/s ou moins | 0 |
+
+**Manœuvres** (`WOGManeuvers.h`, `.cpp`), notées par `WOGBrain::startBestManeuver`, sans hasard ; la première du tableau gagne à note égale.
+
+| Manœuvre | Numéro | Note | Condition | Durée |
+|---|---|---|---|---|
+| `WOGManeuverPullUp` | 14 | 10 | 100 m/s ou plus, ou sous le plancher sans monter | 6 s |
+| `WOGManeuverHandleStall` | 15 | 10 | décroché, ou vitesse minimale et nez en l'air | 8 s |
+| `WOGManeuverBustBalloon` | 23 | 5 | la cible est un ballon | 2 s, puis 10 s au dégagement |
+| `WOGManeuverPursuit` | 7 | 5 | la cible est un avion | 2 s |
+
+`WOGManeuverQuickTurn` (20) n'est pas notée : elle part quand un avion est à moins de 40 m, maintenant, dans 1,5 s ou dans 3 s, et dure 2 s.
+
+- Les numéros du `MVRS` des profils ne sont plus joués.
+- `WOGBrain::think` remplace l'enchaînement de `SCAIBrain::topLevelThink` : plus d'alerte de menace, ni de réflexes de Strike Commander.
+- Une manœuvre en descente sous 65 m est abandonnée, sauf `PullUp`.
+- L'attaque à la mitrailleuse ne termine plus la poursuite en cours : elle reprend ensuite.
+- Un ballon est choisi comme les autres cibles ; `BustBalloon` est alors la manœuvre retenue.
+- L'évacuation d'un avion endommagé à plus de 80 % venait des manœuvres 14 et 15 de Strike Commander : elle n'est plus déclenchée. Aucune décision d'évacuer n'a été vue dans les fichiers d'IA lus.
+
+Restes connus :
+- `Ditchem` (24) : non portée. Elle n'est créée que pour un numéro 24 du `MVRS`, et aucun des 20 profils ne le contient.
+
+Pendant une attaque à la mitrailleuse en navigation, le pilote automatique reste engagé comme dans la source : le nez tourne vers la cible, la route reprend ensuite.
+
+Compilé, tests unitaires passés ; pas essayé en jeu.
+
+### Choix de la cible et réactions (2027-01-02)
+
+Sources : `AITARGET.CPP` (`selectTarget`), `AIAVOID.CPP` (`reactToThreat`), `AIBEHAV.CPP` (`fly`, `hit`), `AIMSG.CPP` (`notify`, `orderActive`, `groundOrders`).
+
+**Candidats** (`WOGBrain::isCandidate`) : les objets présents d'un autre camp, sauf les neutres (camp 0). Une cible au sol compte seulement s'il reste des bombes. Un pilote dont le `FL` du fichier vaut 1 ou moins ne choisit ni avion ni ballon.
+
+**Notes** (`WOGBrain::acquireBestThreat`) : la meilleure gagne, la première en cas d'égalité, sans hasard.
+
+| Cible | Condition | Points |
+|---|---|---|
+| avion | à portée de mitrailleuse (200 m), son nez à moins de 45° de moi | 40 |
+| avion | à portée de mitrailleuse, autre angle | 10 |
+| avion | plus de 1 500 m | −10 |
+| avion | moins de 250 m | 10 |
+| avion | de 250 à 499 m | 5 |
+| avion | le tireur de la dernière balle ou bombe reçue | 10 |
+| avion | déjà la cible | 15 |
+| avion | la cible donnée par le chef ou la réaction | 10 |
+| avion | la cible de l'ordre de mission | 25 |
+| avion | le joueur, à plus de 1 000 m | 50 |
+| ballon | moins de 500 m | 15 |
+| ballon | de 500 à 1 500 m | 10 |
+| ballon | plus de 1 500 m | 5 |
+| ballon | la cible de l'ordre de mission | 25 |
+| sol | pièce armée | 8 |
+| sol | autre objet | 3 |
+| sol | à moins de 5 000 m (`INTEL.IFF`) | 3 |
+| sol | déjà la cible | 5 |
+| sol | la cible donnée par le chef ou la réaction | 10 |
+| sol | la cible de l'ordre de mission | 60 |
+
+- Un avion à plus de 140° du nez et plus bas est écarté, sauf pour un as, si c'est déjà la cible, ou si un ailier vient d'interroger ce chef et qu'il n'est pas attaqué.
+- Sans candidat, un avion ennemi choisit le joueur.
+
+**Réaction** (`WOGBrain::engageAttackerReaction`) : une cible est choisie dès qu'un coup est reçu, sinon une fois toutes les 4 s (8 s si `FL` est inférieur à 6). Le pilote réagit s'il est touché, ou si cette cible est à plus de 150° de son nez, à moins de 200 m et orientée comme lui à 30° près. Il abandonne alors sa navigation et combat. Un ailier qui suit son chef attaque seulement si le chef n'est pas le joueur, ou si cet avion le prend pour cible.
+
+**Ordres** : `DESTROY_TARGET` et la chasse dans une zone passent par le même choix, avec le bonus de la cible de mission. L'ordre de détruire une cible au sol se termine quand il n'y a plus de bombes.
+
+**Experts** (`FL` du fichier au-dessus de 16 : `ERICH`, `ULRICH`, `ULRICH2`) : dès que l'un d'eux reçoit un ordre de point de passage, tous ceux de la mission cessent d'éviter les collisions et de réagir aux attaquants, jusqu'à la fin de la mission (`WOGMission::experts_ignore_threats`). Le tir des experts utilise lui aussi le `FL` du fichier, avant la réduction par la difficulté.
+
+**Joueur visé** : un ennemi qui a le joueur dans sa ligne de mire est signalé (`player_tail_seen`), dans la poursuite et dans le tir.
+
+Restes connus :
+- dans la source, le même drapeau des experts fait voler le pilote automatique plus vite : à voir avec `AUTOPILT.CPP` ;
+- les trois drapeaux posés quand le joueur touche un avion (`evtPlayerHitMarked`, `evtPlayerHitFriend`, `evtPlayerRammed`) ne sont pas portés : ils sont écrits et recopiés à chaque image, aucune lecture de leur copie n'a été trouvée dans `source/eglory.asm` ;
+- le GOAL 5 (`goalRejoin`) n'est pas porté : aucun profil ne le contient.
+
+Compilé, tests unitaires passés ; pas essayé en jeu.
+
+### Formation (2027-01-02)
+
+Sources : `AIORDERS.CPP` (`wingman`, `wingmanOrders`, `keepFormation`), `AIMSG.CPP` (`gotoFormation`, `formationSlot`), `M027A48.CPP` (`latchEvents`).
+
+**Poste** (`WOGBrain::formationOffset`) : le côté, l'avant et le haut viennent du chunk `PART` ; sans ordre de script, 100 m sur le côté. Quand le poste est à moins de 500 m de hauteur, l'ailier vole au-dessus du chef, de la hauteur plancher de sa classe (100 m dans `INTEL.IFF`).
+
+**Tenue** (`WOGBrain::keepFormation`) : l'avion est tenu à son poste sans passer par le modèle de vol.
+
+| Règle | Valeur |
+|---|---|
+| prise de la formation | moins de 4 longueurs de poste, et moins de 15° d'écart avec le cap du chef |
+| perte de la formation | plus de 4 longueurs de poste |
+| retard sur la route du chef | 16 relevés, un tous les 1/8 s, soit 2 s |
+| rattrapage | 20 m/s de plus que le chef |
+| rattrapage, poste derrière et à plus de 750 m | 50 m/s de plus que le chef |
+| inclinaison | suit le chef quand il tire sur le manche et que l'ailier est à 100 m ou plus, sinon ailes à plat |
+
+**Ralliement** (`WOGBrain::joinFormation`) : poursuite du chef s'il vole à plus de 200 m, sinon route vers lui à 75 m de hauteur.
+
+**Rupture** (`WOGBrain::followAllyExec`) :
+
+| Chef | Événement | Effet |
+|---|---|---|
+| avion de l'IA | il réagit à un attaquant | l'ailier attaque cet avion |
+| joueur | une balle tirée par un autre que lui est en vol | l'ailier rompt et attaque, comme avec l'ordre « break formation », jusqu'à l'ordre « build formation » |
+| joueur | il a attaqué un allié | l'ailier le quitte et le prend pour cible |
+
+- Un ailier en formation ne réagit ni aux attaques ni aux collisions. Un ailier en cours de ralliement attaque l'ennemi qui vise le joueur.
+- Après une attaque contre un allié, tous les avions et toutes les armes au sol présents passent à l'ennemi (`WOGMission::turnAllies`).
+- Sans réglage du script, la recherche d'ennemis et l'errance se font dans un rayon de 1 500 m, à 1 500 m d'altitude et à 50 m/s (valeurs de `AISETUP.CPP`).
+
+**Écart avec la source** : dans `EGLORY.EXE` (fonction à l'adresse 7F62Ch), un ailier chargé d'attaquer un avion (état 3) n'appelle aucune manœuvre et reste ainsi jusqu'à un ordre du joueur. Dans libRealSpace il combat, puis revient vers le chef quand la cible est détruite : écart voulu (décision de Rémi du 2027-01-02).
+
+Compilé, tests unitaires passés ; pas essayé en jeu.
+
+### Comparaison avec la source, comportement par comportement (2027-01-02)
+
+« Strike » : le comportement vient encore de `SCAIBrain` ou `SCPilot`, et diffère de la source.
+
+| Comportement | Source de Wings of Glory | libRealSpace |
+|---|---|---|
+| décollage | `TakeOff` | porté |
+| tir à la mitrailleuse | `UseWeapons`, `aimAssist` | porté |
+| manœuvres de combat | cinq fixes : `GroundAttack`, `PullUp`, `HandleStall`, `BustBalloon`, `Pursuit` | porté |
+| `MVRS` | seul le numéro 24 (`Ditchem`) est reconnu ; les fichiers contiennent 3, 4, 5, 6, 13 et 23 | porté : numéros ignorés |
+| notes des manœuvres | note fixe par manœuvre, sans hasard | porté |
+| poursuite | `Pursuit` : point à viser et vitesse selon la distance, l'angle et la classe | porté |
+| conduite (manches, gaz) | `steer` : paliers de manche, d'inclinaison et de gaz | porté ; `SCPilot` seulement pour rejoindre l'axe de la piste |
+| remontée près du sol | `PullUp`, 6 s, choisie dans le combat | porté |
+| décrochage | `HandleStall`, 8 s, choisie dans le combat | porté |
+| ballons | `BustBalloon` : passe, tir, dégagement, retour | porté |
+| choix de la cible | points selon distance, angle, tireur, mission | porté |
+| collision | à moins de 40 m maintenant, dans 1,5 s ou 3 s ; `QuickTurn` | porté |
+| avion dans la queue | à plus de 150° du nez, à portée de tir | porté |
+| errance | étapes de 1000 m | porté |
+| ordres de point | accomplis à 500 m dans le plan | porté |
+| pilote automatique | `JetDynamics::autopilot` | porté, sauf pour rejoindre l'axe de la piste |
+| formation | `keepFormation` : suit le chef avec 2 s de retard, sans passer par le modèle de vol | porté, sauf l'état 3 (l'ailier combat) |
+| ralliement | `gotoFormation` | porté |
+| attaque au sol | `GroundAttack` : bombes | porté |
+| atterrissage | `Landing` : 30 m/s, sur rails | porté, sauf la mise en place à l'approche |
+
+Les 19 profils qui ont un `GOAL` ont le même : ordre de mission, réaction, combat, errance (2, 1, 4, 3).
+`AUTOPILT.CPP` est le saut en pilote automatique du joueur, laissé tel quel. `PILOTIN.CPP` ne contient que des fonctions de base, sans comportement de pilotage.
+
+### Attaque au sol
+
+`WOGManeuverGroundAttack` (`GRNDATK.CPP`) est une des cinq manœuvres du choix. Note 5 contre une cible au sol tant qu'il reste des bombes, sinon 0.
+
+| Étape | Ce que fait l'avion |
+|---|---|
+| prendre du champ | trop près et cible à 30° ou plus du nez : il s'éloigne à 40 m/s |
+| se tourner vers la cible | trop loin : il vole vers elle à 50 m/s |
+| commencer la passe | cible à moins de 30° du nez, à portée, inclinaison sous 5° : pilote automatique vers le point à viser |
+| larguer | quand la cible est à la distance que parcourra la bombe |
+| suivre la bombe | assiette 5°, 40 m/s, jusqu'à ce qu'elle ait disparu |
+
+Les deux premières étapes durent 2 s au plus, puis la cible et la manœuvre sont choisies à nouveau.
+
+| Réglage | Habileté du fichier (`FL`) de 0 ou 1 | Habileté de 2 ou plus |
+|---|---|---|
+| portée de la passe | 2500 m | 1000 m |
+| hauteur de la passe | celle de l'avion | 300 m au-dessus de la cible |
+| largage | cinq ordres, un tous les 25 m, de 50 m avant le point calculé à 50 m après | un seul |
+
+Erreur de largage : si un tirage de 0 à 14 dépasse l'adresse au sol (`AG`), la portée calculée est faussée de 50 − 3 × `AG` mètres, en plus ou en moins.
+
+### Nuages
+
+`WOGArea::inCloud` teste les nuages de la carte, ceux que R4 dessine : une position est dans un nuage si elle est dans l'un de ses ellipsoïdes. Avec NUMBER OF CLOUDS à 0, aucun nuage n'est affiché et l'IA n'en tient pas compte.
+
+Quand le pilote ou sa cible est dans un nuage (`WOGBrain::updateCloudCover`) :
+
+- la position de la cible vue par les manœuvres est faussée, au plus de 500 m sur X et Z et de 100 m sur Y, tirage refait à chaque calcul ;
+- pas de tir au-delà du quart de la portée de mitrailleuse ;
+- la poursuite est notée 9 au lieu de 5, l'attaque d'un ballon 0.
+
+Dans la source, l'état « dans un nuage » est commun à tous les pilotes et recalculé une image sur quatre ; ici chaque pilote a le sien. Non porté : le voile gris quand la caméra est dans un nuage (`CloudLayer::fog`), qui ne touche pas l'IA.
+
+### Navigation
+
+Le pilote automatique de toute l'IA (ordres de point, errance, ralliement, bombardement) prend les réglages de `JetDynamics::autopilot` (`WOGPilot::autopilotRates`) :
+
+| Réglage | Normal | Après un ordre de point à un expert | Strike Commander |
+|---|---|---|---|
+| virage | 5°/s | 30°/s | 20°/s |
+| montée ou descente | 3 m/s | 20 m/s | 50 m/s |
+| accélération | 5 m/s² | 30 m/s² | 25 m/s² |
+| hauteur minimale | 150 m | 150 m | 250 m |
+| vitesse | croisière de l'avion + 5 m/s | 90 m/s | celle de l'ordre |
+
+- **Vitesse :** celle de l'ordre ne donne que le cap d'arrivée, comme dans la source.
+- **Ordre de point** (`WOGBrain::pointOrder`) : accompli à 500 m dans le plan X/Z, quels que soient le cap et l'altitude.
+- **Errance** (`WOGBrain::wanderLeg`) : étapes de 1000 m dans une direction au hasard, 30 s au plus.
+- **Approche de la piste** : réglages de Strike, parce que ce vol n'existe pas dans la source, qui place l'avion au point d'approche.
+
+### Atterrissage
+
+`WOGBrain::landingOrder` (`LANDING.CPP`) : descente avec une vitesse finale de 30 m/s, nez relevé jusqu'à 20° (15° selon l'avion), arrondi, freinage de 2 m/s², arrêt. L'ordre ne se termine jamais : l'avion reste arrêté. La vitesse du chunk `LAND` n'est pas utilisée, comme dans la source.
+
+| Mission | Objet | Avion |
+|---|---|---|
+| MISN-4 | 13 | `DEHAVDH4` |
+| MISN-13 | 14 | `HP400` |
+| MISN-22 | 13 | `BRISF2B` |
+| MISN-30 | 15 | `HP400` |
+| MISN-39 | 18 | `FOKKD8` |
+
+Écarts avec la source :
+
+- la source déplace l'avion d'un coup au point d'approche ; ici, un avion en vol rejoint l'axe de la piste par lui-même (`flyLandingApproach`). Un avion au sol est placé comme dans la source (MISN-39) ;
+- la source fait rouler l'avion 3 m au-dessus du sol (centre du modèle) ; ici, l'origine de l'avion est au niveau du sol.
+
+Compilé, tests unitaires passés ; pas essayé en jeu.
+
 ## 2. Limites
 
 - **Manches :** ceux de `SCPilot` sont des membres privés, et la conduite automatique (`guidanceSolution`, privée) les
   écrit sans passer par `CmdPitchStick` / `CmdRollStick`. Le débattement est donc borné à l'entrée de l'avion
-  (`WOGPlane::processInput`), là où arrivent tous les manches de l'IA.
+  (`WOGPlane::processInput`), là où arrivent les manches de `SCPilot` ; la conduite de Wings of Glory borne les siens.
 - **Inclinaison :** elle n'est bornée que pour les ordres `CmdRollTo`. L'inclinaison que choisit `guidanceSolution`
   n'est pas bornée.
-- **Code de l'IA :** les manœuvres, `MVRS` et `GOAL` restent ceux de Strike Commander. Le code de manœuvre
-  d'`EGLORY.EXE` n'est pas porté.
+- **Code de l'IA :** les écarts restants sont ceux notés dans la comparaison ci-dessus (ailier qui combat, approche de la piste en vol).
 
 ## 3. Fichiers
 
@@ -39,12 +307,13 @@ structure (`interceptSpeed`, `ReferenceSpeed`, `buildCombatContext`…). Chaque 
 |---|---|
 | `realspace/RSProf.h` | `parsePROF__AI_ATRB` rendue virtuelle |
 | `strike_commander/SCMission.h` | `LoadProfile` rendue virtuelle |
-| `strike_commander/SCAIBrain.h` | `floorAltitude` et `tooLow` rendues virtuelles |
-| `strike_commander/SCPilot.h` | `CmdRollTo` rendue virtuelle |
+| `strike_commander/SCAIBrain.h` | `floorAltitude`, `tooLow`, `takeoffOrder`, `landingOrder`, `executeGoalAction` et `followAllyExec` rendues virtuelles ; longueur d'étape d'errance dans `wanderLeg`, virtuelle, valeur inchangée |
+| `strike_commander/SCPilot.h`, `.cpp` | `CmdRollTo` rendue virtuelle ; réglages du pilote automatique dans `autopilotRates`, virtuelle, valeurs inchangées |
 | `wings_of_glory/WOGIntel.h`, `.cpp` | nouveau |
 | `wings_of_glory/WOGProf.h`, `.cpp` | nouveau |
 | `wings_of_glory/WOGBrain.h`, `.cpp` | nouveau |
 | `wings_of_glory/WOGPilot.h`, `.cpp` | nouveau |
+| `wings_of_glory/WOGManeuvers.h`, `.cpp` | nouveau |
 | `wings_of_glory/WOGMission.h`, `.cpp` | `WOGIntel`, `LoadProfile`, `intelOf`, `applyIntel` ; `WOGBrain` et `WOGPilot` créés à la place de `SCAIBrain` et `SCPilot` |
 | `wings_of_glory/WOGPlane.h`, `.cpp` | `limitAIStick` |
 
@@ -1301,3 +1570,22 @@ void WOGPlane::limitAIStick() {
     this->rollers = (std::clamp)(this->rollers, -rollLimit, rollLimit);
 }
 ```
+
+## Ordres du joueur à ses ailiers (2027-01-02)
+
+Sources : `PLAYPIL.CPP` (ALT+F et ALT+B), `AIORDERS.CPP` (`AIPilot::readRadio`, `takeLeaderOrders`, `wingmanOrders`).
+
+Dans libRealSpace, la touche radio ouvre une fenêtre dans le cockpit (2D et 3D) ; les textes sont les demandes « h » et « g »
+du chunk `ASKS` de `PLAYER.IFF`.
+
+| Touche | Ordre | État d'ailier (`formation.leader_state`) |
+|---|---|---|
+| 1 | build formation (ALT+F) | 0 |
+| 2 | break formation (ALT+B) | 1 |
+
+- `WOGCockpit::SetCommActorTarget` reçoit la touche et appelle `WOGMission::orderWingmen`, qui s'adresse à tous les ailiers.
+- `WOGBrain::receiveWingOrder` : l'ailier doit suivre le joueur (`OP_SET_OBJ_FOLLOW_ALLY`). Pas de limite de distance : écart
+  choisi, les sources s'arrêtent à 300 m.
+- `WOGBrain::searchAndDestroy` (ordre 2) : combat ; sans cible, retour vers le joueur au-delà de 1 500 m, sinon recherche au
+  hasard à 50 m/s et 1 500 m au-dessus du sol (valeurs de départ d'`AISETUP.CPP`).
+- Aucun message de réponse de l'ailier.

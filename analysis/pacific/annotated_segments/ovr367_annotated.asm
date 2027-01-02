@@ -6,7 +6,13 @@ ovr367		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_CD720		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (code et OV75BA.CPP). Écrit une sauvegarde : signature PSF1.18, fiche de
+; 368 octets, 256 variables, 1 024 octets de drapeaux, noms du joueur, avions perdus, mission
+; acceptée, ailiers, puis plan de vol de 665 octets s'il existe. Pose d'abord la variable 21 à
+; 21. Format : README.md § 3.9.
+; ==============================================================================================
+Campaign_Save_CD720		proc far
 
 var_68		= word ptr -68h
 var_B		= dword ptr -0Bh
@@ -153,13 +159,18 @@ loc_CD8A2:
 		pop	si
 		leave
 		retf
-sub_CD720		endp
+Campaign_Save_CD720		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_CD8A6		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (code et OV75BA.CPP). Lit une sauvegarde écrite par Campaign_Save_CD720
+; après contrôle de la signature (Campaign_CheckSaveSignature_C78B3) ; remplace le plan de vol
+; en mémoire. Format : README.md § 3.9.
+; ==============================================================================================
+Campaign_Load_CD8A6		proc far
 
 var_6A		= word ptr -6Ah
 var_D		= dword ptr -0Dh
@@ -335,5 +346,5 @@ loc_CDA62:
 		pop	si
 		leave
 		retf
-sub_CD8A6		endp
+Campaign_Load_CD8A6		endp
 ovr367		ends

@@ -48,8 +48,8 @@ panneau, palette et police lus dans les fichiers ; voir les approximations au §
 
 | Variable | Mise à 1 quand | Bouton qu'elle fait apparaître |
 |---|---|---|
-| `var_9` | le fichier de reprise existe et se lit (`sub_757F9`, qui appelle `sub_C78B3`) | Continue Game |
-| `var_A` | au moins un fichier `*.sav` est trouvé (recherche de fichiers `sub_22A2`, puis `sub_22D5`) | Load Game |
+| `var_9` | le fichier de reprise existe et porte la bonne signature (`Campaign_CheckSaveSignature_C78B3`) | Continue Game |
+| `var_A` | au moins un fichier `*.sav` portant la bonne signature est trouvé (recherche de fichiers `sub_22A2`, puis `sub_22D5`) | Load Game |
 
 - **Chemin du fichier de reprise :** il est construit par `Path_BuildComposite` à partir de trois entrées de la table des chemins : 0, 51 et 88.
 - **Introduction :** elle est jouée avant le menu (`Intro_Play_D6C6E`, par le relais `sub_75E44`) si les deux octets `byte_7D13E` et `byte_7A178` valent 0. Le menu met ensuite `byte_7A178` à 1, si bien que l'introduction ne repasse pas au tour suivant.
@@ -149,8 +149,8 @@ Déroulement de l'écran :
 4. la musique 5 est demandée ;
 5. le générique `Credits_Run` (`sub_C4440`, chaîne « credits ») est lancé, par le relais `sub_755FA`.
 
-Le sélecteur `SaveLoad_ChooseFile` est celui de l'instruction `LOAD_GAME` du déroulement (`README.md`) ; il n'a pas
-été relu ici, pas plus que le format des sauvegardes.
+Le sélecteur `SaveLoad_ChooseFile` est celui de l'instruction `LOAD_GAME` du déroulement (`README.md`) ;
+la fenêtre et le format des sauvegardes sont décrits dans `README.md` § 3.9.
 
 ## 6. Nouvelle partie : la plaque d'identité
 
@@ -236,10 +236,39 @@ en (163, 69) et (113, 69).
 | SHIP ATTACK | USA (1) | `inst-m1j` | 2 |
 | SHIP ATTACK | japonaises (2) | `inst-m1` | 2 |
 
-Les fichiers en « j » sont donc ceux où les cibles sont américaines. La mission passe ensuite par `sub_DB462`
-(ovr389, 1 604 lignes, fonction pas encore nommée) : écran de préparation de mission (`MEDIT.PAK`, police
-`SM-FONT`, chaînes `MSED` de `STRING.IFF`), le même que l'instruction `MEDIT_SCREEN` du déroulement ; il finit par
-`sub_DC99A` (1 516 lignes, pas encore nommée). Aucune des deux n'a été lue.
+Les fichiers en « j » sont donc ceux où les cibles sont américaines. La mission passe ensuite par l'éditeur
+de mission (`sub_DB462`, ovr389, nom proposé `MissionEdit_Run_DB462`), puis par la réécriture de la mission
+(`sub_DC99A`). Lus le 2027-01-01 dans les sources C reconstruites (`PACIFIC\OV7628.CPP`) ; le choix de l'emport des
+avions américains ennemis (`sub_DC811`) a été vérifié dans l'assembleur.
+
+### 7.2 bis L'éditeur de mission
+
+Même écran que `MEDIT_SCREEN` (`MEDIT.PAK`, police `SM-FONT`), carte dessinée en (−28, −14), sans les deux lignes de
+réserve. Il a deux pages : les patrouilles du joueur et les patrouilles ennemies.
+
+| Bouton | x | Images de l'entrée 3 | Effet |
+|---|---|---|---|
+| EXIT (touche Q) | 23 | 0 et 1 | retour au menu principal |
+| CLEAR | 53 | 4 et 5 | vide la page affichée |
+| JAPAN | 84 | 10 et 11 | page des patrouilles ennemies |
+| USA | 113 | 8 et 9 | page des patrouilles du joueur |
+| PLAY | 143 | 12 et 13 | vol ; refusé sans avion pour le joueur (« Player Not Allocated! ») |
+
+Chaque camp a trois patrouilles, 4 avions au plus par patrouille et 6 en tout. Les deux pages proposent les 24 avions
+(`PLAN` puis `JPLN`). Le premier avion ajouté côté joueur est le sien.
+
+Côté ennemi, l'objectif vient de `JOBJ` et le niveau de chaque pilote de `JPIL` :
+
+| Objectif | Patrouilles au plus | Variables |
+|---|---|---|
+| Defend Main Trgt. | 1 | 235 |
+| Attack Carrier | 2 | 230 et 231 |
+| Intercept | 3 | 232, 233 et 234 |
+
+La variable reçoit le nombre d'avions de la patrouille ; les scènes de la mission s'en servent pour activer les objets.
+À l'acceptation, les 36 derniers objets de la mission sont réécrits : 24 ennemis (un groupe de 4 par patrouille, dans
+l'ordre du tableau), puis les 12 du joueur et de ses ailiers. Le profil ennemi est `JAP-R`, `JAP-V` ou `JAP-A` selon le
+niveau. L'emport japonais vient de `JWPN` ; l'emport américain est le nom de `WEAP` suivi de la lettre de la mission.
 
 ### 7.3 Le choix de l'avion (Gauntlet)
 
@@ -305,7 +334,7 @@ L'octet d'état est `[partie+1254]`. Les valeurs ci-dessous sont celles du table
 | `sub_DFF70` | ovr394 | `InstantAction_ChooseTargets_DFF70` | lu (§ 7.2) |
 | `sub_E079D` | ovr394 | `InstantAction_ChoosePlane_E079D` | lu (§ 7.3) |
 | `sub_DFE10` | ovr394 | `InstantAction_LaunchGauntlet_DFE10` | lu (§ 7.3) |
-| `sub_DB462` | ovr389 | `MissionEdit_Run_DB462` | fichiers et appels seulement (`MEDIT.PAK`) |
+| `sub_DB462` | ovr389 | `MissionEdit_Run_DB462` | lue (§ 7.2 bis) |
 | `sub_CFD84` | ovr370 | `ObjectViewer_Run_CFD84` | fichiers et boutons seulement |
 | `sub_CE943` | ovr370 | `ObjectViewer_Construct_CE943` | fichiers et boutons seulement |
 | `sub_DEEAD` | ovr391 | `SaveLoad_ChooseFile_DEEAD` | rôle dans le menu et dans `LOAD_GAME` |
@@ -331,6 +360,11 @@ python3 tools/ps_menu_render.py --donnees <DATA> --tout analysis/pacific/images/
 ## 12. libRealSpace
 
 Le menu et ses écrans sont portés : `IMPL_PS_MENUS.md` (fichiers modifiés dans `tools/ps_midgame_ref/`, essai
-`ps_menu_test`). Restent à lire avant de les porter : le chargement des sauvegardes (Continue Game, Load Game),
-l'écran de préparation de mission `MissionEdit_Run_DB462` et la réécriture de la mission avec l'avion choisi
-(`Gameflow_WriteInstantMission_CAEBB`, `sub_DC99A`).
+`ps_menu_test`). Continue Game et Load Game sont portés (`README.md` § 3.9). L'éditeur de mission est
+porté directement dans libRealSpace (`PSMissionEditorShot`, dérivé de `PSMissionPlanShot`) ; `PSInstantPlan` garde les
+patrouilles choisies et les applique au chargement de la mission, y compris l'avion choisi pour Gauntlet.
+
+Deux différences avec l'éditeur lu dans les sources :
+- la patrouille ennemie affichée n'est pas comptée dans les objectifs déjà pris : changer de page ne change donc pas son
+  objectif ;
+- un avion ennemi n'est pas ajouté quand aucun objectif n'est libre pour lui (une troisième patrouille de Baka).

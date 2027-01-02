@@ -86,7 +86,7 @@ Ce que nos documents disaient d'elle le 2026-11-05 (« surfaces d'atterrissage, 
 - l'appelant de `Aircraft_ContactWithObject_3CA69`, et la boîte de contact utilisée (modèle entier ou pont) ;
 - un navire qui se déplace avec un avion posé dessus (aucune mission lue ici ne le demande au départ) ;
 - l'atterrissage et le décollage de l'IA sur le pont (ovr321, ovr322, chunks `LSOD` et `CHLD`) ;
-- les brins d'arrêt et la catapulte : rien de tel n'a été vu.
+- la catapulte : rien de tel n'a été vu. Les câbles d'arrêt sont lus depuis (`Landing_CheckTouchdown_B1790`) et portés dans `PSPlane::catchWire`.
 
 ## 3. Ce que fait libRealSpace aujourd'hui
 

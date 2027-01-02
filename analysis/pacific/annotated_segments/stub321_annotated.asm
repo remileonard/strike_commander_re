@@ -15,7 +15,7 @@ stru_74830	db 0CDh, 3Fh		; int_code
 ; Attributes: thunk
 
 sub_74850	proc far
-		jmp	sub_B11B0
+		jmp	LandingOfficer_Start_B11B0
 sub_74850	endp
 
 ; ----------------------------------------------------------------------
@@ -23,7 +23,7 @@ sub_74850	endp
 ; Attributes: thunk
 
 sub_74855	proc far
-		jmp	sub_B11C2
+		jmp	LandingOfficer_Update_B11C2
 sub_74855	endp
 
 ; ----------------------------------------------------------------------
@@ -31,7 +31,7 @@ sub_74855	endp
 ; Attributes: thunk
 
 sub_7485A	proc far
-		jmp	sub_B169C
+		jmp	LandingOfficer_Aim_B169C
 sub_7485A	endp
 
 ; ----------------------------------------------------------------------

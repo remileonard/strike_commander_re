@@ -7,8 +7,13 @@ ovr380		segment	para public 'OVERLAY' use16
 ; Attributes: bp-based frame
 
 ; ==============================================================================================
-; far. LUE 2026-11-05 (fichiers, chunks et appels ; pas ligne par ligne). Commande 19
-; (LOOK_AT_KILLBOARD) : police boardfnt ; sub_9B7FA charge blkbrd et csmlgp.
+; far. LUE ligne par ligne (sources C : Campaign::board, OV75FB.CPP). Commande
+; LOOK_AT_KILLBOARD : tableau des victoires des 9 pilotes. Fond OPTSHPS.PAK entrée 59, palette
+; OPTPALS.PAK entrée 10, police BOARDFNT.SHP sans espacement. Tri décroissant sur avions +
+; navires + sol. Une ligne tous les 12 pixels à partir de y = 57 : nom en x = 27, avions
+; alignés à droite sur x = 203, navires sur 247, sol sur 287. Ligne présente si l'état du
+; pilote (variable 72 + n) vaut 0 ; le joueur est toujours présent, avec son indicatif coupé à
+; 140 pixels. Sortie « Return to Mess Hall » : clic sous y = 150, ou Échap.
 ; ==============================================================================================
 Gameflow_KillBoard_D47D0		proc far
 

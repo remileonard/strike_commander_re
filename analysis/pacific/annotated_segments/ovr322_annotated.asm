@@ -7,9 +7,15 @@ ovr322		segment	para public 'OVERLAY' use16
 ; Attributes: bp-based frame
 
 ; ==============================================================================================
-; far. LUE EN PARTIE 2026-11-05. Contrôle d'un posé (vitesse, roulis…). Si byte_7CB09 (« Easy
-; Landings ») est posé : au sol directement ([objet+20h] = 1), contrôles sautés. Suite non
-; lue.
+; far (porte-avions). LUE 2026-12-31. Câbles d'arrêt, appelée quand l'avion du joueur touche
+; la zone DDECK d'un porte-avions de son camp (byte_78EB7 posé par le contact). Conditions :
+; |roulis| < [modèle+67h], tangage < [modèle+68h] et > −([modèle+69h] + 10), train sorti (bit
+; 2 de [modèle+92h]), avion non détruit (bit 5) ; sautées si byte_7CB09 (« Easy Landings »).
+; Conditions non remplies : bit 0 de [avion+77h] et destruction de l'avion. Sinon, à moins de
+; 20 m du point (dword_7CDEE..7CDF6 de CARD, tourné au cap du navire) : bit 2 de byte_78EB9 ;
+; état 3 et byte_78EB8 nul : vitesse ramenée à 6 m/s dans l'axe de l'avion
+; (JDYN_JumpToPoint_4936E), byte_78EB8 = byte_78EB6 = 1. byte_78EB8 vaut 1 au début de la
+; mission et revient à 0 quand l'avion quitte le sol (altitude > sol + 33 + 10 m).
 ; ==============================================================================================
 Landing_CheckTouchdown_B1790		proc far
 

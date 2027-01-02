@@ -285,7 +285,14 @@ sub_4384E		endp
 
 ; Attributes: bp-based frame
 
-sub_43A8B		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C : ObjCarrier::b4f, STR4395.CPP). Porte-avions non coulé
+; ([+278] = 0) : répond aux ordres radio du joueur. 100 Request status : réplique 2, ou 4 si
+; [+282] vaut 1 ou 2. 101 Request Takeoff : 29. 102 Request Landing : 30, puis place
+; l'officier d'appontage et LandingOfficer_Start_B11B0. 110 Request Barrier : lève ou baisse
+; la barrière, réplique 33.
+; ==============================================================================================
+Carrier_UpdateRadio_43A8B		proc far
 
 var_E		= byte ptr -0Eh
 var_C		= word ptr -0Ch
@@ -488,9 +495,9 @@ loc_43C07:
 		pop	si
 		leave
 		retf
-sub_43A8B		endp
+Carrier_UpdateRadio_43A8B		endp
 
-; START OF FUNCTION CHUNK FOR sub_43A8B
+; START OF FUNCTION CHUNK FOR Carrier_UpdateRadio_43A8B
 off_43C12	dw offset loc_43B21
 		dw offset loc_43B7B
 		dw offset loc_43BD7
@@ -502,7 +509,7 @@ off_43C12	dw offset loc_43B21
 		dw offset loc_43C07
 		dw offset loc_43C07
 		dw offset loc_43B9C
-; END OF FUNCTION CHUNK FOR sub_43A8B
+; END OF FUNCTION CHUNK FOR Carrier_UpdateRadio_43A8B
 
 ; ----------------------------------------------------------------------
 

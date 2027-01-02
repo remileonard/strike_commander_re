@@ -51,6 +51,50 @@ Morceaux demandés (`Music_RequestTune_6769C`) :
 | 5 | fonction 52EACh, à 52FA3h | dans la fonction qui écrit « YOU HAVE BEEN SHOT DOWN » |
 | 7 | fonction 52EACh, à 53A3Fh | même fonction ; condition non lue |
 
+### Fichier des morceaux
+
+`COMBAT.ADL` et `COMBAT.MID` contiennent une entrée, elle-même un PAK de 14 entrées :
+
+| Entrée | Contenu |
+|---|---|
+| 0 | la pièce de transition : un FORM `XDIR` d'une séquence (Strike Commander a ici une archive de plusieurs séquences) |
+| n de 1 à 13 | le morceau n − 1 |
+
+`COMBAT.DAT` annonce 13 morceaux et donne, pour chaque couple de morceaux, la table de transition. Le chunk `TUNE` des
+missions vaut 0, 1 ou 2.
+
+### Rôle des morceaux en vol
+
+Lu dans `SONGSEQ.CPP`, `MISSION.CPP`, `LANDING.CPP` et `JETPHIT.CPP` (reconstruction de `GLORY.EXE`). Une menace est un
+ennemi actif à moins de 10 000 m : avion, véhicule, Zeppelin ou ballon.
+
+| Morceau | Moment |
+|---|---|
+| 3 | une menace est proche |
+| 4 | une menace est proche et le joueur a au moins 30 % de dégâts |
+| 5 | joueur abattu, ailes arrachées ou moteur en feu |
+| 6 | le joueur se pose et la variable 256 vaut 0 |
+| 8 | plus de menace, la variable 256 est posée et l'étape de navigation est l'atterrissage |
+| 9 | fin de combat, mission dont `TUNE` vaut 0 |
+| 10 | fin de combat, mission dont `TUNE` vaut 1 |
+| 11 | fin de combat, mission dont `TUNE` vaut 2 |
+| 12 | le joueur abat un ennemi et il reste une menace ; le morceau précédent reprend ensuite |
+
+La variable 256 est posée par les scripts de mission quand l'objectif est atteint.
+
+### Dans libRealSpace (2027-01-02)
+
+- `RSMusic::loadSetWithLinkForm` lit cette forme de `COMBAT.ADL`. Avant, l'entrée 0 était prise pour le morceau 0 : tous
+  les numéros étaient décalés d'un cran et les transitions n'étaient pas lues.
+- `SCMission::updatePlayerMusic` (virtuelle) regroupe les morceaux d'éjection, de chute et d'atterrissage ; numéros
+  inchangés pour Strike Commander et Pacific Strike.
+- `WOGMission` : `onMusicUpdate` (3 et 4), `musicFallback` (8 à 11), `playerVictoryMusic` (12), `updatePlayerMusic` (5 et 6).
+- Le morceau 8 part dès que l'objectif est atteint et qu'il n'y a plus de menace, sans regarder l'étape de navigation :
+  dans libRealSpace c'est le joueur qui choisit son point de navigation.
+- Le morceau 5 n'est pas remplacé par la musique de combat.
+- Morceau 5 pour un moteur en feu : `WOGPlane::igniteEngine` (IMPL_WOG_PHYSIQUE.md § 4).
+- Pas porté : le morceau 7.
+
 ## 3. Effets numériques : `DIGITAL.PAK`
 
 **Numéro d'effet = numéro de l'entrée du PAK.** `Sfx_PlayAtPosition_680AC` refuse un numéro de 25 ou plus
@@ -124,10 +168,31 @@ Une ligne par effet. « Joueur » = l'objet dont l'adresse est rangée à BD9C0h
 | 22 | fonction 48168h | un projectile touche un objet autre que le terrain et lui fait des dégâts |
 | 24 | fonction 39960h | un projectile touche un avion en vol : une chance de 33 sur 100, ou toujours si l'avion n'est pas le joueur et que l'habileté de son pilote (octet 279) dépasse 16 |
 
-Aucun appel n'a été trouvé pour les effets 9, 16, 19, 20, 21 et 23. Le son continu du moteur n'a pas été trouvé :
-les seuls lancements d'un son sont `Sfx_PlayAtPosition_680AC`, la fonction 6800Ch (sans position) et la fonction
-67FC4h (appelée par une table de méthodes) ; la fonction appelée à la fin d'un son (6AC60h) n'est pas décodée par le
-listing.
+### Sons continus des moteurs (`POSSND.CPP`, lu le 2027-01-02)
+
+`PositionalSound::updateEngines` tient deux sons en boucle, pour les deux sources les plus proches de la caméra
+(`SourceList::update`).
+
+| Son | Source |
+|---|---|
+| 9 | avion ; avion du joueur quand le compte-tours est à 50 ou plus |
+| 19 | avion du joueur quand le compte-tours est sous 50 (moteur arrêté) ; muet au sol |
+| 20 | objet de type 8 |
+| 16 | objet de type 9 |
+| 23 | objet de type 26 |
+| 21 | autres objets à moteur |
+
+- Octets 8 et 12 de l'en-tête d'un son : début et longueur de la partie répétée (`playLoop`).
+- Hauteur du son 9 : 11025 Hz + 40 Hz par m/s au-dessus de 44 m/s (5 Hz par m/s en dessous) ; joueur : −400 à +400 Hz
+  selon le compte-tours, de 50 à 200.
+- Hauteur du son 19 : même règle autour de 25 m/s, 25 m/s d'écart au plus.
+- Volume du son 9 du joueur : du quart au plein, de 50 à 200 au compte-tours. Son 19 : du quart au plein, de 0 à 25 m/s.
+- Distance du son 9 : plein volume à 50 m, le quart à 750 m, rien à 5 000 m. Son 19 : 10, 250 et 1 000 m.
+- L'option ENGINE NOISE (octet 7) ne coupe que le son 9.
+
+Dans libRealSpace : `WOGPlane::updateEngineSound`, `WOGSound::digitalLoop`, `RSMixer::setEffectPitch`. Tous les avions
+s'entendent, pas seulement les deux plus proches ; l'effet Doppler est celui du mixeur. Pas porté : les sons 16, 20, 21 et
+23, le battement du volume sous 44 m/s (réglé par image dans les sources), la vitesse multipliée par 10 d'un avion abattu.
 
 **Taille de l'explosion.** La fonction 40640h lit le mot 10 de la description d'explosion de l'objet détruit
 (`mov ax, word ptr [eax + 0xa]`, puis `cmp ax, 0xc8` et `cmp ax, 0x2d`). Cette description est le chunk `EXPL` de

@@ -159,7 +159,7 @@ Noms : ceux de Pacific Strike quand l'effet est le même ; \* = nom proposé.
 | Valeur | Nom | Argument | Effet constaté dans le code |
 |---|---|---|---|
 | 0 | `PLAY_CONV` | mot | conversation n (`Gameflow_PlayConversation_6719B` → `Conv_PlayScript_14F62`) |
-| 1 | `PLAY_SCENE` | octet | scène `[partie+271]` = n, arrêt du script (`[partie+247]` = 1) |
+| 1 | `PLAY_SCENE` | octet | scène `[partie+271]` = n, écran à redessiner (`[partie+247]` = 1) ; le script continue (`GameFlow::exec`, OPTHANDL.CPP) |
 | 2 | `PLAY_MIDGAME`\* | octet | `Gameflow_PlayMidgame_6741E`(n, registre) : n = 1 à 14 → cinématique `MIDGAMnn.PAK` (14 rejoue `MIDGAM03`), 15 → générique (`mycredit`) |
 | 3 | `FLY_MISSION_NOW` | octet | mission `[partie+268]` = n, `[partie+252]` = 1 |
 | 4 | `NOP_4` | octet | rien |
@@ -210,8 +210,24 @@ Noms : ceux de Pacific Strike quand l'effet est le même ; \* = nom proposé.
 | 57 | `CLEAR_SLOT_57`\* | octet | mot `[partie+690+26×n]` = 0 (sans borne) |
 | 58 | `SET_RANK`\* | octet | texte du grade en `[partie+965]` : 1 « 1st Lt. », 2 « Captain », 3 « Major », 4 « Lt. Colonel », autre « 2nd Lt. » |
 
-Les lignes « erreur » ont été vues dans la table (`loc_AEAD`) ; les blocs `[partie+690+26×n]` (8 enregistrements de
-26 octets) ne sont pas encore identifiés.
+Les lignes « erreur » ont été vues dans la table (`loc_AEAD`) ; `[partie+690+26×n]` est la présence du pilote n dans
+l'escadrille (8 enregistrements de 26 octets : nom, victoires aériennes, victoires au sol, présence).
+
+Tableau des victoires (`LOOK_AT_KILLBOARD`, `GameFlow::f0C42_2B9` d'`OPTHAN3O.CPP`, `WOGKillBoardScene` de libRealSpace),
+appelé par les 80 écrans de la campagne. Argument a = date (image a de l'entrée 57 de `WWISHPS.PAK`), argument b = journal
+(image b de l'entrée 56). Fond : entrée 54, ou 55 quand la variable 271 est posée ; palette : entrée 9 de `WWIPALS.PAK`. Une
+ligne tous les 26 points à partir de y = 9, nom en x = 105, victoires aériennes en x = 270. Ordre des pilotes : 2, 5, 4, 3, 0,
+6, 1, 7, seulement les présents. Puis les as, 2 (variable 271 à 0) ou 3 : avec e = (mission / 2) × 10 / 44 (ou / 36 quand la
+variable 271 est posée), le premier as est le numéro 7 + e / 10. À chaque ouverture, si e n'est pas nul, chaque as affiché
+gagne une victoire 4 fois sur 10. Ces compteurs partent de 0 et ne sont pas dans la sauvegarde.
+
+Victoires des pilotes : en vol, `craftKilled` (`GLORY/MISSION.CPP`) ajoute une victoire à l'auteur du tir quand il abat un avion
+(genre 6), un Zeppelin (genre 25) ou un ballon (genre 27) d'un autre camp ; sans auteur connu, la victoire d'un avion va au dernier
+appareil qui l'a touché. Le chunk `KILL` du compte rendu donne, pour chaque participant de `TEAM`, ses victoires et son nom de
+`CAST`. Au retour, `GameFlow::debrief` (`WINGS_OF/GLORY/OPTHANO.CPP`) ajoute ces victoires au pilote dont le nom commence de la même
+façon (les recrues `ROOK-A`, `ROOK-B` et `ROOK-C` ne correspondent à aucun pilote) ; chaque pilote présent qui n'a pas volé gagne une
+victoire une fois sur deux. Une mission abandonnée n'ajoute rien. Dans libRealSpace, le décompte
+est commun aux quatre jeux (`SCMission::countKill`, `SCMission::teamKills`) ; `WOGState::applyKills` l'attribue aux pilotes.
 
 ## 5. Conversations (`Conv_PlayScript_14F62`) — lu le 2026-11-05
 
@@ -318,6 +334,26 @@ Différences avec Pacific Strike :
 2. La boucle rend son code, et le programme se termine par `CRT_Exit` (`sub_9DCA` →
    `PagedResourceC_RefreshAndFinalize_47E2A`).
 3. Au retour, `Gameflow_ReadMisn2Op_67CD9` lit `misn2op.iff` (chunks `MLST`, `EXIT`, `INVN`, `JETS`, `KILL`).
+
+Code de sortie du vol (`EXIT`) et suite donnée par la campagne, lus dans les sources C++ reconstruites (`Mission::landed`,
+`Mission::play`, `GameFlow::run`) et portés dans libRealSpace (`WOGMission`, `WOGStrike`, `WOGGameFlow::applyMissionReport`) :
+
+| Code | Cas | Suite |
+|---|---|---|
+| 1 | posé à moins de 3 000 m de la base, ou `CONTINUE` choisi en vol | cinématique 12, puis la campagne |
+| 3 | joueur tué | cinématique 6, générique, menu |
+| 4 | posé en zone ennemie (capturé) | cinématique 9, menu |
+| 5 | posé à plus de 3 000 m de la base | cinématique 13, puis la campagne |
+| 6 | `ABORT` | relecture de la sauvegarde automatique |
+| 10 | faute envers un allié, puis retour | cinématique 14, générique, menu |
+| 11 | faute envers un allié, puis joueur tué | générique, menu |
+
+La base est le point du chunk `HOME`. Le camp d'une case du terrain est dans les 2 bits hauts de son premier octet : 0 aucun,
+1 ennemi, 2 ami. La faute envers un allié : un objet allié détruit par le joueur, ou touché par ses balles quand il ne reste
+plus d'ennemi actif. Variable 255 à la fin du vol : 2 capturé, 1 posé loin de la base, 0 sinon.
+
+Générique (`MIDGAMES\MYCREDIT.IFF`, `WOGCreditsParser`, `WOGTitleShot` et `WOGCredit`, dérivée de `SCCredit`) : animation de
+`MIDGAM02.PAK`, puis 19 pages avec le morceau 4.
 
 Les étiquettes `PROG`, `PART`, `CAST` et `AREA` n'apparaissent que dans l'écriture de la mission d'entraînement
 (`sub_12D3D`). Celle-ci recopie des chunks de `dogfight.iff`, `bombrun.iff` ou `gauntlet.iff` dans `instant.iff`,

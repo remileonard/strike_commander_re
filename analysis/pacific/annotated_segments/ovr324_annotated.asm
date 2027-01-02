@@ -6,7 +6,11 @@ ovr324		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_B1C00		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31. Crée l'objet LSO (164 octets) et y copie les valeurs de LSOD :
+; tolérance de pente [+139], de cap [+143], distance [+147], direction d'approche [+151].
+; ==============================================================================================
+LandingOfficer_Create_B1C00		proc far
 
 var_20		= word ptr -20h
 var_1E		= word ptr -1Eh
@@ -106,13 +110,17 @@ loc_B1C47:
 		pop	si
 		leave
 		retf
-sub_B1C00		endp
+LandingOfficer_Create_B1C00		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_B1CF4		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C : TypeLSOD::read). Chunk LSOD : 9 entiers en 24.8 ; LSO.IFF :
+; 10, 5, 1000, (0, 500, 33), (−10, −100, 33).
+; ==============================================================================================
+LandingOfficer_LoadLSOD_B1CF4		proc far
 
 arg_0		= dword ptr  6
 arg_4		= word ptr  0Ah
@@ -218,7 +226,7 @@ loc_B1DD6:
 		pop	si
 		pop	bp
 		retf
-sub_B1CF4		endp
+LandingOfficer_LoadLSOD_B1CF4		endp
 
 ; ----------------------------------------------------------------------
 

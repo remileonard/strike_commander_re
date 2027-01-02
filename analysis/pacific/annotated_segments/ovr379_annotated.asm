@@ -7,8 +7,14 @@ ovr379		segment	para public 'OVERLAY' use16
 ; Attributes: bp-based frame
 
 ; ==============================================================================================
-; far. LUE 2026-11-05 (fichiers, chunks et appels ; pas ligne par ligne). Commande 29
-; (SHOW_DOSSIER*) : page n de dossier.pak, police foptions.
+; far. LUE 2026-12-31 (sources C : dossier, OV75F8.CPP, 99,73 % ; fin relue dans
+; l'assembleur). Commande 29 (SHOW_DOSSIER) : dossier du pilote n (1 à 8). Fond OPTSHPS.PAK
+; entrée 76, photo entrée 76 + n, palette OPTPALS.PAK entrée 16, police foptions (1 pixel
+; entre les lettres). Entrée n - 1 de dossier.pak : trois lignes (nom, grade, indicatif) à x =
+; 171, y = 48, 59 et 70, puis le texte jusqu'à « ~ », dans le cadre (117, 82)-(266, 187), une
+; lettre par tick. Pendant la frappe, un appui de souris ou une touche affiche tout le texte ;
+; ensuite la page reste 2000 ticks, ou jusqu'à un relâchement de souris ou une touche. Voir
+; README.md § 3.6.
 ; ==============================================================================================
 Gameflow_ShowDossier_D3F00		proc far
 

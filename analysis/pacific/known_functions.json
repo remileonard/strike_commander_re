@@ -5762,7 +5762,7 @@
   "sub_C73DD": {
     "new_name": "Gameflow_LoadScene_C73DD",
     "segment": "ovr359",
-    "summary": "far. LUE 2026-11-05. (structure seulement) Lecture d'une scène de GAMEFLOW.IFF : chunks SPRT, REQU (push large 55514552h) et EFCT (push large 54434645h)."
+    "summary": "far. LUE 2026-11-05. (structure seulement) Lecture d'une scène de GAMEFLOW.IFF : chunks SPRT, REQU (push large 55514552h) et EFCT (push large 54434645h). Met le morceau courant ([partie+1255]) à 255 puis lit le chunk TUNE (un octet) s'il existe (README.md § 3.10)."
   },
   "sub_C781E": {
     "new_name": "Gameflow_PlayConversation_C781E",
@@ -5807,17 +5807,17 @@
   "sub_E3D9D": {
     "new_name": "Gameflow_MeditScreen_E3D9D",
     "segment": "ovr396",
-    "summary": "far. LUE 2026-11-05 (fichiers, chunks et appels ; pas ligne par ligne). Commande 23 (MEDIT_SCREEN*) : medit, police sm-font, liste MLST, lecture d'un fichier de mission (sub_BD743 : MISN, VERS, NAME, CAMP, TUNE, WRLD, FILE, CAST, AREA, SPOT, NUMS, MSGS, PROG, PART, TEAM, PLAY, LOAD, HOME), carte NAVMAP ; drapeaux 260, 3999, 6634. Rôle de l'écran non établi."
+    "summary": "far. LUE 2026-12-31 (sources C, OV7654.CPP, Campaign::planMission). Commande 23 (MEDIT_SCREEN) : écran de préparation d'une mission de campagne. Charge MEDIT.PAK (palette, fond, flèches, boutons), la mission et la carte NAVMAP de son monde ; règle les trois patrouilles (avion, nombre, mission, pilotes) d'un FlightPlan. Première ouverture : plan d'origine tiré du chunk CAMP, drapeau 3999 posé. Drapeaux 260 et 6634 posés pendant l'écran. Se quitte seulement en acceptant un plan où le joueur a un avion. Détail : README § 3.8."
   },
   "sub_D3F00": {
     "new_name": "Gameflow_ShowDossier_D3F00",
     "segment": "ovr379",
-    "summary": "far. LUE 2026-11-05 (fichiers, chunks et appels ; pas ligne par ligne). Commande 29 (SHOW_DOSSIER*) : page n de dossier.pak, police foptions."
+    "summary": "far. LUE 2026-12-31 (sources C : dossier, OV75F8.CPP, 99,73 % ; fin relue dans l'assembleur). Commande 29 (SHOW_DOSSIER) : dossier du pilote n (1 à 8). Fond OPTSHPS.PAK entrée 76, photo entrée 76 + n, palette OPTPALS.PAK entrée 16, police foptions (1 pixel entre les lettres). Entrée n - 1 de dossier.pak : trois lignes (nom, grade, indicatif) à x = 171, y = 48, 59 et 70, puis le texte jusqu'à « ~ », dans le cadre (117, 82)-(266, 187), une lettre par tick. Pendant la frappe, un appui de souris ou une touche affiche tout le texte ; ensuite la page reste 2000 ticks, ou jusqu'à un relâchement de souris ou une touche. Voir README.md § 3.6."
   },
   "sub_D47D0": {
     "new_name": "Gameflow_KillBoard_D47D0",
     "segment": "ovr380",
-    "summary": "far. LUE 2026-11-05 (fichiers, chunks et appels ; pas ligne par ligne). Commande 19 (LOOK_AT_KILLBOARD) : police boardfnt ; sub_9B7FA charge blkbrd et csmlgp."
+    "summary": "far. LUE ligne par ligne (sources C : Campaign::board, OV75FB.CPP). Commande LOOK_AT_KILLBOARD : tableau des victoires des 9 pilotes. Fond OPTSHPS.PAK entrée 59, palette OPTPALS.PAK entrée 10, police BOARDFNT.SHP sans espacement. Tri décroissant sur avions + navires + sol. Une ligne tous les 12 pixels à partir de y = 57 : nom en x = 27, avions alignés à droite sur x = 203, navires sur 247, sol sur 287. Ligne présente si l'état du pilote (variable 72 + n) vaut 0 ; le joueur est toujours présent, avec son indicatif coupé à 140 pixels. Sortie « Return to Mess Hall » : clic sous y = 150, ou Échap."
   },
   "sub_C7A2C": {
     "new_name": "Gameflow_PlayShot_C7A2C",
@@ -5962,7 +5962,7 @@
   "sub_539B4": {
     "new_name": "MissionScript_FireAtSpot_539B4",
     "segment": "seg125",
-    "summary": "far. LUE 2026-11-05. Instruction 154 (objet, SPOT de départ, rang LOAD, SPOT visé) : LOAD[rang] de classe 9 (erreur 9038h) ; départ = SPOT tourné par l'orientation de l'objet + sa position ; instance créée, placée, méthode +84 avec la position du SPOT visé (monde), sub_3FEC1, ajout aux objets du monde."
+    "summary": "far. LUE 2026-11-05. Instruction 154 (objet, SPOT de départ, rang LOAD, SPOT visé) : LOAD[rang] de classe 9 (erreur 9038h) ; départ = SPOT tourné par l'orientation de l'objet + sa position ; instance créée, placée, méthode +84 = vitesse, avec les coordonnées du dernier SPOT (m/s, repère du monde), sub_3FEC1 = orientation suivant la vitesse, ajout aux objets du monde."
   },
   "sub_545A4": {
     "new_name": "MissionScript_PickRandomObjectOfType_545A4",
@@ -6267,7 +6267,7 @@
   "sub_B1790": {
     "new_name": "Landing_CheckTouchdown_B1790",
     "segment": "ovr322",
-    "summary": "far. LUE EN PARTIE 2026-11-05. Contrôle d'un posé (vitesse, roulis…). Si byte_7CB09 (« Easy Landings ») est posé : au sol directement ([objet+20h] = 1), contrôles sautés. Suite non lue."
+    "summary": "far (porte-avions). LUE 2026-12-31. Câbles d'arrêt, appelée quand l'avion du joueur touche la zone DDECK d'un porte-avions de son camp (byte_78EB7 posé par le contact). Conditions : |roulis| < [modèle+67h], tangage < [modèle+68h] et > −([modèle+69h] + 10), train sorti (bit 2 de [modèle+92h]), avion non détruit (bit 5) ; sautées si byte_7CB09 (« Easy Landings »). Conditions non remplies : bit 0 de [avion+77h] et destruction de l'avion. Sinon, à moins de 20 m du point (dword_7CDEE..7CDF6 de CARD, tourné au cap du navire) : bit 2 de byte_78EB9 ; état 3 et byte_78EB8 nul : vitesse ramenée à 6 m/s dans l'axe de l'avion (JDYN_JumpToPoint_4936E), byte_78EB8 = byte_78EB6 = 1. byte_78EB8 vaut 1 au début de la mission et revient à 0 quand l'avion quitte le sol (altitude > sol + 33 + 10 m)."
   },
   "sub_B0360": {
     "new_name": "Weapon_LoadWDATChunk_B0360",
@@ -7353,5 +7353,130 @@
     "new_name": "Aero_ApplyGroundEffect_48C43",
     "segment": "seg114",
     "summary": "far. LUE 2026-12-19. Équivalent d'Aero_ApplyGroundEffect de STRIKE : moment de tangage d'Aero_ComputeForcesMain_47600, moins 20 °/s² quand l'avion est au sol et que sa vitesse sur l'axe du nez est sous [si+3Ch]. Ce seuil est le 6e champ de THRS (AircraftDynamics_ReadThrustChunk_B81AC : [+1Ah] de la structure posée à +22h ; F4F3 40, F4F4 41, Corsair 50 m/s), alors que STRIKE prend le champ 17 de JDYN (control_speed)."
+  },
+  "sub_CA630": {
+    "new_name": "FlightPlan_Construct_CA630",
+    "segment": "ovr365",
+    "summary": "far. LUE 2026-12-31 (sources C, OV75AF.CPP). Constructeur du plan de vol : pilotes, avions et missions possibles, puis remise à zéro."
+  },
+  "sub_CA675": {
+    "new_name": "FlightPlan_Reset_CA675",
+    "segment": "ovr365",
+    "summary": "far. LUE 2026-12-31 (sources C, OV75AF.CPP). Vide les trois patrouilles : aucun avion, mission 0, pilotes sans affectation."
+  },
+  "sub_CA6F2": {
+    "new_name": "FlightPlan_FindPilot_CA6F2",
+    "segment": "ovr365",
+    "summary": "far. LUE 2026-12-31 (sources C, OV75AF.CPP). Rang d'un pilote d'après son nom (2 à 9), 1 si le nom n'est pas dans la liste PILT."
+  },
+  "sub_CA730": {
+    "new_name": "FlightPlan_ChooseMission_CA730",
+    "segment": "ovr365",
+    "summary": "far. LUE 2026-12-31 (sources C, OV75AF.CPP). Mission d'une patrouille d'après la valeur d'une variable 60 à 70 (1 escorte, 2 navires, 3 sol), l'avion et le drapeau 2118 (roquettes)."
+  },
+  "sub_CA848": {
+    "new_name": "FlightPlan_Setup_CA848",
+    "segment": "ovr365",
+    "summary": "far. LUE 2026-12-31 (sources C, OV75AF.CPP). Plan d'origine de la mission : avions des variables 150 à 152, équipiers des variables 60 à 70 et des 11 derniers noms de CAST."
+  },
+  "sub_CA9BD": {
+    "new_name": "FlightPlan_UpdateLocks_CA9BD",
+    "segment": "ovr365",
+    "summary": "far. LUE 2026-12-31 (sources C, OV75AF.CPP). Postes dont le pilote ne peut pas être changé : celui du joueur, et les postes sans affectation quand il n'y a plus assez de pilotes disponibles."
+  },
+  "sub_CBBE2": {
+    "new_name": "FlightPlan_Print_CBBE2",
+    "segment": "ovr365",
+    "summary": "far. LUE 2026-12-31 (sources C, OV75AF.CPP). Écrit les textes du panneau de droite : patrouille, avion, nombre, mission, réserve, pilotes."
+  },
+  "sub_CC298": {
+    "new_name": "FlightPlan_EnableButtons_CC298",
+    "segment": "ovr365",
+    "summary": "far. LUE 2026-12-31 (sources C, OV75AF.CPP). Montre ou cache les flèches selon la patrouille : avion si elle est vide, mission et pilotes sinon."
+  },
+  "sub_CC437": {
+    "new_name": "FlightPlan_NoLeaderBox_CC437",
+    "segment": "ovr365",
+    "summary": "far. LUE 2026-12-31 (sources C, OV75AF.CPP). Fenêtre « Player Not Allocated! » (GAMEBRD.SHP, police CSML), bouton Continue."
+  },
+  "sub_CC7DA": {
+    "new_name": "FlightPlan_ClearLocks_CC7DA",
+    "segment": "ovr365",
+    "summary": "far. LUE 2026-12-31 (sources C, OV75AF.CPP). Efface les postes verrouillés de la patrouille affichée."
+  },
+  "sub_E3A60": {
+    "new_name": "FlightPlan_TakePlanes_E3A60",
+    "segment": "ovr396",
+    "summary": "far. LUE 2026-12-31 (sources C, OV7654.CPP). Retire de la réserve (variables 160 à 168) les avions des trois patrouilles."
+  },
+  "sub_E3B00": {
+    "new_name": "FlightPlan_ReturnPlanes_E3B00",
+    "segment": "ovr396",
+    "summary": "far. LUE 2026-12-31 (sources C, OV7654.CPP). Rend à la réserve les avions des trois patrouilles."
+  },
+  "sub_E3B9D": {
+    "new_name": "FlightPlan_SetMissionFlags_E3B9D",
+    "segment": "ovr396",
+    "summary": "far. LUE 2026-12-31 (sources C, OV7654.CPP). Pose le drapeau 5050, puis l'avion (2100 à 2106) et l'emport (2110 à 2115) du joueur d'après son avion et sa mission."
+  },
+  "sub_CD720": {
+    "new_name": "Campaign_Save_CD720",
+    "segment": "ovr367",
+    "summary": "far. LUE 2026-12-31 (code et OV75BA.CPP). Écrit une sauvegarde : signature PSF1.18, fiche de 368 octets, 256 variables, 1 024 octets de drapeaux, noms du joueur, avions perdus, mission acceptée, ailiers, puis plan de vol de 665 octets s'il existe. Pose d'abord la variable 21 à 21. Format : README.md § 3.9."
+  },
+  "sub_CD8A6": {
+    "new_name": "Campaign_Load_CD8A6",
+    "segment": "ovr367",
+    "summary": "far. LUE 2026-12-31 (code et OV75BA.CPP). Lit une sauvegarde écrite par Campaign_Save_CD720 après contrôle de la signature (Campaign_CheckSaveSignature_C78B3) ; remplace le plan de vol en mémoire. Format : README.md § 3.9."
+  },
+  "sub_C78B3": {
+    "new_name": "Campaign_CheckSaveSignature_C78B3",
+    "segment": "ovr359",
+    "summary": "far. LUE 2026-12-31. Contrôle qu'un fichier existe et commence par la signature PSF1.18 ; appelée par le menu principal (Continue Game, Load Game) et par Campaign_Load_CD8A6."
+  },
+  "sub_DEEAD": {
+    "new_name": "SaveLoad_ChooseFile_DEEAD",
+    "segment": "ovr391",
+    "summary": "far. LUE 2026-12-31 (OV7631.CPP). Fenêtre Load Game : liste des *.sav du plus récent au plus ancien, saisie du nom, confirmation ; rend le nom choisi ou un nom vide. Utilisée par LOAD_GAME et par le menu principal. Coordonnées : README.md § 3.9."
+  },
+  "sub_DEF72": {
+    "new_name": "SaveLoad_ChooseSaveName_DEF72",
+    "segment": "ovr391",
+    "summary": "far. LUE 2026-12-31 (OV7631.CPP). Fenêtre Save Game : même fenêtre que SaveLoad_ChooseFile_DEEAD, avec la question Replace quand le fichier existe. Utilisée par SAVE_GAME."
+  },
+  "sub_6102D": {
+    "new_name": "Gameflow_RunScene_6102D",
+    "segment": "seg143",
+    "summary": "far, un tour de la boucle des écrans : si l'écran est à relire ([partie+1248]), appelle Gameflow_LoadScene_C73DD ; prépare l'écran, remplace le morceau courant ([partie+1255]) par celui de la scène d'OPTIONS.IFF s'il existe, le demande à Music_SetPendingTune_5ED30, attend un clic, puis exécute le script de la zone choisie (Gameflow_RunScript_604D4). README.md § 3.10."
+  },
+  "sub_B11B0": {
+    "new_name": "LandingOfficer_Start_B11B0",
+    "segment": "ovr321",
+    "summary": "far. LUE 2026-12-31. Officier d'appontage : le rend actif ([+89] = 1) et demande la reprise du pilote ([+90] = 1). Appelée par Carrier_UpdateRadio_43A8B après « Request Landing »."
+  },
+  "sub_B11C2": {
+    "new_name": "LandingOfficer_Update_B11C2",
+    "segment": "ovr321",
+    "summary": "far. LUE 2026-12-31 (sources C : LSOFigure::think, OV74A0.CPP). Place l'officier sur le pont (3 derniers entiers de LSOD, tournés au cap du navire) et choisit le signal [+82], qui est le rang de l'image de LSO.IFF : 0 bonne approche, 1 trop vite, 2 trop bas, 3 remettre les gaz, 4 trop à gauche, 5 trop à droite, 6 trop haut (sens déduits des tests). Compare la direction câbles → avion (LandingOfficer_Aim_B169C) à la direction d'approche de LSOD : écart > sin 20° en hauteur ou de côté : 3. Avion à plus de 1000 m du navire : angle < 10° : 0 ; sinon hauteur (6 ou 2) ou côté (4 ou 5) au-delà de sin 10°. À 1000 m ou moins : cap du navire − cap de l'avion > 5° : 4 ; vitesse > [modèle+99] << 8 : 1. [modèle+99] est déjà en 24.8 (vitesse maximale de posé de JDYN) : le seuil est donc 256 fois trop grand. La direction d'approche et le point des câbles ne sont pas tournés au cap du navire : les écarts ne sont justes que pour un navire au cap 180. Taille de l'image = distance avion-navire / 8."
+  },
+  "sub_B169C": {
+    "new_name": "LandingOfficer_Aim_B169C",
+    "segment": "ovr321",
+    "summary": "far. LUE 2026-12-31. Point visé = position du navire − point A de CARD (soustraction, sans rotation au cap du navire) ; direction normalisée du point vers l'avion en [+91], direction d'approche [+151] normalisée."
+  },
+  "sub_B1C00": {
+    "new_name": "LandingOfficer_Create_B1C00",
+    "segment": "ovr324",
+    "summary": "far. LUE 2026-12-31. Crée l'objet LSO (164 octets) et y copie les valeurs de LSOD : tolérance de pente [+139], de cap [+143], distance [+147], direction d'approche [+151]."
+  },
+  "sub_B1CF4": {
+    "new_name": "LandingOfficer_LoadLSOD_B1CF4",
+    "segment": "ovr324",
+    "summary": "far. LUE 2026-12-31 (sources C : TypeLSOD::read). Chunk LSOD : 9 entiers en 24.8 ; LSO.IFF : 10, 5, 1000, (0, 500, 33), (−10, −100, 33)."
+  },
+  "sub_43A8B": {
+    "new_name": "Carrier_UpdateRadio_43A8B",
+    "segment": "seg108",
+    "summary": "far. LUE 2026-12-31 (sources C : ObjCarrier::b4f, STR4395.CPP). Porte-avions non coulé ([+278] = 0) : répond aux ordres radio du joueur. 100 Request status : réplique 2, ou 4 si [+282] vaut 1 ou 2. 101 Request Takeoff : 29. 102 Request Landing : 30, puis place l'officier d'appontage et LandingOfficer_Start_B11B0. 110 Request Barrier : lève ou baisse la barrière, réplique 33."
   }
 }

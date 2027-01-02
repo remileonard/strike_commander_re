@@ -15,7 +15,7 @@ stru_75920	db 0CDh, 3Fh		; int_code
 ; Attributes: thunk
 
 sub_75940	proc far
-		jmp	sub_CC7DA
+		jmp	FlightPlan_ClearLocks_CC7DA
 sub_75940	endp
 
 ; ----------------------------------------------------------------------
@@ -39,7 +39,7 @@ sub_7594A	endp
 ; Attributes: thunk
 
 sub_7594F	proc far
-		jmp	sub_CA630
+		jmp	FlightPlan_Construct_CA630
 sub_7594F	endp
 
 ; ----------------------------------------------------------------------
@@ -47,7 +47,7 @@ sub_7594F	endp
 ; Attributes: thunk
 
 sub_75954	proc far
-		jmp	sub_CA675
+		jmp	FlightPlan_Reset_CA675
 sub_75954	endp
 
 ; ----------------------------------------------------------------------
@@ -55,7 +55,7 @@ sub_75954	endp
 ; Attributes: thunk
 
 sub_75959	proc far
-		jmp	sub_CA6F2
+		jmp	FlightPlan_FindPilot_CA6F2
 sub_75959	endp
 
 ; ----------------------------------------------------------------------
@@ -63,7 +63,7 @@ sub_75959	endp
 ; Attributes: thunk
 
 sub_7595E	proc far
-		jmp	sub_CA9BD
+		jmp	FlightPlan_UpdateLocks_CA9BD
 sub_7595E	endp
 
 ; ----------------------------------------------------------------------
@@ -71,7 +71,7 @@ sub_7595E	endp
 ; Attributes: thunk
 
 sub_75963	proc far
-		jmp	sub_CA730
+		jmp	FlightPlan_ChooseMission_CA730
 sub_75963	endp
 
 ; ----------------------------------------------------------------------
@@ -79,7 +79,7 @@ sub_75963	endp
 ; Attributes: thunk
 
 sub_75968	proc far
-		jmp	sub_CA848
+		jmp	FlightPlan_Setup_CA848
 sub_75968	endp
 
 ; ----------------------------------------------------------------------
@@ -111,7 +111,7 @@ sub_75977	endp
 ; Attributes: thunk
 
 sub_7597C	proc far
-		jmp	sub_CBBE2
+		jmp	FlightPlan_Print_CBBE2
 sub_7597C	endp
 
 ; ----------------------------------------------------------------------
@@ -127,7 +127,7 @@ sub_75981	endp
 ; Attributes: thunk
 
 sub_75986	proc far
-		jmp	sub_CC298
+		jmp	FlightPlan_EnableButtons_CC298
 sub_75986	endp
 
 ; ----------------------------------------------------------------------
@@ -143,7 +143,7 @@ sub_7598B	endp
 ; Attributes: thunk
 
 sub_75990	proc far
-		jmp	sub_CC437
+		jmp	FlightPlan_NoLeaderBox_CC437
 sub_75990	endp
 		db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 stub365		ends

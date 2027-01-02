@@ -23,7 +23,7 @@ sub_76390	endp
 ; Attributes: thunk
 
 sub_76395	proc far
-		jmp	sub_E3A60
+		jmp	FlightPlan_TakePlanes_E3A60
 sub_76395	endp
 
 ; ----------------------------------------------------------------------
@@ -31,7 +31,7 @@ sub_76395	endp
 ; Attributes: thunk
 
 sub_7639A	proc far
-		jmp	sub_E3B00
+		jmp	FlightPlan_ReturnPlanes_E3B00
 sub_7639A	endp
 
 ; ----------------------------------------------------------------------
@@ -39,7 +39,7 @@ sub_7639A	endp
 ; Attributes: thunk
 
 sub_7639F	proc far
-		jmp	sub_E3B9D
+		jmp	FlightPlan_SetMissionFlags_E3B9D
 sub_7639F	endp
 		db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 stub396		ends

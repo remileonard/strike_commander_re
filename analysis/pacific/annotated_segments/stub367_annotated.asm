@@ -15,7 +15,7 @@ stru_759D0	db 0CDh, 3Fh		; int_code
 ; Attributes: thunk
 
 sub_759F0	proc far
-		jmp	sub_CD8A6
+		jmp	Campaign_Load_CD8A6
 sub_759F0	endp
 
 ; ----------------------------------------------------------------------
@@ -23,7 +23,7 @@ sub_759F0	endp
 ; Attributes: thunk
 
 sub_759F5	proc far
-		jmp	sub_CD720
+		jmp	Campaign_Save_CD720
 sub_759F5	endp
 		db 0, 0, 0, 0, 0, 0
 stub367		ends

@@ -60,7 +60,7 @@ Les champs 1 à 4 sont décalés de 8 bits à la lecture (`shl 8`) ; les autres 
 | 3 | i32 | `oil` | huile ; le moteur s'arrête à 0 | ÷ 256 | 1 | 1 | 1 | 1 | 1 |
 | 4 | i32 | `field4` | rangé en mémoire par le chargeur ; rôle non établi | — | 1 | 1 | 1 | 1 | 1 |
 | 5 | i32 | `ground_friction_n` | frottement au sol (N) | entier tel quel | 700 | 700 | 870 | 750 | 550 |
-| 6 | i32 | `roll_rate_step_dps` | écart maximal de vitesse de roulis par tic (°/s) | ÷ 256 | 49 | 70 | 48 | 48 | 63 |
+| 6 | i32 | `roll_accel_dps2` | accélération maximale de roulis (°/s²) | ÷ 256 | 49 | 70 | 48 | 48 | 63 |
 | 7 | i32 | `max_roll_rate_dps` | vitesse de roulis maximale (°/s) | ÷ 256 | 49 | 70 | 48 | 48 | 63 |
 | 8 | u8 | `stall_alpha_deg` | incidence de décrochage (°) | tel quel | 15 | 15 | 15 | 15 | 15 |
 | 9 | u8 | `wing_incidence_deg` | calage d'aile affiché par l'écran de mise au point (`iaoa`) | tel quel | 1 | 1 | 1 | 1 | 1 |
@@ -129,7 +129,7 @@ Repère : celui de `SCJetpPlane`. Dans le monde, Y est l'altitude. Dans le corps
 - **Au sol :**
   - roulis ramené à 0 ;
   - lacet = palonnier (ou manche) × vitesse / 4 ;
-  - sous le champ 28, l'assiette est ramenée vers le champ 27 d'au plus 1° par tic.
+  - sous le champ 28, l'assiette est ramenée vers le champ 27, à 25°/s au plus dans libRealSpace.
 - **Contact avec le sol** (`Aero_GroundContactTest_76CE4`) : l'avion se pose si toutes ces conditions sont réunies.
   Sinon il s'écrase.
   - descente < champ 10 ;
@@ -150,7 +150,20 @@ Repère : celui de `SCJetpPlane`. Dans le monde, Y est l'altitude. Dans le corps
   - ailes (`TWING` + `MWING` + `BWING`) : gain = 0,75 × état + 0,25 ;
   - `ENGINE` : gain = 0,75 × état + 0,25, ou 0 s'il est détruit ;
   - fuite de carburant = 9/256 × dégâts de `FUEL`, + 9/256 si `FUELLINE` est touché (kg/s) ;
-  - fuite d'huile = 1/65536 de la quantité pleine par seconde si `OILLINE` est détruit.
+  - fuite d'huile = 0,00390625 du réservoir par seconde si `OILLINE` est détruit (vide en 4 min 16 s).
+- **Moteur sans huile** (2027-01-02, `WOGPlane::heatEngine`, `igniteEngine`, `burnStructure`) :
+  - la poussée et le son s'arrêtent, la manette garde sa position ;
+  - si `ENGINE` n'est pas détruit, la température monte de 10 par seconde à pleins gaz (en proportion des gaz) et baisse de
+    1 par seconde gaz coupés ;
+  - au-dessus de 75 : « Engine Overheating » ;
+  - au-dessus de 100 : une chance sur 4 par seconde de prendre feu ; « Engine On Fire », `ENGINE` détruit, morceau 5 pour le
+    joueur ;
+  - en feu : chaque seconde, `TWING`, `MWING`, `BWING` ou `ELEVATOR` perd 18 % de sa résistance (valeur choisie, proche du
+    jeu à 15 images par seconde, où le tirage se fait à chaque image) ;
+  - en feu : fumée 5, la même que celle d'un avion abattu.
+- **Fumée d'un avion endommagé** (2027-01-02, `WOGPlane::updateDamageSmoke`) : modèle 9 à partir de 10 % de dégâts, puis un
+  modèle de plus tous les 5 %, jusqu'au modèle 16 à 45 %. Un élément détruit compte double dans ce pourcentage. La casse des
+  ailes par excès de vitesse ou de charge ne change pas la fumée.
 - **Carburant :** à chaque tic, on retire (champ 2 × cran / 10 + fuite) × dt, sauf avec l'option carburant illimité.
 
 ## 5. Options
@@ -172,9 +185,20 @@ provisoires, en attendant la configuration :
 
 ## 6. Écarts et points non lus
 
-- **Fréquence du tic :** celle de `GLORY.EXE` n'est pas lue. Les quantités « par tic » (champ 6, pas d'assiette au sol)
-  sont ramenées à `dt` avec la fréquence de 25 images par seconde de `SCJetpPlane`.
-- **Roulis au sol :** le facteur de l'adresse AEAE4h n'est pas lu ; il est pris à 1 / dt.
+- **Temps :** la physique de libRealSpace est calculée à chaque image, avec le temps réellement écoulé et sans limite de
+  FPS. Toutes les valeurs du modèle sont par seconde : tangage, lacet et roulis sont des accélérations (°/s²) multipliées
+  par `dt`. Aucune cadence d'images n'entre dans les formules (`ORIGINAL_FPS` supprimé le 2027-01-02). Le code recopié
+  plus bas dans ce document est antérieur à cette correction : `src/wings_of_glory/WOGPlane.cpp` fait foi.
+- **Tenue du nez (avion du joueur) :** le nez ne remonte que si l'incidence demandée dépasse l'incidence réelle de plus
+  de 2,5° (`NOSE_UP_HOLD_DEG`), et seul le dépassement compte ; vers le bas, aucun seuil. Dans EGLORY.EXE, une petite
+  rotation du nez vers le haut se perd dans les arrondis de la matrice d'orientation : plein gaz avec BIGGER ENGINE,
+  manche au neutre, l'avion garde le nez presque à plat (constaté en jeu par Rémi avec ROTARY ENGINE désactivé). Sans ce seuil, le calcul en
+  flottants laisse le nez suivre la trajectoire et l'avion monte en permanence. Le seuil de 2,5° est une valeur réglée
+  par simulation, pas un champ du jeu.
+- **Roulis des pilotes ordinateur :** `WOGPilot::rollStickFromError` tient compte de la vitesse de roulis actuelle pour
+  arriver sur l'inclinaison voulue sans la dépasser.
+- **Assiette au sol :** ramenée vers le champ 27 à 25°/s au plus.
+- **Roulis au sol :** ailes redressées à la vitesse du champ 7 (°/s), valeur choisie pour libRealSpace.
 - **Signe du facteur de charge :** le code compare `−accélération normale / g` aux limites. `WOGPlane` compare la charge
   de portance de `SCJetpPlane` (positive en tirant). Le signe n'est pas vérifié.
 - **`OILLINE` absent :** la fonction 3DAB8 répond « détruit » quand aucun composant ne porte ce nom ; `WOGPlane` exige au

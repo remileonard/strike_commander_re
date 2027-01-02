@@ -1763,7 +1763,14 @@ sub_60ED7		endp
 
 ; Attributes: bp-based frame
 
-sub_6102D		proc far
+; ==============================================================================================
+; far, un tour de la boucle des écrans : si l'écran est à relire ([partie+1248]), appelle
+; Gameflow_LoadScene_C73DD ; prépare l'écran, remplace le morceau courant ([partie+1255]) par
+; celui de la scène d'OPTIONS.IFF s'il existe, le demande à Music_SetPendingTune_5ED30, attend
+; un clic, puis exécute le script de la zone choisie (Gameflow_RunScript_604D4). README.md §
+; 3.10.
+; ==============================================================================================
+Gameflow_RunScene_6102D		proc far
 
 var_11A		= word ptr -11Ah
 var_BD		= dword ptr -0BDh
@@ -1980,7 +1987,7 @@ loc_611B5:
 		pop	si
 		leave
 		retf
-sub_6102D		endp
+Gameflow_RunScene_6102D		endp
 
 ; ----------------------------------------------------------------------
 
@@ -2611,7 +2618,7 @@ loc_61735:
 loc_6173C:
 		push	si
 		push	cs
-		call	near ptr sub_6102D
+		call	near ptr Gameflow_RunScene_6102D
 		pop	cx
 
 loc_61742:

@@ -3,7 +3,7 @@ couleur de base = celle du sommet le plus haut (comparaison non signée), triang
 est un fond, ici la couleur 166 de la palette) ; texture = octet +4 (1er triangle) ou +5 (2e) du 1er sommet de la case,
 255 = aucune, image n de TXM\\TXMPACK.PAK, u, v fixes (1er triangle (2, 1), (63, 1), (63, 62) ; 2e (0, 1), (61, 62),
 (0, 62)) ; sans texture, teinte = première + (éclairage × n + 128) ÷ 256 (règle de Strike Commander). L'éclairage
-n'est pas appliqué aux textures (non lu). analysis/pacific/README.md § 7.2.
+n'est pas appliqué aux textures (rastGouraudTex). analysis/pacific/README.md § 7.2.
 
 Usage : python3 tools/ps_ground_render.py <dossier contenant pacific/DATA> <ligne début> <ligne fin> <colonne début>
         <colonne fin> <points par case> <sortie.png>     (lignes et colonnes de sommets, 0 à 359)

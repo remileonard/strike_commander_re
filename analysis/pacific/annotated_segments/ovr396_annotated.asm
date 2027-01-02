@@ -6,7 +6,11 @@ ovr396		segment	para public 'OVERLAY' use16
 
 ; Attributes: bp-based frame
 
-sub_E3A60		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C, OV7654.CPP). Retire de la réserve (variables 160 à 168) les
+; avions des trois patrouilles.
+; ==============================================================================================
+FlightPlan_TakePlanes_E3A60		proc far
 
 arg_0		= word ptr  6
 
@@ -81,13 +85,17 @@ loc_E3AFC:
 		pop	si
 		pop	bp
 		retf
-sub_E3A60		endp
+FlightPlan_TakePlanes_E3A60		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_E3B00		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C, OV7654.CPP). Rend à la réserve les avions des trois
+; patrouilles.
+; ==============================================================================================
+FlightPlan_ReturnPlanes_E3B00		proc far
 
 arg_0		= word ptr  6
 
@@ -164,13 +172,17 @@ loc_E3B99:
 		pop	si
 		pop	bp
 		retf
-sub_E3B00		endp
+FlightPlan_ReturnPlanes_E3B00		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_E3B9D		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (sources C, OV7654.CPP). Pose le drapeau 5050, puis l'avion (2100 à
+; 2106) et l'emport (2110 à 2115) du joueur d'après son avion et sa mission.
+; ==============================================================================================
+FlightPlan_SetMissionFlags_E3B9D		proc far
 
 arg_0		= word ptr  6
 arg_2		= word ptr  8
@@ -417,9 +429,9 @@ loc_E3D6C:
 		pop	si
 		pop	bp
 		retf
-sub_E3B9D		endp
+FlightPlan_SetMissionFlags_E3B9D		endp
 
-; START OF FUNCTION CHUNK FOR sub_E3B9D
+; START OF FUNCTION CHUNK FOR FlightPlan_SetMissionFlags_E3B9D
 off_E3D6F	dw offset loc_E3D0C
 		dw offset loc_E3D0E
 		dw offset loc_E3D10
@@ -443,18 +455,19 @@ off_E3D8B	dw offset loc_E3C35
 		dw offset loc_E3CCC
 		dw offset loc_E3CF2
 		dw offset loc_E3D35
-; END OF FUNCTION CHUNK FOR sub_E3B9D
+; END OF FUNCTION CHUNK FOR FlightPlan_SetMissionFlags_E3B9D
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
 ; ==============================================================================================
-; far. LUE 2026-11-05 (fichiers, chunks et appels ; pas ligne par ligne). Commande 23
-; (MEDIT_SCREEN*) : medit, police sm-font, liste MLST, lecture d'un fichier de mission
-; (sub_BD743 : MISN, VERS, NAME, CAMP, TUNE, WRLD, FILE, CAST, AREA, SPOT, NUMS, MSGS, PROG,
-; PART, TEAM, PLAY, LOAD, HOME), carte NAVMAP ; drapeaux 260, 3999, 6634. Rôle de l'écran non
-; établi.
+; far. LUE 2026-12-31 (sources C, OV7654.CPP, Campaign::planMission). Commande 23
+; (MEDIT_SCREEN) : écran de préparation d'une mission de campagne. Charge MEDIT.PAK (palette,
+; fond, flèches, boutons), la mission et la carte NAVMAP de son monde ; règle les trois
+; patrouilles (avion, nombre, mission, pilotes) d'un FlightPlan. Première ouverture : plan
+; d'origine tiré du chunk CAMP, drapeau 3999 posé. Drapeaux 260 et 6634 posés pendant l'écran.
+; Se quitte seulement en acceptant un plan où le joueur a un avion. Détail : README § 3.8.
 ; ==============================================================================================
 Gameflow_MeditScreen_E3D9D		proc far
 
@@ -759,7 +772,7 @@ loc_E4029:
 		add	sp, 4
 		push	word_7D18E
 		push	cs
-		call	near ptr sub_E3A60
+		call	near ptr FlightPlan_TakePlanes_E3A60
 		pop	cx
 		push	0F9Fh
 		call	GameVar_SetFlag_5646D
@@ -1034,7 +1047,7 @@ loc_E4335:
 		shl	bx, 1
 		push	word ptr [bx+di+24Ch]
 		push	cs
-		call	near ptr sub_E3B9D
+		call	near ptr FlightPlan_SetMissionFlags_E3B9D
 		add	sp, 4
 		mov	[bp+var_2F], 1
 		jmp	loc_E499D
@@ -1657,7 +1670,7 @@ loc_E48CF:
 loc_E48DF:
 		push	di
 		push	cs
-		call	near ptr sub_E3B00
+		call	near ptr FlightPlan_ReturnPlanes_E3B00
 		pop	cx
 		push	di
 		call	sub_75954
@@ -1693,7 +1706,7 @@ loc_E48DF:
 loc_E4939:
 		push	di
 		push	cs
-		call	near ptr sub_E3B00
+		call	near ptr FlightPlan_ReturnPlanes_E3B00
 		pop	cx
 		cmp	word_7D190, 0
 		jz	short loc_E4957
@@ -1707,7 +1720,7 @@ loc_E4939:
 loc_E4951:
 		push	di
 		push	cs
-		call	near ptr sub_E3B00
+		call	near ptr FlightPlan_ReturnPlanes_E3B00
 		pop	cx
 
 loc_E4957:
@@ -1721,7 +1734,7 @@ loc_E495E:
 		call	CRT_Fmemcpy
 		push	di
 		push	cs
-		call	near ptr sub_E3A60
+		call	near ptr FlightPlan_TakePlanes_E3A60
 		pop	cx
 		mov	word ptr [di+28Bh], 0
 		push	di

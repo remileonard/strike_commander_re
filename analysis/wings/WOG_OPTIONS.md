@@ -82,10 +82,80 @@ dans le champ 104.
 | DIGITAL FX | (98, 125) | 64 × 4 | 6 | BCC46h | 32 / 77 |
 | ENGINE NOISE | (176, 125) | 74 × 4 | 7 | BCC47h | 33 / 78 |
 
-Octets déjà reliés au modèle de vol (`IMPL_WOG_PHYSIQUE.md` § 5, `IMPL_WOG_ARMES.md`) : `BCC60h` décrochage réaliste,
-`BCC61h` atterrissage facile, `BCC63h` munitions illimitées, `BCC66h` enrayage, `BCC67h` puissance augmentée,
-`BCC68h` casse de structure. Les options gyroscope, couplages et couple moteur sont testées aux octets `BFDD4h`,
-`BFDD8h`, `BFDF4h` : leur lien avec `BCC69h`, `BCC6Ah` et `BCC6Bh` n'est pas lu.
+### 3.1 Effet de chaque réglage dans libRealSpace
+
+Chaque réglage est relié à celui qui existe déjà dans `config.ini`, commun aux autres jeux et au panneau Ctrl+F11. Il est
+relu au début de la mission et à l'ouverture du panneau, appliqué à sa fermeture ; `SAVE` écrit `config.ini`.
+
+| Réglage | Section | Clé |
+|---|---|---|
+| WEAPON CAM | `Cameras` | `weapon_camera` |
+| VICTIM CAM | `Cameras` | `victim_view` |
+| AUTO SWITCH | `Cameras` | `auto_switching` |
+| MUSIC | `Sound` | `music` |
+| DIGITAL FX | `Sound` | `digital_fx` |
+| ENGINE NOISE | `Sound` | `engine` |
+| SHOW WEAPONS | `Gameplay` | `show_weapons` |
+| STALLS | `Gameplay` | `stalls` |
+| EASY LANDINGS | `Gameplay` | `easy_landings` |
+| MID AIR COLLISIONS | `Gameplay` | `midair_collisions` |
+| UNLIMITED AMMO | `Gameplay` | `unlimited_ammo` |
+| EASY GUN HITS | `Gameplay` | `easy_gun_hits` |
+| ENEMY SKILL LEVEL | `Gameplay` | `difficulty` |
+| SUN GLARE | `Cockpit` | `sun_glare` |
+| SHOW SHADOWS | `R4nkine` | `shadows` |
+| OBJECT DETAIL | `Game` | `object_detail` |
+| NUMBER OF TREES | `R4nkine` | `forests` : `off` à 0 % |
+| NUMBER OF TREES | `R4nkine` | `forest_density` : 0,25 à 1 |
+| NUMBER OF CLOUDS | `Game` | `clouds_enabled` : faux à 0 % |
+| TERRAIN DETAIL | `R4nkine` | `buildings` : vrai à 100 % seulement |
+
+Les réglages sans équivalent sont dans la section `WingsOfGlory` : part des nuages, niveau de TERRAIN DETAIL, HAZING,
+BIGGER BULLETS, GUN JAMS, BIGGER ENGINE, WING SHEARING, YAW\ROLL COUPLE, ROTARY ENGINE, CENTER OF GRAVITY PLACEMENT et le
+texte des conversations.
+
+| Réglage | Effet |
+|---|---|
+| TERRAIN DETAIL 0 % | sol d'une couleur unie (couleur 74 de la palette) |
+| TERRAIN DETAIL 25 % | une couleur par nature du sol, sans texture |
+| TERRAIN DETAIL 50 % | seules les textures propres aux cases ; herbe, eau et texture 101 en couleur |
+| TERRAIN DETAIL 75 % | toutes les textures, sans les maisons ni les tranchées |
+| TERRAIN DETAIL 100 % | tout |
+| NUMBER OF CLOUDS | part des nuages de la carte, par quarts |
+| NUMBER OF TREES | part des arbres, par quarts |
+| HAZING | FAR : brume réglée dans libRealSpace ; NEAR : distances de la brume × 0,65 |
+| OBJECT DETAIL | niveau de détail le plus fin des objets (`lodLevel` 0, 1 ou 2) |
+| SHOW WEAPONS | armes dessinées sous les avions |
+| SHOW SHADOWS | ombres du rendu R4nkine |
+| ENEMY SKILL LEVEL | ACE, VETERAN ou ROOKIE : attributs des pilotes ennemis divisés par 1, 2 ou 4, puis vitesses de l'IA recalculées |
+| STALLS | décrochage |
+| EASY LANDINGS | atterrissage facile |
+| GUN JAMS | enrayage |
+| BIGGER ENGINE | puissance augmentée |
+| WING SHEARING | casse de la structure |
+| YAW\ROLL COUPLE | couplage lacet / roulis (`option_coupling`) |
+| ROTARY ENGINE | couple du moteur (`option_engine_torque`) |
+| CENTER OF GRAVITY PLACEMENT | effet gyroscopique (`option_gyroscopic`) |
+| UNLIMITED AMMO | munitions illimitées |
+| EASY GUN HITS | ON : pour la cible sélectionnée par le joueur, à partir de 500 × rayon ÷ 16 mètres (340 m pour l'Albatros D.III), une balle du joueur touche dès qu'elle traverse la sphère de l'avion ; OFF : elle doit toujours traverser un volume du chunk `EXTE` |
+| BIGGER BULLETS | dégâts des balles du joueur × 3 au lieu de × 2 ; celles des avions alliés comptent toujours × 2, celles des ennemis × 1 (`Tracer::impactDamage`) |
+| MID AIR COLLISIONS | choc entre l'avion du joueur et un autre avion : dégâts des deux côtés, son 14 |
+| SUN GLARE | éblouissement face au soleil depuis le poste de pilotage |
+| AUTO SWITCH | retour automatique de la caméra |
+| VICTIM CAM | vue de la victime |
+| WEAPON CAM | caméra d'arme |
+| MUSIC | musique |
+| DIGITAL FX | tous les bruitages du vol ; OFF coupe aussi ENGINE NOISE |
+| ENGINE NOISE | moteurs |
+
+FLIGHT, PANNING, RUDDER et THROTTLE sont retirés du panneau de libRealSpace et leurs titres effacés du fond (lignes 134 à 186).
+
+Écarts avec les sources relues :
+
+- **EASY GUN HITS** : aucun effet trouvé dans les sources ; l'effet décrit plus haut est un choix de libRealSpace.
+- **SUN GLARE** : niveau, angle et couleur viennent du chunk `FADE` du cockpit. L'angle est écrit 15 dans certains fichiers
+  et 15 × 256 dans les autres : lu comme 15 degrés dans les deux cas. Les voiles noir et rouge du même chunk ne sont pas
+  reliés.
 
 ## 4. Boutons du bas
 
@@ -125,3 +195,21 @@ l'écran :
 | VIEW TAPE | (114, 130) | — |
 | CANCEL | (114, 144) | l'une ou l'autre : condition non lue |
 | SAVE TAPE | (114, 144) | l'une ou l'autre : condition non lue |
+
+## Choix de la cible du joueur (2027-01-02)
+
+Source : `PLAYPIL.CPP` (touche T) et `WeaponSet::update` (43058h), qui appelle `Scene::pick` (2198Ch). Code : `WOGStrike::keyTargetNearest`.
+
+| Touche | Cible |
+|---|---|
+| T | avion, ballon ou Zeppelin ennemi suivant, du plus proche au plus lointain |
+| Maj+T | le précédent |
+| Alt+T | avion allié suivant |
+| Ctrl+T | objet au sol ennemi suivant, placé par la mission |
+| Ctrl+Alt+T | plus de cible |
+
+La portée est celle du chunk `INFO` de `WEAP` : 80000 m pour tous les avions. Le joueur commence la mission sans cible.
+
+Écart voulu : dans la source, Ctrl+T passe par tous les objets au sol, quel que soit leur camp et décor compris. `WOGMission::isMissionPart` écarte les objets du terrain.
+
+Camps dans `WOGMission` : un objet de mission prend le camp écrit dans le fichier de mission ; un objet du terrain est neutre (0), sauf un canon (`FLAKGUN`), ennemi (255), comme le dit le chunk `ALGN` de son fichier.

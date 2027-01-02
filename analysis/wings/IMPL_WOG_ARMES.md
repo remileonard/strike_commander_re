@@ -151,8 +151,8 @@ Avion du joueur, sous une option (octet BCC66h). Chaque type de mitrailleuse (ca
 | munitions illimitées | `SCPlane::infinite_ammo`, déjà dans libRealSpace |
 
 Écarts :
-- **Tic :** le refroidissement de 12/256 par tic est ramené à `dt` avec 25 tics par seconde, la fréquence de
-  `SCJetpPlane`. Celle de `GLORY.EXE` n'est pas lue.
+- **Refroidissement :** 1,17 par seconde, multiplié par `dt` (`GUN_COOL_PER_S`). Le code recopié plus bas est antérieur à
+  cette écriture : `src/wings_of_glory/WOGPlane.cpp` fait foi.
 - **Comptage des projectiles :** les compteurs globaux du jeu sont remplacés par un comptage des projectiles en vol de
   tous les avions de la mission (`weaps_object`).
 - **Position et vitesse :** la position de départ suit `PSPlane::launchFromHardpoint`, et la vitesse de la bombe et de la
@@ -1138,3 +1138,87 @@ Dans `WOGMission::loadMission`, juste après la lecture du fichier de mission :
 ```cpp
     this->loadout_type = WOGMissionParser::readLoadoutType(mission_tre->data, mission_tre->size);
 ```
+
+## Impact des projectiles (2027-01-02)
+
+Sources : `COLLIDE.CPP`, `VOLUME.CPP`. `WOGMission::usesHitBoxes` répond toujours oui : le seuil commun de 50 m de `SCSimulatedObject::CheckCollision` ne sert plus dans Wings of Glory. `SCSimulatedObject::touchesHitBoxes` teste le trajet du projectile entre deux images.
+
+| Objet visé | Test |
+|---|---|
+| avec volumes `EXTE` | sphère de l'objet, puis chacun de ses volumes |
+| sans volume, rayon connu | sphère de l'objet |
+| sans chunk `EXTE` | jamais touché |
+
+- Le réglage EASY GUN HITS suit la règle de Strike Commander (`WOG_OPTIONS.md`). L'endroit où `EGLORY.EXE` lit ce réglage n'a pas été trouvé.
+- `WOGPlane::launchWOG` initialise la position précédente du projectile (`SCSimulatedObject::startPath`) : une roquette est testée avant son premier déplacement.
+
+Une roquette part toujours sans cible (`WOGPlane::fireWOG`), comme dans la source où `WeaponType::acquire` n'en donne aucune à la `PRIEUR` : elle est testée contre tous les objets sur son trajet.
+
+Compilé, tests unitaires passés ; pas essayé en jeu.
+
+## Souffle des explosions (2027-01-02)
+
+Sources : `EXPLODE.CPP`, `TRACER.CPP` (`TracerType::impact`), `GWEAPUPD.CPP` (`GroundWeapon::shoot`), `DAMAGEHT.CPP`.
+
+**Objets atteints** (`WOGMission::blastReaches`) : l'explosion est une sphère de contact, de rayon `EXTE` de son objet (40 m pour `GRNDEX4`, `EXPLODE1` et `FLAK`). Elle doit toucher un volume de l'objet visé.
+
+**Dégâts** (`WOGMission::spreadBlast`) : puissance × (rayon − écart) ÷ rayon, tronqués à l'entier. L'écart est la distance au centre de l'objet moins le rayon de sa sphère, au moins 0.
+
+| Arme | Rayon | Puissance |
+|---|---|---|
+| `20LB` | 15 m | 50 |
+| `50LB` | 20 m | 150 |
+| `PRIEUR` | 15 m | 25 |
+| `AFLAK` | 15 m | 1 |
+| `HFLAK` | 15 m | 1 |
+
+- Aucun camp n'est épargné, le tireur compris. Les ballons sont insensibles au souffle.
+- Les points reçus par le joueur sont divisés par 2, avec un minimum de 1 (`DamageSystems::hit`).
+- L'objet touché directement reçoit le choc puis le souffle (`WOGMission::detonate`).
+- **DCA** : le dernier octet du chunk `INFO` de `TRCR` (octet 32) marque les obus qui éclatent en fin de vie. `WOGMissionActorsSwpn` règle leur durée de vol sur la distance de l'avion visé, à 12/256 près. La source multiplie cette durée par 1,098 et freine l'obus de 7/256 de sa vitesse par image ; les obus de libRealSpace n'ont presque pas de frottement, ce facteur n'est donc pas repris.
+
+**Objets détruits** (`WOGMission::explodeObject`) : ils soufflent avec leur propre chunk `EXPL`, et sont les auteurs de ce souffle (aucune victoire pour le joueur).
+
+| Objet | Moment du souffle |
+|---|---|
+| objet au sol | à sa destruction |
+| ballon ou Zeppelin | à sa destruction |
+| épave de ballon ou de Zeppelin | quand elle touche le sol |
+| avion de l'IA | quand il s'écrase au sol, pas quand il est abattu (`JetPlaneType::destroy`) |
+
+**Choc direct** (`WOGMission::directPoints`), `Bomb::impactDamage` et `Missile::impactDamage` :
+
+- points de l'arme (chunk `DAMG`, 10 s'il est absent) × vitesse² ÷ 200, au plus × 10 ; la vitesse est la somme des vecteurs vitesse de l'arme et de l'avion touché ;
+- une roquette y ajoute 60 à 100 % de la puissance de son explosion ;
+- à partir de 45 m/s : 100 points pour une bombe, 515 à 525 pour une roquette.
+
+**Joueur** : tous les points reçus sont divisés par 2, avec un minimum de 1 (`DamageSystems::hit`).
+
+**Camps** (`WOGMission::canHit`) : aucun camp n'est épargné. Un objet absent de la scène n'est pas touché. Une balle tirée sur un ballon de son propre camp ne lui fait rien, sauf si le tireur est le joueur. Une piste ne craint pas les tirs directs (`RunwayType::hit`).
+
+Pistes : le `DAMG` de `GRUNWAY` vaut 65535 (indestructible) ; il est lu par `WOGEntity::parseRunway`. Dans la source, le souffle d'une bombe lui retire 1 ou 2 points ; ici il ne lui retire rien.
+
+Compilé, tests unitaires passés ; pas essayé en jeu.
+
+## Cratères (2027-01-02)
+
+Source : `TerrainView::addCrater` (8D614h), `WeaponType::hit` (4776Ch) et `JetPlaneType::hit` (39BB8h).
+
+- **Image :** `TXM\CRATER.TXM` (dans `FLIGHTHD.TRE`), largeur et hauteur sur 2 octets chacune (36 × 37), puis un octet par point ; 255 = transparent. `WOGArea::loadCraterTexture` en fait la seule image de surimpression de la carte : Wings of Glory n'a pas d'`ACCPACK.PAK`, et `TXMPACK.PAK` était chargé à sa place.
+- **Forme :** un carré centré sur l'impact, de deux rayons de côté dans le plan X/Z, avec l'image entière. 20 cratères au plus, le plus ancien remplacé.
+- **Rayon :** premier nombre du chunk `EXPL` après le nom (15 m pour `20LB`, 20 m pour `50LB`, 15 m pour `PRIEUR`) ; la moitié pour un avion écrasé (25 m pour un Camel), 20 m sans `EXPL`.
+- **Roquettes :** elles laissent un cratère ; la limite de `RSArea::addCrater` (numéro d'arme 11) ne s'applique pas à `WOGArea`.
+
+Sols sans cratère : le numéro est celui de la texture de la case, ou la nature du sol quand la case n'a pas de texture propre.
+
+| Premier numéro | Dernier numéro |
+|---|---|
+| 0 | 0 |
+| 6 | 14 |
+| 136 | 147 |
+| 162 | 165 |
+| 185 | 186 |
+| 191 | 199 |
+| 246 | 247 |
+
+Code : `WOGArea::addCrater`, `canCrater`, `storeCrater`, `loadCraterTexture` ; `WOGPlane::makeCrashCrater`. Fonctions rendues virtuelles : `RSArea::addCrater`, `SCPlane::makeCrashCrater`. Non porté : l'attente de 5 images avant l'affichage et la distance d'affichage de 1500 m.

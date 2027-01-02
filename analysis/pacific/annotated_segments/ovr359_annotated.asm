@@ -231,7 +231,8 @@ sub_C7210		endp
 
 ; ==============================================================================================
 ; far. LUE 2026-11-05. (structure seulement) Lecture d'une scène de GAMEFLOW.IFF : chunks
-; SPRT, REQU (push large 55514552h) et EFCT (push large 54434645h).
+; SPRT, REQU (push large 55514552h) et EFCT (push large 54434645h). Met le morceau courant
+; ([partie+1255]) à 255 puis lit le chunk TUNE (un octet) s'il existe (README.md § 3.10).
 ; ==============================================================================================
 Gameflow_LoadScene_C73DD		proc far
 
@@ -817,7 +818,11 @@ Gameflow_PlayConversation_C781E		endp
 
 ; Attributes: bp-based frame
 
-sub_C78B3		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31. Contrôle qu'un fichier existe et commence par la signature PSF1.18 ;
+; appelée par le menu principal (Continue Game, Load Game) et par Campaign_Load_CD8A6.
+; ==============================================================================================
+Campaign_CheckSaveSignature_C78B3		proc far
 
 var_14		= word ptr -14h
 var_D		= byte ptr -0Dh
@@ -851,7 +856,7 @@ loc_C78EB:
 loc_C78ED:
 		leave
 		retf
-sub_C78B3		endp
+Campaign_CheckSaveSignature_C78B3		endp
 
 ; ----------------------------------------------------------------------
 
@@ -935,7 +940,7 @@ arg_0		= word ptr  6
 		lea	ax, [bp+var_6A]
 		push	ax
 		push	cs
-		call	near ptr sub_C78B3
+		call	near ptr Campaign_CheckSaveSignature_C78B3
 		pop	cx
 		mov	[bp+var_3], al
 		push	0

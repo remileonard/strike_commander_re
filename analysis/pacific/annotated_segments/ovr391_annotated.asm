@@ -2220,7 +2220,12 @@ sub_DEE62		endp
 
 ; Attributes: bp-based frame
 
-sub_DEEAD		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (OV7631.CPP). Fenêtre Load Game : liste des *.sav du plus récent au plus
+; ancien, saisie du nom, confirmation ; rend le nom choisi ou un nom vide. Utilisée par
+; LOAD_GAME et par le menu principal. Coordonnées : README.md § 3.9.
+; ==============================================================================================
+SaveLoad_ChooseFile_DEEAD		proc far
 
 var_26		= word ptr -26h
 var_12		= word ptr -12h
@@ -2311,13 +2316,18 @@ loc_DEF3A:
 		pop	si
 		leave
 		retf
-sub_DEEAD		endp
+SaveLoad_ChooseFile_DEEAD		endp
 
 ; ----------------------------------------------------------------------
 
 ; Attributes: bp-based frame
 
-sub_DEF72		proc far
+; ==============================================================================================
+; far. LUE 2026-12-31 (OV7631.CPP). Fenêtre Save Game : même fenêtre que
+; SaveLoad_ChooseFile_DEEAD, avec la question Replace quand le fichier existe. Utilisée par
+; SAVE_GAME.
+; ==============================================================================================
+SaveLoad_ChooseSaveName_DEF72		proc far
 
 var_26		= word ptr -26h
 var_12		= word ptr -12h
@@ -2407,7 +2417,7 @@ loc_DEFF2:
 		pop	si
 		leave
 		retf
-sub_DEF72		endp
+SaveLoad_ChooseSaveName_DEF72		endp
 
 ; ----------------------------------------------------------------------
 

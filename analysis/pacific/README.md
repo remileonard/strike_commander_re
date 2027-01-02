@@ -121,7 +121,7 @@ octets, **3 pour les commandes 0, 6, 7, 9, 10, 35 et 36** (`inc [bp+var_8]` en `
 | 2 | `PLAY_ENDING`\* | 1 | `Gameflow_PlayEndingOrFuneral_C798D` : n de 1 à 5 → texte de fin `ENDTEXTn.IFF` (`Gameflow_PlayEndText_E3517`) ; autre n → cinématique `FUNERAL.PAK` (`Gameflow_PlayFuneral_E4EBB`) ; données : 0 (après la conversation de la mort du joueur), 1, 2, 4, 5 |
 | 3 | `FLY_MISSION_NOW` | 1 | mission `[partie+1262]` = n, `[partie+1254]` = 1 |
 | 4 | `NOP_4` | 1 | rien |
-| 5 | `CAMPAIGN_RESULT`\* | 1 | selon la mission `[partie+1263]` (tranches 0 à 11, 12 à 17, 18 à 19, 20 à 23, 24 à 27), compte des variables et drapeaux et pose l'un des drapeaux 2 156, 2 220 à 2 226 ; argument non lu |
+| 5 | `CAMPAIGN_RESULT`\* | 1 | résultat d'une phase de la campagne, puis nombre de phases gagnées, voir § 3.7 ; argument non lu |
 | 6 | `SET_FLAG` | 2 (mot) | `GameVar_SetFlag_5646D`(n) |
 | 7 | `CLEAR_FLAG` | 2 (mot) | `GameVar_ClearFlag_56520`(n) |
 | 8 | `PLAY_SHOT` | 1 | `Gameflow_PlayShot_C7A2C` : `OPTIONS.IFF`, chunks `ESTB`, `SHOT`, `TUNE`, `SHPS`, `PALS` |
@@ -132,19 +132,19 @@ octets, **3 pour les commandes 0, 6, 7, 9, 10, 35 et 36** (`inc [bp+var_8]` en `
 | 13 | `SET_NEXT_MISSION` | 1 | `[partie+1264]` = n |
 | 14 | `START_FLIGHT` | 1 | `[partie+1254]` = 1 |
 | 15 | `GOTO_NEXT_MISSION` | 1 | `[partie+1254]` = 2 et **arrêt du script** |
-| 16 | `SAVE_GAME` | 1 | choix d'un fichier (`sub_DEF72`), puis sauvegarde (`sub_CD720`, pas encore nommées) |
-| 17 | `LOAD_GAME` | 1 | choix d'un fichier (`sub_DEEAD`) ; s'il est donné, `[partie+1254]` = 3 |
+| 16 | `SAVE_GAME` | 1 | choix d'un nom (`SaveLoad_ChooseSaveName_DEF72`), puis sauvegarde (`Campaign_Save_CD720`, § 3.9) |
+| 17 | `LOAD_GAME` | 1 | choix d'un fichier (`SaveLoad_ChooseFile_DEEAD`) ; s'il est donné, `[partie+1254]` = 3 (§ 3.9) |
 | 18 | `TRAVEL`\* | 1 | `Gameflow_Travel_D3E8B` : morceau 8 ; départ (`DEPART.PAK`, lieu `PLAC`[variable 86] et date `DATE`[variable 82], jour variable 81, année variable 83, chunks de `STRING.IFF`) ; carte n (`MAPDATA.IFF` : `FORM MAPS` d'`INFO` n, `LABL`, `LINE` ; `MIDMAP.PAK`, police `MAPFONT`) ; arrivée (`ARRIVE.PAK`) |
-| 19 | `LOOK_AT_KILLBOARD` | 1 | `Gameflow_KillBoard_D47D0` : tableau `BLKBRD`, polices `BOARDFNT`, `CSMLGP` |
+| 19 | `LOOK_AT_KILLBOARD` | 1 | `Gameflow_KillBoard_D47D0` : tableau des victoires (§ 3.5) |
 | 20 | `IF_MISSION_ACCEPTED` | 1 | test : réussit si `[partie+1630]` ≠ 0 |
 | 21 | `IF_MISSION_REFUSED` | 1 | test : réussit si `[partie+1630]` = 0 |
 | 22 | `LAUNCH_MISSION`\* | 1 | `Gameflow_LaunchMission_CAD9D` : chunk `FPLN` de `STRING.IFF` (fichiers d'avion) ; avion du joueur choisi par les drapeaux 2 100 à 2 106, 2 200, 2 201 (`Gameflow_ChooseAircraft_CAAF2`) ; mission réécrite dans `instant` ou `test` (`Gameflow_WriteInstantMission_CAEBB` : `MISN`, `CAST`, `CAMP`, `PROG`, `PART`, `TEAM`, `PLAY`, `LOAD`) ; `[partie+1254]` = 1 ; cinématique du pont (`sub_D9A80` : `BACKGRND`, `ELEVATOR`, image de l'avion). Argument non lu |
-| 23 | `MEDIT_SCREEN`\* | 1 | `Gameflow_MeditScreen_E3D9D` : `MEDIT.PAK`, police `SM-FONT`, liste `MLST`, lecture d'un fichier de mission, carte `NAVMAP` ; rôle de l'écran non établi |
+| 23 | `MEDIT_SCREEN`\* | 1 | `Gameflow_MeditScreen_E3D9D` : préparation de la mission, trois patrouilles à régler devant la carte (§ 3.8) |
 | 24 | `SET_MUSIC_MOOD` | 1 | `[partie+1255]` = n, puis `Music_SetPendingTune_5ED30`(n) |
 | 25 | `SET_SCENE`\* | 1 | scène `[partie+1265]` = n, **sans** arrêt du script (`LOOK_AT_LEDGER` dans SC) |
 | 26 | `SHOW_KILL_MARKS` | 1 | si `[partie+1259]` ≠ 0 et `[partie+1261]` ≠ 2 : `Gameflow_EmptyKillMarks_CA3D2`, fonction vide (`mov ax, [bp+arg_0] / retf`) |
 | 27, 28 | — | — | erreur (`push 0DA18h` / `sub_1DDFE`) : `REMOVE_PILOT` et `IF_TRUE` n'existent plus |
-| 29 | `SHOW_DOSSIER`\* | 1 | `Gameflow_ShowDossier_D3F00` : page n (1 à 8) de `DOSSIER.PAK` (8 entrées), police `FOPTIONS` ; dans les données, chaque sprite pose un drapeau de 2 180 à 2 187 puis ouvre la page 1 à 8 |
+| 29 | `SHOW_DOSSIER`\* | 1 | `Gameflow_ShowDossier_D3F00` : dossier du pilote n (1 à 8), voir § 3.6 ; dans les données, chaque sprite pose un drapeau de 2 180 à 2 187 puis ouvre la page 1 à 8 |
 | 30, 31 | `ELSE`, `ENDIF` | 1 | traités avant la table |
 | 32 | `IF_MISSION_SUCCESS` | 1 | test : réussit si l'octet `[partie+1266+n]` = 1 |
 | 33 | — | — | erreur dans la table ; `OR_GROUP` est traité avant |
@@ -171,10 +171,234 @@ SET_DATE 1 42
 ```
 
 `SET_DATE a b` (`loc_60AFF`) : un total t est formé de b × 12 + a, augmenté d'un compte tiré des drapeaux 401 à
-400 + `[partie+1263]` (rang pair : + 2 si le drapeau n'est pas posé ; rang impair : − 1 s'il est posé), des
+400 + `[partie+1263]` (rang compté à partir de 0, 401 = rang 0 ; rang pair : + 2 si le drapeau n'est pas posé ; rang impair : − 1 s'il est posé), des
 variables 170 à 182 (soustraites) et 185 à 194 (ajoutées deux fois) ; t est au moins la date courante + 1 mois
 (`cmp [bp+var_12], di / jge`). Puis année = t ÷ 12 et mois = t − année × 12. `ADVANCE_MONTHS n`
 (`loc_60BF1`) : t = année × 12 + mois + n, même découpage.
+
+### 3.5 Le tableau des victoires (`LOOK_AT_KILLBOARD`)
+
+`Gameflow_KillBoard_D47D0` (sources C : `Campaign::board`, `OV75FB.CPP`). Fond `OPTSHPS.PAK` entrée 59, palette `OPTPALS.PAK`
+entrée 10, police `FONTS\BOARDFNT.SHP`, sans espace entre les lettres.
+
+| Colonne | Position dans l'écran 320 × 200 |
+|---|---|
+| nom | x = 27, aligné à gauche |
+| avions abattus | x = 203, aligné à droite |
+| navires coulés | x = 247, aligné à droite |
+| cibles au sol détruites | x = 287, aligné à droite |
+
+- Première ligne à y = 57, une ligne tous les 12 pixels.
+- Les 9 pilotes sont triés par total décroissant (avions + navires + sol) ; à égalité, l'ordre des pilotes est gardé.
+- Un équipier est affiché si son état (variable 72 + n) vaut 0. Le joueur est toujours affiché, avec son indicatif, dont les
+  dernières lettres sont retirées au-delà de 140 pixels.
+- Sortie : clic sous y = 150 (texte « Return to Mess Hall ») ou Échap.
+
+Dans libRealSpace : `PSKillBoardScene`, ouvert par `PSGameFlow::lookAtKillBoard` ; les compteurs sont ceux de `PSState::pilots`.
+
+### 3.6 Le dossier d'un pilote (`SHOW_DOSSIER`)
+
+`Gameflow_ShowDossier_D3F00` (sources C : `dossier`, `OV75F8.CPP`). Fond `OPTSHPS.PAK` entrée 76, photo entrée 76 + n (une
+palette suit l'image dans l'entrée), palette `OPTPALS.PAK` entrée 16, police `FONTS\FOPTIONS.SHP`, 1 pixel entre les lettres.
+Les textes sont dans l'entrée n − 1 de `DOSSIER.PAK` : trois lignes, puis le texte, terminé par « ~ ».
+
+| Texte | Position dans l'écran 320 × 200 |
+|---|---|
+| nom | x = 171, y = 48 |
+| grade | x = 171, y = 59 |
+| indicatif | x = 171, y = 70 |
+| texte | cadre de (117, 82) à (266, 187) |
+
+- Le texte s'écrit une lettre par tick. Les deux caractères de fin de ligne descendent chacun de 5 pixels.
+- Pendant la frappe, un appui de souris ou une touche affiche tout le texte.
+- Texte complet : la page reste 2 000 ticks, ou jusqu'à un relâchement de souris ou une touche.
+
+Dans libRealSpace : `PSDossierShot`, ouvert par `PSGameFlow::opShowDossier`. Écart voulu : le relâchement du clic ou de la
+touche qui a affiché tout le texte ne ferme pas la page.
+
+### 3.7 Le résultat de la campagne (`CAMPAIGN_RESULT`)
+
+Commande 5, lue dans l'assembleur (`loc_606AC`, seg143) et dans les sources C (`OPTHANDL.CPP`), qui concordent. Elle
+compare des variables et des drapeaux selon la mission courante. Une phase gagnée pose son drapeau, une phase perdue pose
+2156.
+
+| Mission courante | Phase gagnée si | Drapeau |
+|---|---|---|
+| 0 à 11 | le nombre de variables 170 à 176 à zéro ne dépasse pas : nombre de variables 186, 187, 188 et 191 à zéro, + drapeau 408, + 1 | 2220 |
+| 12 à 17 | au moins 5 des 6 drapeaux 412 à 417 sont posés | 2221 |
+| 18 à 19 | le drapeau 418 ou 419 est posé | 2222 |
+| 20 à 23 | le drapeau 423 est posé | 2223 |
+| 24 à 27 | le drapeau 424, 425 ou 426 est posé, et le drapeau 427 aussi | 2224 |
+
+Ensuite, quelle que soit la mission, les drapeaux 2225 et 2226 sont effacés et les phases gagnées (2220 à 2224) sont
+comptées :
+
+| Phases gagnées | Drapeau posé | Suite dans le script de la mission 35 |
+|---|---|---|
+| 0 à 3 | 2225 | mission 36 |
+| 4 | 2226 | mission 39 |
+| 5 | aucun | mission 38 |
+
+Avec 2156 posé et 2230 non posé, les scripts des missions 11, 17, 19, 23, 27 et 35 passent à la mission 31.
+
+Dans libRealSpace : `PSGameFlow::opCampaignResult`.
+
+### 3.8 La préparation d'une mission (`MEDIT_SCREEN`)
+
+Commande 23, `Gameflow_MeditScreen_E3D9D`, lue dans les sources C (`OV7654.CPP`, `OV75AF.CPP`, `OV7607.CPP`). Les scripts
+l'appellent dans les missions 1 à 33 et 35 (scène 2, sprite 14). L'écran montre la carte de la mission et une patrouille
+à la fois. Il se quitte seulement par le bouton du bas (ou la touche Q), et seulement si le joueur a un avion ; sinon la
+fenêtre « Player Not Allocated! » s'ouvre.
+
+| Entrée de `GAMEFLOW\MEDIT.PAK` | Contenu |
+|---|---|
+| 0 | palette |
+| 1 | fond, avec la fenêtre de la carte transparente |
+| 2 | flèches − et +, normales et enfoncées |
+| 3 | boutons larges, normaux et enfoncés |
+
+| Réglage | Flèches visibles | Règle |
+|---|---|---|
+| patrouille | toujours | 3 patrouilles |
+| avion | patrouille vide | types disponibles (drapeaux 2120 à 2126, 2200, 2201, 2231) et encore en réserve (variables 160 à 168) |
+| nombre | toujours | 4 avions par patrouille, 6 en tout |
+| mission | patrouille non vide | selon l'avion ; les missions avec roquettes demandent le drapeau 2118 |
+| pilote | poste occupé et non verrouillé | pilotes dont la variable 73 à 80 vaut 0 |
+
+Trois autres boutons sont construits puis cachés : revenir au plan accepté (17), tout vider (18), revenir au plan
+d'origine (19). Aucun appel qui les montre n'a été vu dans ces sources pour l'écran de campagne.
+
+**La carte** est celle de `NAVMAP.IFF` qui porte le nom du monde de la mission (`MIDWAY`, `TARAWA`…), et non celui du
+terrain (`CORALSEA`, `MARSHALL`…). Elle est dessinée à (−50, −14), avec les zones des scènes actives : contour de
+couleur 119, nom de couleur 230.
+
+**Au départ**, le plan accepté remplace la dotation du fichier de mission. La patrouille du joueur passe en premier ;
+les autres suivent dans l'ordre. Pour les 12 derniers objets : avion de `FPLN`, emport de `WEAP` suivi d'un suffixe.
+
+| Mission | Suffixe |
+|---|---|
+| Escort | E |
+| Light Ground Atck | G |
+| Heavy Ground Atck | D |
+| Ship Attack | T |
+| Rocket Escort | ER |
+| LGA W/Rockets | GR |
+| HGA W/Rockets | DR |
+| Ship Atck W/Rocket | TR |
+
+Dans libRealSpace : `PSFlightPlan` (règles et départ), `PSMissionPlanShot` (écran), `PSPlanningMap` (carte),
+`PSGameFlow::opMeditScreen`. Écart : quand l'avion d'une patrouille vide n'est plus disponible et qu'il est remplacé, la
+mission de cette patrouille revient à Escort ; les sources C gardent l'ancienne mission, même si le nouvel avion ne peut
+pas la faire.
+
+### 3.9 Les sauvegardes (`SAVE_GAME`, `LOAD_GAME`)
+
+Lu dans `OV75BA.CPP` et `OV7631.CPP`, ordre des champs et signature contrôlés dans `Campaign_Save_CD720` et
+`Campaign_Load_CD8A6`. Les nombres sont en petit-boutiste, les textes de 20 octets finissent par un zéro. Le fichier fait
+2 036 octets, 2 701 avec un plan de vol.
+
+| Position | Octets | Contenu |
+|---|---|---|
+| 0 | 7 | signature `PSF1.18` |
+| 7 | 368 | fiche de la campagne (tableau suivant) |
+| 375 | 512 | variables 0 à 255, i16 |
+| 887 | 1024 | drapeaux 256 à 8447, un bit par drapeau, bit de poids faible d'abord |
+| 1911 | 20 | prénom |
+| 1931 | 20 | nom |
+| 1951 | 20 | indicatif |
+| 1971 | 2 | avions perdus, i16 |
+| 1973 | 1 | mission acceptée (`IF_MISSION_ACCEPTED`) |
+| 1974 | 20 | premier ailier |
+| 1994 | 20 | deuxième ailier |
+| 2014 | 20 | troisième ailier |
+| 2034 | 2 | 0 = pas de plan de vol ; sinon les deux premiers octets du plan |
+| 2036 | 665 | plan de vol, seulement si le champ précédent n'est pas nul |
+
+Fiche de la campagne (positions dans la fiche) :
+
+| Position | Type | Contenu |
+|---|---|---|
+| 0 | u8 | mission à voler (rang dans `MLST`) ; 255 = aucune, 254 = Instant Action |
+| 1 | u8 | mission en cours |
+| 2 | u8 | mission demandée par `SET_NEXT_MISSION` ; 255 = aucune |
+| 3 | u8 | écran affiché (`INFO` de la scène) ; 255 si la mission n'a pas d'écran |
+| 4 | u8 × 100 | missions réussies, lues par `IF_MISSION_SUCCESS` |
+| 104 | 4 × (u8, i16) | ailiers : pilote et arme |
+| 116 | u8 | chef |
+| 117 | i16 | arme du chef |
+| 119 | u8 | grade (troisième mot de `STAT`) |
+| 120 | u8 | `[partie+1382]` ; une valeur 0 devient 1 au chargement |
+| 121 | i32 | score |
+| 125 | 9 × 27 octets | escadrille : nom (20 octets), avions, objectifs au sol et navires détruits (3 × i16), disponible (u8) ; rang 0 = joueur |
+
+Plan de vol (positions dans le plan) :
+
+| Position | Type | Contenu |
+|---|---|---|
+| 0 | 10 × 20 | noms des pilotes |
+| 200 | 10 × u8 | pilote libre |
+| 210 | 10 × 20 | noms des avions |
+| 410 | 10 × u8 | avion disponible |
+| 420 | 8 × 20 | noms des types de mission |
+| 580 | 8 × u8 | type de mission disponible |
+| 588 | 3 × i16 | avion de chaque patrouille |
+| 594 | 3 × 5 × i16 | pilotes de chaque patrouille |
+| 624 | 3 × 5 × u8 | pilote imposé |
+| 639 | 3 × i16 | nombre d'avions de chaque patrouille |
+| 645 | 3 × i16 | type de mission de chaque patrouille |
+| 651 | i16 | patrouille affichée |
+| 653 | u8 | un chef est désigné |
+| 654 | i16 | patrouille du chef |
+| 656 | 9 | nom de fichier de mission |
+
+Avant d'écrire, la variable 21 prend la valeur 21.
+
+| Moment | Fichier |
+|---|---|
+| `SAVE_GAME`, nom choisi | `<nom>.sav`, puis `gensave.tmp` |
+| `LOAD_GAME`, nom choisi | lecture de `<nom>.sav`, puis écriture de `gensave.tmp` |
+| fin du script de départ d'une mission, sauf la mission 36 | `gensave.tmp` |
+| départ en vol, sauf les missions 0, 36, 38, 39 et 40 | `gensave.tmp` |
+
+Après un chargement, l'écran sauvegardé s'affiche et le script de départ de la mission n'est pas rejoué.
+
+La fenêtre est en (60, 30), panneau `OPTSHPS.PAK` 66, police `CSML.SHP`, flèches `SAVELOAD.PAK` ; la confirmation est en
+(70, 70), image `GAMEBRD.SHP`. L'écran en cours passe en gris (couleurs 96 à 159 de la palette 12 d'`OPTPALS.PAK`). Cinq
+fichiers `*.sav` sont visibles, du plus récent au plus ancien ; un nom a 8 caractères au plus (lettres, chiffres, tiret).
+
+Dans libRealSpace : `PSState::save` et `PSState::load` (avec `ByteWriter` et `ByteStream` de `commons`), `PSFileRequester`
+(fenêtre), `PSGameFlow` et `PSMainMenu`. Écarts :
+
+- les ailiers, leurs armes, le chef et le grade de la fiche sont écrits vides (pilote 255, reste à 0) et ignorés à la lecture ;
+- la liste ne montre que les fichiers dont la signature est `PSF1.18`, car le dossier peut contenir des sauvegardes de
+  Strike Commander ;
+- une mission sans écran n'est pas sauvegardée ;
+- le fondu depuis le blanc à l'ouverture n'est pas porté.
+
+### 3.10 La musique des écrans (chunk `TUNE`)
+
+`FORM SCEN` peut contenir un chunk `TUNE` d'un octet : le numéro du morceau de `SOUND\GAMEFLOW.DAT` (musique dans
+`GAMEFLOW.ADL`, `.MID` ou `.ROL`). Valeurs lues dans `GAMEFLOW.IFF`, les mêmes pour les 34 missions qui ont ces écrans :
+
+| Écran | Morceau |
+|---|---|
+| 0 | 4 |
+| 1 | 9 |
+| 2 | 4 |
+| 3 | 4 |
+| 20 | 4 |
+| 31 | pas de chunk |
+| 32 | pas de chunk |
+
+Les écrans de la mission 41 n'ont pas de chunk `TUNE` non plus.
+
+`Gameflow_LoadScene_C73DD` met le morceau à 255, puis lit `TUNE` s'il existe. `Gameflow_RunScene_6102D` l'appelle quand
+l'écran est à relire (`[partie+1248]`), puis demande le morceau (`[partie+1255]`) avant d'attendre un clic ; 255 ne demande
+rien, donc la musique en cours continue. `SET_MUSIC` écrit la même variable. `Gameflow_RunScene_6102D` accepte aussi un
+`TUNE` venu de la scène d'`OPTIONS.IFF`, mais ce fichier n'en contient aucun dans Pacific Strike.
+
+Dans libRealSpace : `PSGameFlowParser::parseMISS_SCEN_TUNE` (champ `GAMEFLOW_SCEN::tune`), `PSGameFlow::runEffect` et
+`PSGameFlow::playSceneMusic`.
 
 ## 4. Conversations (`CONV.PAK`)
 
@@ -238,6 +462,30 @@ Différences avec Strike Commander :
   (`CHOOSE_WINGMAN`) : 12, 14 et 15 sont des erreurs ou ont un autre sens.
 
 Avec cette grammaire, les 283 conversations se lisent jusqu'au dernier octet.
+
+### 4.3 Ce que le lecteur ajoute à l'affichage
+
+Lu dans les sources C : `Conv::play` (`OV7571.CPP`). Porté dans `PSConvPlayer` de libRealSpace.
+
+- **Figurants** (`deadlong`, `deadshrt`) : image 0, puis les images suivantes en boucle, 10 par seconde (`BackedLoop`) ;
+  leur palette (`FGPL`) s'ajoute à celle du décor. La couleur 15 du texte y est sombre : libRealSpace écrit ces textes en
+  244, la couleur des gros plans (choix de Rémi).
+- **Date** : « mois jour, 19xx » (variables 82, 81 et 83) en x = 0, y = 10 de l'écran, dans la bande noire du haut, pour les
+  décors `m_brief`, `m_brief3` et `co_room`.
+- **Décors du briefing selon les pilotes présents** (variable du pilote à 0) :
+
+| Décor du script | Pilote présent | Décor affiché |
+|---|---|---|
+| `br_rpov` | Jocko (78), Squints (74), Slick (79) | `br_` suivi de `j`, `sq`, `s` pour chaque présent ; inchangé si aucun |
+| `br_jest` | Pancake (75) | `br_jnp` |
+| `br_noodl` | Reg (77) | `br_nnr` |
+| `br_slick` | Squints (74) | `br_snsq` |
+
+- **Visage `air`** : image 35 (la casquette) ajoutée quand le drapeau 2213 est posé.
+- **Voix** : banque et rang dans `STRTSPCH.PAK`. La source C n'écrit pas le texte quand la voix est jouée ; libRealSpace
+  garde le texte (choix de Rémi).
+- **`$Y`** : 1900 + variable 83.
+- **Durée d'un gros plan sans voix** : jusqu'à la dernière lettre, puis 200 tics. Espace ou clic : réplique suivante.
 
 ## 6. Scripts de mission : chargement et exécution par les objets
 
@@ -420,13 +668,13 @@ traitées, et 12 de plus :
 | 5 | `OP_NOOP_5`\* | 0 | rien |
 | 112 | `OP_ORDER_FRIENDLY_OF_TYPE`\* | 0 | ordre : pour un objet du monde de la classe 16 (`test byte ptr [bx+2], 10h`), choisit au hasard un objet du même camp et du type donné (`MissionScript_PickRandomObjectOfType_545A4`) et prend sa position ; sinon l'ordre échoue |
 | 153 | `OP_SPAWN_EFFECT_ON_OBJ`\* | 12 | **objet, `SPOT`, rang dans `LOAD`** : crée l'objet `LOAD`[rang] (classe 15 exigée, sinon erreur 9039h ; dans les données : `GUNSPARK`, éclair de tir) au point `SPOT` pris **dans le repère de l'objet** (position tournée par l'orientation de l'objet, puis ajoutée à sa position), avec l'orientation de l'objet ; réglage de départ par `sub_4BD5F` (champs +75 et +77 de la description, non lus) ; son n° 2 selon la distance à la caméra (`sub_5EB62`) ; ajouté aux objets du monde (`MissionScript_SpawnEffectOnObj_537DF`) |
-| 154 | `OP_FIRE_AT_SPOT`\* | 69 | **objet, `SPOT` de départ, rang dans `LOAD`, `SPOT` visé** : crée l'objet `LOAD`[rang] (classe 9 exigée, sinon erreur 9038h ; dans les données : `DDSHELL`, `B1000LB`) au `SPOT` de départ pris dans le repère de l'objet, et lui donne comme but la position du `SPOT` visé, en coordonnées du monde (méthode +84 de l'objet créé) ; puis `sub_3FEC1` ; ajouté aux objets du monde (`MissionScript_FireAtSpot_539B4`). Exemple `SLMN-M4` : l'artillerie (`ARTILL`) tire des obus vers un point |
-| 155 | `OP_SPAWN_AT_SPOT`\* | 4 | crée un objet (`Debris_LoadAndInstantiateAlt`) à la position d'un `SPOT` |
+| 154 | `OP_FIRE_AT_SPOT`\* | 69 | **objet, `SPOT` de départ, rang dans `LOAD`, `SPOT` donnant la vitesse** : crée l'objet `LOAD`[rang] (classe 9 exigée, sinon erreur 9038h ; dans les données : `DDSHELL`, `B1000LB`) au `SPOT` de départ pris dans le repère de l'objet, et lui donne comme **vitesse** (m/s, repère du monde) les coordonnées du dernier `SPOT` (méthode +84 de l'objet créé), par exemple 200 m/s vers le bas ; puis `sub_3FEC1` oriente l'objet suivant sa vitesse ; ajouté aux objets du monde (`MissionScript_FireAtSpot_539B4`). Exemple `SLMN-M4` : l'artillerie (`ARTILL`) tire des obus vers un point |
+| 155 | `OP_SPAWN_AT_SPOT`\* | 4 | **objet porteur, `SPOT`** : crée l'objet nommé par le chunk `BAKA` du `JETP` du porteur (nom rangé en `+144` de sa description ; `Debris_LoadAndInstantiateAlt`), le place au `SPOT` pris dans le repère du porteur et l'y attache (`[objet+120]`). Exemple `IJOK-M3` : le `BAKA` accroché sous le `BETTY`, 4 m plus bas et 3 m en arrière |
 | 156 | `OP_DETACH_CARRIED`\* | 4 | libère l'objet porté par l'objet du monde (`[objet+120]`, `sub_74144`) et le remet à 0. Exemple `IJOK-M3` : avant que le `BETTY` lâche son `BAKA` |
 | 157 | `OP_LAUNCH_FROM_OBJ`\* | 16 | **objet A, objet B, `SPOT`** : fait apparaître A (`PartEntry_ResolveSpawnPositionAndActivate_5313D`), le place au point `SPOT` pris dans le repère de B, et lui donne l'orientation de B (méthodes +60 et +64). Exemples : `IJOK-M3` lâche l'avion-suicide `BAKA` sous le bombardier `BETTY` ; `IJOK-M4` fait partir un siège éjectable (`EJECSEAJ`) d'un `BETTY` |
 | 173 | `OP_SET_OBJ_DESTROY_TARGET_B`\* | 1 | même traitement que `OP_SET_OBJ_DESTROY_TARGET` (167) |
 | 174 | `OP_ATTACK_RANDOM_ENEMY_OF_TYPE`\* | 1 279 | si +68 est vide : choisit au hasard un objet du camp adverse et du type n (`MissionScript_PickRandomObjectOfType_545A4`) et le garde en +68 ; puis vise sa position. Rien de trouvé : l'ordre échoue. Côté IA : même traitement que `OP_SET_OBJ_DESTROY_TARGET` (§ 6.6) |
-| 175 | `OP_DIVE_ON_RANDOM_ENEMY_OF_TYPE`\* | 4 | même choix de cible que 174 ; côté IA, contre une cible au sol, l'attaque passe directement aux phases 6 et 7 sans exiger d'arme (§ 6.6). Données : `175 8`, dans `IJOK-M1`, `IJOK-M3`, `LYTG-M2` |
+| 175 | `OP_DIVE_ON_RANDOM_ENEMY_OF_TYPE`\* | 4 | même choix de cible que 174 ; côté IA, contre une cible au sol, l'avion fait une attaque suicide, sans exiger d'arme (phases 6 et 7, § 6.6). Données : `175 8`, dans `IJOK-M1`, `IJOK-M3`, `LYTG-M2` |
 | 193 | `OP_ORDER_OBJ_AND_SPOT`\* | 48 | ordre avec un objet (2ᵉ argument) et un `SPOT` (3ᵉ argument ; 65 535 = erreur) |
 
 **Numéros d'objet.** Dans les scripts, un objet est désigné par le numéro écrit dans les 2 premiers octets de son
@@ -493,8 +741,24 @@ Ce que le nœud fait du mode :
 En résumé : 174 = attaquer une cible ennemie tirée au hasard, comme un ordre de destruction ordinaire ; 175 = même
 cible, mais contre une cible au sol l'avion fonce dessus (phases 6 et 7) sans avoir besoin d'arme. Les 3 missions qui
 emploient 175 (`IJOK-M1`, `IJOK-M3`, `LYTG-M2`) sont celles d'Iwo Jima, d'Okinawa et de Leyte, et l'octet +101 = 4 donne
-le même comportement à certains avions : **cela ressemble à une attaque kamikaze, mais ce n'est pas établi** (ni
-l'impact ni le sens de la valeur 4 n'ont été lus).
+le même comportement à certains avions (classe suicide : `BAKA` et `ZEROK` ; `ZERO5` est de classe chasseur et ne
+plonge que sur l'ordre 175). C'est une **attaque suicide**, confirmée par les sources reconstruites :
+
+- `Bomb::mode6` et `Bomb::mode7` (`STR1379.CPP`) : le point visé est la position de la cible. Le guidage de Pacific
+  Strike (`steer`, `STR0955.CPP`) n'a ni altitude plancher ni limite d'assiette.
+- `TypeCarrier::step` (`STR4395.CPP`) : au contact, seul un avion du camp adverse abîme le porte-avions.
+- `Type::destroyed` (`STR36FA.CPP`) : un objet détruit explose avec le rayon et la puissance de son chunk `EXPL`.
+- `TypeJetH::hit` (`STR3CA5.CPP`) ne détruit pas l'avion au contact du porte-avions ; ce qui le détruit ensuite n'a pas
+  été trouvé.
+
+Dans libRealSpace, l'avion qui s'écrase sur un porte-avions adverse lui donne 100 points de choc puis explose aussitôt
+(`PSMission::planeStrikesShip`) : enchaîner les deux est un choix du portage.
+
+| Avion | Puissance `EXPL` | Rayon `EXPL` |
+|---|---|---|
+| `BAKA` | 2000 | 300 m |
+| `ZEROK` | 700 | 150 m |
+| `ZERO5` | 100 | 50 m |
 
 ### 6.7 Règles de lecture pour avoir le bon programme en mémoire
 
@@ -779,9 +1043,9 @@ celui de Strike Commander : altitude, éclairage, couleur, texture du 1er triang
 2e triangle  : (0, 1)  (61, 62)  (0, 62)
 ```
 
-5. **Avec une texture, le triangle texturé remplace le triangle ombré** (primitive de type 9 au lieu de 6) ; Strike
-   Commander dessinait le triangle ombré puis la texture. Si l'éclairage s'applique à la texture n'a pas été lu (tracé
-   du type 9 non lu). Les numéros 223 et plus passent par un drapeau (`var_578`) qui, dans ce listing, mène aux mêmes
+5. **Avec une texture, une seule primitive (type 9 au lieu de 6)** : elle dessine le dégradé éclairé, puis la texture
+   par-dessus avec ses couleurs d'origine, sans éclairage ; texel 255 transparent (`rastGouraudTex`, `RAST730B.ASM`
+   des sources C). Les numéros 223 et plus passent par un drapeau (`var_578`) qui, dans ce listing, mène aux mêmes
    écritures.
 
 **La table des textures du sol** (`TerrainTextures_LoadTerrainList_A864D`) vient du terrain lui-même : le `FORM TXMS`

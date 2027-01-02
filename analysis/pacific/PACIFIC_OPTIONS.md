@@ -183,8 +183,9 @@ de `PACIFIC.EXE` (recherche sans casse sur tous les segments du listing).
 ## 6. Dans libRealSpace
 
 - `PSFlightOptions` (`src/pacific_strike/PSFlightOptions.h/.cpp`, dérivée de `SCFlightOptions`) : panneau du § 2
-  (fond, police, 22 réglages, 5 boutons, Ace / Veteran / Rookie du § 2.3). Calibrate Joystick est retiré du panneau
-  (demande de Rémi) ; Save Options écrit les réglages dans la section `[PacificStrike]` de `config.ini`, relue au démarrage
+  (fond, police, 19 réglages, 5 boutons, Ace / Veteran / Rookie du § 2.3). Calibrate Joystick, Flight Ctrl, Panning Ctrl et
+  Rudder Pedals sont retirés du panneau et le titre CONTROL OPTIONS est effacé du fond (demande de Rémi : les commandes se
+  règlent dans le panneau R4nkine, CTRL+F11) ; Save Options écrit les réglages dans la section `[PacificStrike]` de `config.ini`, relue au démarrage
   (`PSState::saveFlightOptions`, `loadFlightOptions`), à la place d'`options.cfg`.
 - Écran de sortie (touche Échap, fin d'une éjection ou d'un crash) : celui de `SCFlightOptions`, avec le
   `RESTART.SHP` des données de Pacific Strike (§ 5) ; RESTART, ABORT et CONTINUE gardent le comportement de
@@ -194,7 +195,20 @@ de `PACIFIC.EXE` (recherche sans casse sur tous les segments du listing).
 - `PSStrike::createFlightOptions` rend un `PSFlightOptions`.
 - `PSStrike::refreshFlightSettings` (au début du vol et à la fermeture du panneau) applique Unlimited Ammo, Easy Landings,
   Show Weapon, Flight Model et Enemy AI ; `PSMission::applyFlightOptions` applique Enemy AI aux profils, et Music, Sound Effects,
-  Speech et Engine Sound. Aucun son de moteur n'est associé dans `PSSound` : Engine Sound n'a pas encore d'effet audible.
+  Speech et Engine Sound. Le son du moteur est décrit plus bas.
+  `PSMission::applyFlightOptions` applique aussi Easy Gun Hits et Midair Collisions, `PSCockpit::refreshOptions` Palette Effects.
+- `PSStrike::refreshGraphicSettings`, appelée par `refreshFlightSettings`, applique les réglages graphiques à `SCRenderer` :
+
+| Réglage | Champ de `SCRenderer` | Valeurs |
+|---|---|---|
+| Object Textures | `show_textured` | On, Off |
+| Object Shading | `object_gouraud` | On = teinte dégradée, Off = une teinte par face |
+| Object Detail | `lodLevel` | modèle le plus fin autorisé : Hi = 0, Medium = 1, Low = 2 |
+| Terrain Distance | `max_view_distance` | Far = 160 000 m, Med = 100 000 m, Near = 40 000 m |
+
+  Object Detail suit `Appearance::lodFor` des sources C (`Poly_SelectDetailLevel_29AD4`) : le niveau choisi par la distance, sans
+  descendre sous la valeur du réglage quand l'objet a ce niveau. Dans `PACIFIC.EXE`, Terrain Distance donne la taille de la grille
+  de terrain (valeur du réglage + 11, `sub_367B1`) ; les trois distances ci-dessus sont un choix de libRealSpace.
 - `PSMission::hitPoints` applique Flight Model aux dégâts reçus par le camp 1 (sources C : `TypeJetH::shellHit`,
   `TypeShip::shellHit`, `Damage::hit`) :
 
@@ -207,7 +221,27 @@ de `PACIFIC.EXE` (recherche sans casse sur tous les segments du listing).
   Le listing de `PACIFIC.EXE` donne × 1, ÷ 2, ÷ 4 pour la dernière ligne (`sub_3A6E6`) ; ce sont les valeurs des sources C qui sont
   portées. Dans les sources C, un navire d'un autre camp reçoit toujours la moitié des points d'un obus (minimum 1) : non porté.
 - `resetFlightOptions` pose en plus Water Texture (valeur du niveau de détail haut, `Options::setDetail` des sources C) et les quatre sons à On.
-- Non fait : le dialogue « Exit To DOS? » (§ 3), l'effet des autres réglages.
+- Son du moteur (`PSPlane::updateEngineSound`), d'après `Voices::engine` (`VOICES.CPP` des sources C de Pacific Strike) :
+  un son en boucle par cran de gaz (cran = gaz ÷ 10). Dans le poste de pilotage du joueur, numéro du son dans
+  `DSOUNDFX.PAK` = 27 + cran ; vu de l'extérieur, 38 + cran. Au cran 0, aucun son. Le son change en même temps que le cran.
+  Il s'arrête quand Engine Sound ou Sound Effects est coupé, quand l'avion est abattu et quand il est désactivé.
+  Écart : `Voices::engine` ne joue que le moteur de l'avion suivi par la caméra ; libRealSpace joue celui de chaque avion, placé
+  dans l'espace, sauf avec `engine_nearest_only` dans la section `[Sound]` de `config.ini` (seulement le plus proche).
+- Water Texture et Sky Texture (`View::bounds` et `drawPlane`, `CAMVIEW.CPP` des sources C ; `Render_SkyAndSeaBackground_2D6FC`),
+  posés par `refreshGraphicSettings` dans `PSArea::water_texture` et `PSArea::sky_texture`, dessinés par `R4Renderer` :
+
+| Réglage | On | Off |
+|---|---|---|
+| Water Texture | image `water1` sur la mer quand la caméra est sous 4 000 m, couleur unie au-dessus | couleur unie |
+| Sky Texture | plan de nuages : image 18 d'`ACCPACK.PAK` (256 × 256), à 8 500 m d'altitude, répétée tous les 32 768 m | dôme de ciel de libRealSpace |
+
+  La couleur unie de la mer est la couleur 166 de la palette. Le plan de nuages est dessiné derrière le terrain et suit la caméra,
+  l'image restant fixe par rapport à la carte. Comme dans `drawPlane`, il descend avec la distance jusqu'à la ligne d'horizon,
+  atteinte à 320 000 m. Il s'efface progressivement entre 80 000 et 240 000 m dans le bas presque blanc du dôme de ciel (choix de
+  libRealSpace). Avec Sky Texture = On, les nuages du réglage `clouds_enabled` ne sont pas dessinés.
+  Dans les sources C, Sky Texture = Off remplit l'écran de part et d'autre de la ligne d'horizon, avec un dégradé tramé des
+  couleurs 240 à 255 le long de cette ligne (`drawHorizon`, `STR5A8B.ASM`) : non porté.
+- Non fait : le dialogue « Exit To DOS? » (§ 3), le son du navire suivi par la caméra (son 49 de `DSOUNDFX.PAK`).
 
 ## 7. Touches du pilote (sources C : `STR11ED.CPP`, `STR3E12.CPP`, `STR1F27.CPP`, `SYSTEM.CPP`)
 
